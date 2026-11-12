@@ -1,143 +1,402 @@
-/* Mega Menu 2.0 — presentation engine */
+
+/* Botanical navigation — one presentation system */
 
 @media (min-width: 750px) {
-  .marketplace-header .header__mega-menu {
-    border-radius: 0 0 var(--mega-radius, 16px)
-      var(--mega-radius, 16px);
-  }
+  .marketplace-header .header__dropdown { position: static; }
 
-  .marketplace-header .header__mega-grid {
-    grid-template-columns:
-      repeat(var(--mega-columns, 3), minmax(0, 1fr));
-  }
-
-  .marketplace-header .mega-layout--directory
-  .header__mega-content {
+  .marketplace-header .header__mega-menu.botanical-mega {
     display: block;
+    position: absolute;
+    top: 100%;
+    left: 24px;
+    right: auto;
+    bottom: auto;
+    width: min(760px, calc(100vw - 48px));
+    max-width: none;
+    max-height: min(76vh, 700px);
+    overflow: auto;
+    padding: 0;
+    margin: 0;
+    background: #fafaf7;
+    color: #262d28;
+    border: 1px solid rgba(35,45,35,.12);
+    border-radius: 0 0 5px 5px;
+    box-shadow: 0 18px 40px rgba(20,25,20,.09);
+    z-index: 150;
   }
 
-  .marketplace-header .mega-layout--visual
-  .header__mega-content {
-    grid-template-columns: 1fr;
+  .marketplace-header details:not([open]) > .botanical-mega {
+    display: none !important;
   }
 
-  .marketplace-header .mega-layout--visual
-  .header__mega-feature {
-    max-height: 230px;
+  .marketplace-header .botanical-mega[data-width="compact"] {
+    width: min(540px, calc(100vw - 48px));
+  }
+  .marketplace-header .botanical-mega[data-width="wide"] {
+    width: min(1080px, calc(100vw - 48px));
+  }
+  .marketplace-header .botanical-mega[data-alignment="center"] {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .marketplace-header .botanical-mega[data-alignment="right"] {
+    left: auto;
+    right: 24px;
   }
 
-  .marketplace-header .mega-layout--featured
-  .header__mega-content {
-    grid-template-columns: minmax(0, 1fr) minmax(260px, 38%);
+  .marketplace-header .botanical-mega__inner {
+    padding: clamp(22px, 3vw, 38px);
   }
-
-  .marketplace-header .mega-image--left
-  .header__mega-feature {
-    order: -1;
+  .marketplace-header .botanical-mega__intro {
+    margin: 0 0 24px;
   }
-
-  .marketplace-header .mega-ratio--square
-  .header__mega-feature {
-    aspect-ratio: 1;
+  .marketplace-header .botanical-mega__eyebrow {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    opacity: .55;
   }
-
-  .marketplace-header .mega-ratio--landscape
-  .header__mega-feature {
-    aspect-ratio: 16 / 9;
+  .marketplace-header .botanical-mega__intro h2 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: -.035em;
   }
-
-  .marketplace-header .mega-ratio--portrait
-  .header__mega-feature {
-    aspect-ratio: 3 / 4;
-  }
-
-  .marketplace-header .header__mega-feature img {
-    height: 100%;
-    min-height: 0;
-  }
-
-  .marketplace-header .mega-surface--frosted {
-    backdrop-filter: blur(24px);
-    background: color-mix(
-      in srgb, var(--color-surface) 85%, transparent
-    );
-  }
-
-  .marketplace-header .mega-surface--transparent {
-    background: transparent;
-    backdrop-filter: blur(14px);
-  }
-
-  .marketplace-header .mega-border--none {
-    border: 0;
-  }
-
-  .marketplace-header .mega-border--strong {
-    border: 2px solid var(--color-border);
-  }
-
-  .marketplace-header .mega-shadow--none {
-    box-shadow: none;
-  }
-
-  .marketplace-header .mega-shadow--elevated {
-    box-shadow: 0 30px 75px rgb(0 0 0 / .2);
-  }
-
-  .marketplace-header .mega-description {
-    max-width: 480px;
-    margin: 12px 0;
+  .marketplace-header .botanical-mega[data-intro="editorial"]
+  .botanical-mega__intro h2 { font-size: 36px; }
+  .marketplace-header .botanical-mega__intro p {
+    max-width: 450px;
+    margin: 10px 0;
+    font-size: 13px;
     line-height: 1.6;
-    opacity: .75;
+    opacity: .7;
   }
-
-  .marketplace-header .mega-cta {
+  .marketplace-header .botanical-mega__view-all {
     display: inline-flex;
+    gap: 12px;
     margin-top: 12px;
+    font-size: 12px;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .marketplace-header .botanical-mega__content {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+  }
+  .marketplace-header .botanical-mega__links {
+    display: grid;
+    flex: 1 1 auto;
+    min-width: 0;
+    grid-template-columns: repeat(var(--botanical-columns, 3), minmax(0, 1fr));
+    gap: 22px;
+  }
+  .marketplace-header .botanical-mega__group { min-width: 0; }
+  .marketplace-header .botanical-mega__heading {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 13px;
     font-weight: 650;
+    text-decoration: none;
   }
-
-  .marketplace-header .header__dropdown[open]
-  > .header__mega-menu[data-mega-animation="fade"] {
-    animation: megaFade .28s ease both;
+  .marketplace-header .botanical-mega__children {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
   }
-
-  .marketplace-header .header__dropdown[open]
-  > .header__mega-menu[data-mega-animation="slide"] {
-    animation: megaSlide .28s ease both;
+  .marketplace-header .botanical-mega__children a {
+    font-size: 12px;
+    line-height: 1.5;
+    opacity: .7;
+    text-decoration: none;
   }
-
-  .marketplace-header .header__dropdown[open]
-  > .header__mega-menu[data-mega-animation="scale"] {
-    animation: megaScale .28s ease both;
+  .marketplace-header .botanical-mega__feature {
+    display: block;
+    flex: 0 0 30%;
+    min-width: 0;
+    text-decoration: none;
   }
-
-  .marketplace-header .header__mega-menu[data-mega-speed="fast"] {
-    animation-duration: .15s !important;
+  .marketplace-header .botanical-mega__feature img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
   }
-
-  .marketplace-header .header__mega-menu[data-mega-speed="cinematic"] {
-    animation-duration: .48s !important;
+  .marketplace-header .botanical-mega__feature span {
+    display: block;
+    padding-top: 10px;
+    font-size: 12px;
   }
+  .marketplace-header .botanical-mega[data-image-position="left"]
+  .botanical-mega__feature { order: -1; }
 
-  @keyframes megaFade {
-    from { opacity: 0; }
-    to { opacity: 1; }
+  .marketplace-header .botanical-mega__thumbnail {
+    display: block;
+    margin-bottom: 10px;
   }
-
-  @keyframes megaSlide {
-    from { opacity: 0; transform: translateY(-12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes megaScale {
-    from { opacity: 0; transform: scale(.96); }
-    to { opacity: 1; transform: scale(1); }
+  .marketplace-header .botanical-mega__thumbnail img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .marketplace-header .header__mega-menu {
-    animation: none !important;
+.botanical-mobile-toggle,
+.botanical-mobile { display: none; }
+
+@media (max-width: 749px) {
+  .marketplace-mobile-nav { display: none !important; }
+
+  .botanical-mobile-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .botanical-mobile-toggle span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: currentColor;
+  }
+
+  .botanical-mobile[open] {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #fafaf7;
+    color: #252c26;
+    overflow: auto;
+  }
+  .botanical-mobile::backdrop {
+    background: rgba(18,25,18,.16);
+  }
+  .botanical-mobile[data-style="drawer"][open] {
+    inset: 0 auto 0 0;
+    width: min(90vw, 430px);
+  }
+  .botanical-mobile__shell {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 24px clamp(22px, 6vw, 36px);
+  }
+  .botanical-mobile__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #dedfd8;
+  }
+  .botanical-mobile__brand {
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: -.025em;
+  }
+  .botanical-mobile__close {
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .botanical-mobile__breadcrumb {
+    display: flex;
+    justify-content: space-between;
+    padding: 22px 0;
+    font-size: 12px;
+    color: #727a72;
+  }
+  .botanical-mobile__back {
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .botanical-mobile__page[hidden] { display: none !important; }
+  .botanical-mobile__page h2 {
+    margin: 8px 0 24px;
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 9vw, 52px);
+    font-weight: 400;
+    letter-spacing: -.055em;
+  }
+  .botanical-mobile__item {
+    border-bottom: 1px solid #e4e5de;
+  }
+  .botanical-mobile__item > a,
+  .botanical-mobile__item > button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 17px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 19px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .botanical-mobile__item > button span:last-child {
+    font-size: 17px;
+    opacity: .5;
+  }
+  .botanical-mobile__shop-all {
+    display: inline-block;
+    margin: 0 0 20px;
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .botanical-mobile__feature {
+    display: block;
+    margin-top: 30px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .botanical-mobile__feature img {
+    display: block;
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+  }
+  .botanical-mobile__feature span {
+    display: block;
+    margin-top: 10px;
+    font-size: 12px;
+  }
+  .botanical-mobile__collection-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 14px;
+    margin-top: 24px;
+  }
+  .botanical-mobile__collection-grid img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .botanical-mobile__collection-grid span {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+  }
+  .botanical-mobile__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: auto;
+    padding-top: 36px;
+    font-size: 13px;
+  }
+}
+
+
+/* NAVIGATION HARDENING V1 */
+
+/* Keep the desktop dropdown inside the available viewport. */
+.header__dropdown-panel.botanical-mega {
+  box-sizing: border-box;
+  max-width: min(1200px, calc(100vw - 32px));
+  max-height: min(75vh, 760px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Flexible columns: preserve the merchant-selected count,
+   but allow individual groups to shrink gracefully. */
+.botanical-mega__links {
+  min-width: 0;
+}
+
+.botanical-mega__group,
+.botanical-mega__children,
+.botanical-mega__content,
+.botanical-mega__inner {
+  min-width: 0;
+}
+
+.botanical-mega__heading,
+.botanical-mega__children a {
+  overflow-wrap: anywhere;
+}
+
+/* Keep imagery proportional without stretching cards. */
+.botanical-mega__thumbnail img,
+.botanical-mega__feature img,
+.botanical-mobile__feature img,
+.botanical-mobile__collection-grid img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Hidden mobile pages must actually stay hidden. */
+.botanical-mobile__page[hidden],
+.botanical-mobile__back[hidden] {
+  display: none !important;
+}
+
+/* Make the mobile menu scrollable on shorter screens. */
+.botanical-mobile {
+  box-sizing: border-box;
+  max-height: 100dvh;
+  overscroll-behavior: contain;
+}
+
+.botanical-mobile__shell {
+  box-sizing: border-box;
+  max-height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.botanical-mobile__item a,
+.botanical-mobile__item button {
+  overflow-wrap: anywhere;
+}
+
+/* Responsive desktop/tablet layouts. */
+@media (min-width: 750px) and (max-width: 1100px) {
+  .botanical-mega__links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .botanical-mega__feature {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 749px) {
+  .botanical-mega {
+    max-width: 100%;
+  }
+
+  .botanical-mobile__page {
+    min-width: 0;
   }
 }

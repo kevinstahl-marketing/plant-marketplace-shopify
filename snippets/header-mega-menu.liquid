@@ -1,128 +1,140 @@
+
 {% liquid
-  assign layout = 'editorial'
-  assign eyebrow = 'THE BOTANICAL DIRECTORY'
   assign heading = link.title
+  assign eyebrow = blank
   assign description = blank
-  assign cta_label = blank
-  assign cta_url = link.url
   assign image = mega_image
-  assign image_position = 'right'
-  assign image_ratio = 'portrait'
+  assign image_mode = 'featured'
   assign columns = 3
-  assign surface = 'solid'
-  assign border = 'hairline'
-  assign radius = 16
-  assign shadow = 'soft'
-  assign animation = 'fade'
-  assign speed = 'smooth'
+  assign width = 'medium'
+  assign intro = 'compact'
+  assign alignment = 'left'
+  assign image_position = 'right'
+  assign caption = blank
+  assign feature_url = link.url
+
+  if mega_defaults != blank
+    assign columns = mega_defaults.mega_default_columns | default: 3
+    assign width = mega_defaults.mega_v4_width | default: 'medium'
+    assign intro = mega_defaults.mega_v4_intro | default: 'compact'
+    assign alignment = mega_defaults.mega_v4_alignment | default: 'left'
+    assign image_mode = mega_defaults.mega_default_image_mode | default: 'featured'
+  endif
 
   if mega_block != blank
-    assign layout = mega_block.settings.layout
-    assign eyebrow = mega_block.settings.eyebrow
-    assign description = mega_block.settings.description
-    assign cta_label = mega_block.settings.cta_label
-    assign image = mega_block.settings.image
-    assign image_position = mega_block.settings.image_position
-    assign image_ratio = mega_block.settings.image_ratio
-    assign columns = mega_block.settings.columns
-    assign surface = mega_block.settings.surface
-    assign border = mega_block.settings.border
-    assign radius = mega_block.settings.radius
-    assign shadow = mega_block.settings.shadow
-    assign animation = mega_block.settings.animation
-    assign speed = mega_block.settings.speed
-
     if mega_block.settings.heading != blank
       assign heading = mega_block.settings.heading
     endif
+    assign eyebrow = mega_block.settings.eyebrow
+    assign description = mega_block.settings.description
+    assign columns = mega_block.settings.columns
+    assign image_position = mega_block.settings.image_position
+    assign caption = mega_block.settings.feature_caption
 
-    if mega_block.settings.cta_url != blank
-      assign cta_url = mega_block.settings.cta_url
+    if mega_block.settings.image != blank
+      assign image = mega_block.settings.image
     endif
+    if mega_block.settings.image_mode != 'inherit'
+      assign image_mode = mega_block.settings.image_mode
+    endif
+    if mega_block.settings.v4_width != 'inherit'
+      assign width = mega_block.settings.v4_width
+    endif
+    if mega_block.settings.v4_intro != 'inherit'
+      assign intro = mega_block.settings.v4_intro
+    endif
+    if mega_block.settings.v4_alignment != 'inherit'
+      assign alignment = mega_block.settings.v4_alignment
+    endif
+    if mega_block.settings.feature_url != blank
+      assign feature_url = mega_block.settings.feature_url
+    endif
+  endif
+
+  if link.type == 'collection_link'
+    assign collection_image = link.object.metafields.custom.navigation_desktop_image.value
+
+    if collection_image == blank
+      assign collection_image = link.object.featured_image
+    endif
+
+    if mega_block != blank and mega_block.settings.image != blank
+      assign image = mega_block.settings.image
+    elsif collection_image != blank
+      assign image = collection_image
+    endif
+  endif
+
+  if image_mode == 'none'
+    assign image = blank
   endif
 %}
 
 <div
-  class="header__dropdown-panel header__mega-menu mega-layout--{{ layout }} mega-surface--{{ surface }} mega-border--{{ border }} mega-shadow--{{ shadow }} mega-image--{{ image_position }} mega-ratio--{{ image_ratio }}"
-  data-mega-animation="{{ animation }}"
-  data-mega-speed="{{ speed }}"
-  style="--mega-columns: {{ columns }}; --mega-radius: {{ radius }}px;"
-  {% if mega_block != blank %}
-    {{ mega_block.shopify_attributes }}
-  {% endif %}
+  class="header__dropdown-panel header__mega-menu botanical-mega"
+  data-width="{{ width }}"
+  data-alignment="{{ alignment }}"
+  data-intro="{{ intro }}"
+  data-image-mode="{{ image_mode }}"
+  data-image-position="{{ image_position }}"
+  style="--botanical-columns: {{ columns }};"
+  {% if mega_block != blank %}{{ mega_block.shopify_attributes }}{% endif %}
 >
-  <div class="header__mega-content">
-
-    <div class="header__mega-links">
-      <div class="header__mega-heading">
-
-        {% if eyebrow != blank %}
-          <span class="header__mega-eyebrow">
-            {{ eyebrow | escape }}
-          </span>
+  <div class="botanical-mega__inner">
+    {% unless intro == 'none' %}
+      <div class="botanical-mega__intro">
+        {% if intro == 'editorial' and eyebrow != blank %}
+          <span class="botanical-mega__eyebrow">{{ eyebrow | escape }}</span>
         {% endif %}
-
         <h2>{{ heading | escape }}</h2>
-
-        {% if description != blank %}
-          <p class="mega-description">
-            {{ description | escape }}
-          </p>
+        {% if intro == 'editorial' and description != blank %}
+          <p>{{ description | escape }}</p>
         {% endif %}
-
-        {% if cta_label != blank %}
-          <a class="mega-cta" href="{{ cta_url }}">
-            {{ cta_label | escape }}
-          </a>
-        {% else %}
-          <a class="mega-cta" href="{{ link.url }}">
-            Explore {{ link.title | escape }}
+        {% if link.url != blank %}
+          <a href="{{ link.url }}" class="botanical-mega__view-all">
+            Explore all {{ link.title | escape }}
+            <span aria-hidden="true">↗</span>
           </a>
         {% endif %}
       </div>
+    {% endunless %}
 
-      <div class="header__mega-grid">
+    <div class="botanical-mega__content">
+      <div class="botanical-mega__links">
         {% for child in link.links %}
-          <div class="header__mega-group">
-            <a
-              class="header__mega-group-title"
-              href="{{ child.url }}"
-            >
+          <div class="botanical-mega__group">
+            {% if image_mode == 'collections' and child.type == 'collection_link' %}
+              {% assign collection_image = child.object.featured_image %}
+              {% if collection_image != blank %}
+                <a href="{{ child.url }}" class="botanical-mega__thumbnail">
+                  {{ collection_image | image_url: width: 480 | image_tag: loading: 'lazy', alt: child.title }}
+                </a>
+              {% endif %}
+            {% endif %}
+
+            <a href="{{ child.url }}" class="botanical-mega__heading">
               {{ child.title | escape }}
             </a>
 
-            {% for grandchild in child.links %}
-              <a
-                class="header__mega-child"
-                href="{{ grandchild.url }}"
-              >
-                {{ grandchild.title | escape }}
-              </a>
-            {% endfor %}
+            {% if child.links.size > 0 %}
+              <div class="botanical-mega__children">
+                {% for grandchild in child.links %}
+                  <a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a>
+                {% endfor %}
+              </div>
+            {% endif %}
           </div>
         {% endfor %}
       </div>
-    </div>
 
-    {% unless layout == 'directory' %}
-      {% if image != blank %}
-        <div class="header__mega-feature">
-          {{
-            image
-            | image_url: width: 1000
-            | image_tag:
-              loading: 'lazy',
-              widths: '320, 480, 700, 1000',
-              alt: heading
-          }}
-
-          <div class="header__mega-feature-copy">
-            <span>{{ eyebrow | escape }}</span>
-            <strong>{{ heading | escape }}</strong>
-          </div>
-        </div>
+      {% if image_mode == 'featured' and image != blank %}
+        <a class="botanical-mega__feature" href="{{ feature_url }}">
+          {{ image | image_url: width: 900 | image_tag: loading: 'lazy', alt: heading }}
+          {% if caption != blank %}
+            <span>{{ caption | escape }}</span>
+          {% endif %}
+        </a>
       {% endif %}
-    {% endunless %}
-
+    </div>
   </div>
 </div>

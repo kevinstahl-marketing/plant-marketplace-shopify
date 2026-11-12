@@ -5,7 +5,10 @@
 
 {% liquid
   assign matched_mega = blank
-  assign link_handle = link.title | handleize
+  assign link_handle = link.handle
+  if link_handle == blank
+    assign link_handle = link.title | handleize
+  endif
 
   for candidate in mega_blocks
     if candidate.type == 'mega_menu'
@@ -28,6 +31,7 @@
     {% render 'header-mega-menu',
       link: link,
       mega_block: matched_mega,
+      mega_defaults: mega_defaults,
       mega_image: mega_image,
       mega_heading: mega_heading
     %}

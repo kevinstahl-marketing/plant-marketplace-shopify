@@ -1,51 +1,159 @@
-{% comment %}
-  Mobile navigation drawer.
-  Uses Shopify's native navigation menu.
-{% endcomment %}
 
-<details class="marketplace-mobile-nav">
-  <summary class="marketplace-mobile-toggle" aria-label="Open navigation">
-    <span class="marketplace-hamburger" aria-hidden="true">
-      <span></span><span></span><span></span>
-    </span>
-  </summary>
+{% liquid
+  assign mobile_style = 'fullscreen'
+  if mega_defaults != blank
+    assign mobile_style = mega_defaults.mega_v4_mobile_style | default: 'fullscreen'
+  endif
+%}
 
-  <div class="marketplace-mobile-panel">
-    <div class="marketplace-mobile-panel__top">
-      <span>Explore</span>
-      <span class="marketplace-mobile-panel__hint">Tap the menu icon to close</span>
+<button type="button" class="botanical-mobile-toggle" aria-label="Open navigation">
+  <span></span><span></span><span></span>
+</button>
+
+<dialog class="botanical-mobile" data-style="{{ mobile_style }}" aria-label="Marketplace navigation">
+  <div class="botanical-mobile__shell">
+    <div class="botanical-mobile__top">
+      <span class="botanical-mobile__brand">{{ shop.name | escape }}</span>
+      <button type="button" class="botanical-mobile__close" aria-label="Close navigation">×</button>
     </div>
 
-    <nav aria-label="Mobile navigation">
+    <div class="botanical-mobile__breadcrumb">
+      <button type="button" class="botanical-mobile__back" hidden>← Back</button>
+      <span class="botanical-mobile__location">Explore</span>
+    </div>
+
+    <div class="botanical-mobile__pages">
+      <div class="botanical-mobile__page" data-page="root">
+        <h2>Explore</h2>
+        {% for link in menu.links %}
+          <div class="botanical-mobile__item">
+            {% if link.links.size > 0 %}
+              <button type="button" data-go="level1-{{ forloop.index }}">
+                <span>{{ link.title | escape }}</span><span aria-hidden="true">↗</span>
+              </button>
+            {% else %}
+              <a href="{{ link.url }}">{{ link.title | escape }}</a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
       {% for link in menu.links %}
         {% if link.links.size > 0 %}
-          <details class="marketplace-mobile-group">
-            <summary>{{ link.title | escape }}</summary>
-            <div class="marketplace-mobile-submenu">
-              <a href="{{ link.url }}">View all {{ link.title | escape }}</a>
-              {% for child in link.links %}
-                <a href="{{ child.url }}">{{ child.title | escape }}</a>
-                {% for grandchild in child.links %}
-                  <a class="marketplace-mobile-grandchild" href="{{ grandchild.url }}">
-                    {{ grandchild.title | escape }}
-                  </a>
+          {% liquid
+            assign mobile_block = blank
+            assign link_handle = link.handle
+            if link_handle == blank
+              assign link_handle = link.title | handleize
+            endif
+            for candidate in mega_blocks
+              if candidate.type == 'mega_menu'
+                assign candidate_handle = candidate.settings.menu_handle | handleize
+                if candidate_handle == link_handle
+                  assign mobile_block = candidate
+                  break
+                endif
+              endif
+            endfor
+            assign mobile_image = mega_image
+            assign mobile_image_mode = 'featured'
+            assign mobile_caption = blank
+            assign mobile_feature_url = link.url
+            if mobile_block != blank
+              if mobile_block.settings.image != blank
+                assign mobile_image = mobile_block.settings.image
+              endif
+              if mobile_block.settings.mobile_image != blank
+                assign mobile_image = mobile_block.settings.mobile_image
+              endif
+              assign mobile_image_mode = mobile_block.settings.mobile_image_mode
+              assign mobile_caption = mobile_block.settings.feature_caption
+              if mobile_block.settings.feature_url != blank
+                assign mobile_feature_url = mobile_block.settings.feature_url
+              endif
+            endif
+            if link.type == 'collection_link'
+              assign collection_image = link.object.metafields.custom.navigation_mobile_image.value
+
+              if collection_image == blank
+                assign collection_image = link.object.featured_image
+              endif
+
+              if mobile_block != blank and mobile_block.settings.mobile_image != blank
+                assign mobile_image = mobile_block.settings.mobile_image
+              elsif mobile_block != blank and mobile_block.settings.image != blank
+                assign mobile_image = mobile_block.settings.image
+              elsif collection_image != blank
+                assign mobile_image = collection_image
+              endif
+            endif
+          %}
+          <div class="botanical-mobile__page" data-page="level1-{{ forloop.index }}" hidden>
+            <h2>{{ link.title | escape }}</h2>
+            {% if link.url != blank %}
+              <a class="botanical-mobile__shop-all" href="{{ link.url }}">
+                Explore all {{ link.title | escape }} ↗
+              </a>
+            {% endif %}
+
+            {% for child in link.links %}
+              <div class="botanical-mobile__item">
+                {% if child.links.size > 0 %}
+                  <button type="button" data-go="level2-{{ forloop.parentloop.index }}-{{ forloop.index }}">
+                    <span>{{ child.title | escape }}</span><span aria-hidden="true">↗</span>
+                  </button>
+                {% else %}
+                  <a href="{{ child.url }}">{{ child.title | escape }}</a>
+                {% endif %}
+              </div>
+            {% endfor %}
+
+            {% if mobile_image_mode == 'featured' and mobile_image != blank %}
+              <a href="{{ mobile_feature_url }}" class="botanical-mobile__feature">
+                {{ mobile_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: link.title }}
+                {% if mobile_caption != blank %}
+                  <span>{{ mobile_caption | escape }}</span>
+                {% endif %}
+              </a>
+            {% elsif mobile_image_mode == 'collections' %}
+              <div class="botanical-mobile__collection-grid">
+                {% for child in link.links %}
+                  {% if child.type == 'collection_link' and child.object.featured_image != blank %}
+                    <a href="{{ child.url }}">
+                      {{ child.object.featured_image | image_url: width: 360 | image_tag: loading: 'lazy', alt: child.title }}
+                      <span>{{ child.title | escape }}</span>
+                    </a>
+                  {% endif %}
                 {% endfor %}
-              {% endfor %}
-            </div>
-          </details>
-        {% else %}
-          <a class="marketplace-mobile-link" href="{{ link.url }}">
-            {{ link.title | escape }}
-          </a>
+              </div>
+            {% endif %}
+          </div>
+
+          {% assign top_index = forloop.index %}
+          {% for child in link.links %}
+            {% if child.links.size > 0 %}
+              <div class="botanical-mobile__page" data-page="level2-{{ top_index }}-{{ forloop.index }}" hidden>
+                <h2>{{ child.title | escape }}</h2>
+                <a class="botanical-mobile__shop-all" href="{{ child.url }}">
+                  Explore all {{ child.title | escape }} ↗
+                </a>
+                {% for grandchild in child.links %}
+                  <div class="botanical-mobile__item">
+                    <a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a>
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endfor %}
         {% endif %}
       {% endfor %}
-    </nav>
+    </div>
 
-    <div class="marketplace-mobile-panel__footer">
-      <a href="{{ routes.search_url }}">Search the marketplace</a>
+    <div class="botanical-mobile__footer">
+      <a href="{{ routes.search_url }}">Search marketplace ↗</a>
       {% if shop.customer_accounts_enabled %}
-        <a href="{{ routes.account_url }}">My account</a>
+        <a href="{{ routes.account_url }}">My account ↗</a>
       {% endif %}
     </div>
   </div>
-</details>
+</dialog>
