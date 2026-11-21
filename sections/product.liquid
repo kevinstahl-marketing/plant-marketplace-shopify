@@ -30,6 +30,7 @@
     --product-page-padding-top: {{ section.settings.padding_top }}px;
     --product-page-padding-bottom: {{ section.settings.padding_bottom }}px;
     --product-gallery-share: {{ section.settings.gallery_width }}%;
+    --product-gallery-fraction: {{ section.settings.gallery_width | divided_by: 100.0 }};
     --product-gallery-max-width: {{ section.settings.gallery_max_width }}px;
     --product-gallery-max-height: {{ section.settings.gallery_max_height }}px;
     --product-gallery-ratio: {{ gallery_ratio }};
@@ -41,12 +42,12 @@
 >
   <div class="container product-page__layout">
     <div class="product-page__media">
-      <div class="product-page__gallery-frame">
-      {% render 'product-gallery', product: product, section: section %}
+      <div class="product-page__gallery-frame{% if section.settings.sticky_info %} product-page__gallery-frame--sticky{% endif %}">
+        {% render 'product-gallery', product: product, section: section %}
       </div>
     </div>
 
-    <div class="product-page__information{% if section.settings.sticky_info %} product-page__information--sticky{% endif %}">
+    <div class="product-page__information">
       {% form 'product', product, id: product_form_id, class: 'product-page__form' %}
         <input
           type="hidden"
@@ -78,9 +79,22 @@
               </div>
             {% when 'product-description' %}
               {% if product.description != blank %}
-                <div class="product-page__description rte" {{ block.shopify_attributes }}>
-                  {{ product.description }}
-                </div>
+                {% if block.settings.collapsible %}
+                  <details
+                    class="product-page__details product-page__description-details"
+                    {% if block.settings.open_by_default %}open{% endif %}
+                    {{ block.shopify_attributes }}
+                  >
+                    <summary>{{ block.settings.heading | default: 'Description' | escape }}</summary>
+                    <div class="product-page__details-content product-page__description rte">
+                      {{ product.description }}
+                    </div>
+                  </details>
+                {% else %}
+                  <div class="product-page__description rte" {{ block.shopify_attributes }}>
+                    {{ product.description }}
+                  </div>
+                {% endif %}
               {% endif %}
             {% when 'product-variants' %}
               {% unless product.has_only_default_variant %}
@@ -133,7 +147,9 @@
                 </div>
               {% endif %}
             {% when 'product-collapsible' %}
-              <details class="product-page__details" {{ block.shopify_attributes }}>
+              <details class="product-page__details"
+                {% if block.settings.open_by_default %}open{% endif %}
+                {{ block.shopify_attributes }}>
                 <summary>{{ block.settings.heading | escape }}</summary>
                 <div class="product-page__details-content rte">
                   {{ block.settings.content }}
@@ -238,7 +254,7 @@
     {
       "type": "checkbox",
       "id": "sticky_info",
-      "label": "Sticky product information",
+      "label": "Sticky product gallery",
       "default": true
     },
     {
@@ -495,7 +511,26 @@
       "type": "product-description",
       "name": "Description",
       "limit": 1,
-      "settings": []
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "collapsible",
+          "label": "Make description collapsible",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Collapsible heading",
+          "default": "Description"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
     },
     {
       "type": "product-variants",
@@ -544,6 +579,12 @@
       "type": "product-collapsible",
       "name": "Collapsible information",
       "settings": [
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open by default",
+          "default": false
+        },
         {
           "type": "text",
           "id": "heading",

@@ -173,16 +173,16 @@
   }
 
 
-  // Product information sticks only when it fits comfortably in the viewport.
+  // Product gallery sticks only when it fits comfortably in the viewport.
   const stickyInstances = new WeakMap();
 
   function initializeStickyInformation(root) {
     if (stickyInstances.has(root)) return;
 
-    const info = root.querySelector(
-      '.product-page__information--sticky'
+    const galleryFrame = root.querySelector(
+      '.product-page__gallery-frame--sticky'
     );
-    if (!info) return;
+    if (!galleryFrame) return;
 
     const header = document.querySelector(
       '.shopify-section:has(> .site-header[data-sticky="true"])'
@@ -218,9 +218,9 @@
       );
 
       const desktop = window.matchMedia('(min-width: 750px)').matches;
-      const fits = info.scrollHeight + offset + margin <= window.innerHeight;
+      const fits = galleryFrame.scrollHeight + offset + margin <= window.innerHeight;
 
-      info.dataset.stickyDisabled = String(!desktop || !fits);
+      galleryFrame.dataset.stickyDisabled = String(!desktop || !fits);
     };
 
     const schedule = () => {
@@ -229,7 +229,7 @@
     };
 
     const observer = new ResizeObserver(schedule);
-    observer.observe(info);
+    observer.observe(galleryFrame);
     if (header) observer.observe(header);
 
     window.addEventListener('resize', schedule, { passive: true });
