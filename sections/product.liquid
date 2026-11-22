@@ -46,26 +46,49 @@
         {% render 'product-gallery', product: product, section: section %}
       </div>
 
-      <div class="product-page__editorial">
+      <div
+        class="product-page__editorial"
+        style="
+          --editorial-gap: {{ section.settings.editorial_gap }}px;
+          --editorial-top-gap: {{ section.settings.editorial_top_gap }}px;
+        "
+      >
         {% for block in section.blocks %}
           {% case block.type %}
             {% when 'editorial-heading' %}
               {% if block.settings.heading != blank %}
-                <h2 class="product-page__editorial-heading" {{ block.shopify_attributes }}>
+                <h2
+                  class="product-page__editorial-heading{% if block.settings.use_color_scheme %} product-page__editorial--scheme color-{{ block.settings.color_scheme }}{% endif %}"
+                  style="text-align: {{ block.settings.alignment }};"
+                  {{ block.shopify_attributes }}
+                >
                   {{ block.settings.heading | escape }}
                 </h2>
               {% endif %}
 
             {% when 'editorial-text' %}
               {% if block.settings.content != blank %}
-                <div class="product-page__editorial-text rte" {{ block.shopify_attributes }}>
+                <div
+                  class="product-page__editorial-text rte{% if block.settings.use_color_scheme %} product-page__editorial--scheme color-{{ block.settings.color_scheme }}{% endif %}"
+                  style="text-align: {{ block.settings.alignment }};"
+                  {{ block.shopify_attributes }}
+                >
                   {{ block.settings.content }}
                 </div>
               {% endif %}
 
             {% when 'editorial-image' %}
               {% if block.settings.image != blank %}
-                <figure class="product-page__editorial-image" {{ block.shopify_attributes }}>
+                <figure
+                  class="product-page__editorial-image{% if block.settings.use_color_scheme %} product-page__editorial--scheme color-{{ block.settings.color_scheme }}{% endif %}"
+                  style="
+                    --editorial-image-ratio: {{ block.settings.aspect_ratio }};
+                    --editorial-image-fit: {{ block.settings.image_fit }};
+                    --editorial-image-radius: {{ block.settings.radius }}px;
+                    text-align: {{ block.settings.alignment }};
+                  "
+                  {{ block.shopify_attributes }}
+                >
                   {{
                     block.settings.image
                     | image_url: width: 1400
@@ -287,6 +310,30 @@
       "step": 2,
       "unit": "px",
       "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Gallery editorial content"
+    },
+    {
+      "type": "range",
+      "id": "editorial_top_gap",
+      "label": "Space below gallery",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "editorial_gap",
+      "label": "Space between editorial blocks",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 20
     },
     {
       "type": "checkbox",
@@ -645,6 +692,38 @@
           "id": "heading",
           "label": "Heading",
           "default": "From the greenhouse"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Text alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_color_scheme",
+          "label": "Use a separate color scheme",
+          "default": false
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "Color scheme",
+          "default": "scheme-1"
         }
       ]
     },
@@ -657,6 +736,38 @@
           "id": "content",
           "label": "Content",
           "default": "<p>Share the story behind this plant.</p>"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Text alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_color_scheme",
+          "label": "Use a separate color scheme",
+          "default": false
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "Color scheme",
+          "default": "scheme-1"
         }
       ]
     },
@@ -673,6 +784,92 @@
           "type": "text",
           "id": "caption",
           "label": "Caption"
+        },
+        {
+          "type": "select",
+          "id": "aspect_ratio",
+          "label": "Image aspect ratio",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Original"
+            },
+            {
+              "value": "1 / 1",
+              "label": "Square"
+            },
+            {
+              "value": "4 / 3",
+              "label": "Landscape"
+            },
+            {
+              "value": "3 / 4",
+              "label": "Portrait"
+            },
+            {
+              "value": "16 / 9",
+              "label": "Wide"
+            }
+          ],
+          "default": "auto"
+        },
+        {
+          "type": "select",
+          "id": "image_fit",
+          "label": "Image fit",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Cover"
+            },
+            {
+              "value": "contain",
+              "label": "Contain"
+            }
+          ],
+          "default": "cover"
+        },
+        {
+          "type": "range",
+          "id": "radius",
+          "label": "Corner radius",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Text alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_color_scheme",
+          "label": "Use a separate color scheme",
+          "default": false
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "Color scheme",
+          "default": "scheme-1"
         }
       ]
     }
