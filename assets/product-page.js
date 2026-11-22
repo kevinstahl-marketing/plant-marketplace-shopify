@@ -187,6 +187,9 @@
     const header = document.querySelector(
       '.shopify-section:has(> .site-header[data-sticky="true"])'
     );
+    const categoryNavigation = document.querySelector(
+      '.shopify-section:has(> category-navigation)'
+    );
     const margin = 16;
     let frame = 0;
 
@@ -210,7 +213,25 @@
         }
       }
 
-      const offset = Math.max(margin, headerBottom + margin);
+      let navigationBottom = 0;
+
+      if (categoryNavigation) {
+        const style = getComputedStyle(categoryNavigation);
+
+        if (style.position === 'sticky' ||
+            style.position === 'fixed') {
+          const bounds = categoryNavigation.getBoundingClientRect();
+
+          // Reserve space only while navigation occupies the top stack.
+          if (bounds.top <= headerBottom + margin &&
+              bounds.bottom > headerBottom) {
+            navigationBottom = bounds.bottom;
+          }
+        }
+      }
+
+      const occupiedBottom = Math.max(headerBottom, navigationBottom);
+      const offset = Math.max(margin, occupiedBottom + margin);
 
       root.style.setProperty(
         '--product-sticky-top',
@@ -231,6 +252,7 @@
     const observer = new ResizeObserver(schedule);
     observer.observe(galleryFrame);
     if (header) observer.observe(header);
+    if (categoryNavigation) observer.observe(categoryNavigation);
 
     window.addEventListener('resize', schedule, { passive: true });
     window.addEventListener('scroll', schedule, { passive: true });
