@@ -125,6 +125,7 @@
 .product-page__details summary {
   cursor: pointer;
   font-weight: 600;
+  list-style-position: outside;
 }
 
 .product-page__details-content {
@@ -291,10 +292,6 @@
 
 .product-page__custom-text {
   line-height: 1.65;
-}
-
-.product-page__details summary {
-  list-style-position: outside;
 }
 
 .product-page__details summary:focus-visible {

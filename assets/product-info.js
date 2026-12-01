@@ -9,6 +9,9 @@
 
       if (!form || !hiddenId || !selectedVariant) return;
 
+      const lifecycle = new AbortController();
+      const signal = lifecycle.signal;
+
       let requestController = null;
       let requestVersion = 0;
       let pending = false;
@@ -71,7 +74,10 @@
       };
 
       const synchronize = async event => {
-        if (!event.target.closest('[data-product-options]')) return;
+        if (
+          submitting ||
+          !event.target.closest('[data-product-options]')
+        ) return;
 
         const optionIds = getOptionIds();
 
@@ -127,7 +133,18 @@
             throw new Error('Missing product state');
           }
 
-          const variant = readVariant(incomingState);
+          const variant = JSON.parse(incomingState.textContent);
+
+          if (
+            variant !== null &&
+            (
+              typeof variant !== 'object' ||
+              !variant.id ||
+              typeof variant.available !== 'boolean'
+            )
+          ) {
+            throw new Error('Invalid product state');
+          }
 
           const selectors = [
             '[data-product-options]',
@@ -204,18 +221,18 @@
         }
       };
 
-      root.addEventListener('change', synchronize);
+      root.addEventListener('change', synchronize, { signal });
 
       form.addEventListener('submit', event => {
         if (pending || submitting || !canPurchase || !hiddenId.value) {
           event.preventDefault();
         }
-      });
+      }, { signal });
 
       root.addEventListener('product:dispose', () => {
         requestVersion++;
         requestController?.abort();
-        root.removeEventListener('change', synchronize);
+        lifecycle.abort();
       }, { once: true });
 
       if (initialVariant?.featured_media?.id) {
