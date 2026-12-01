@@ -1,4 +1,10 @@
 {% liquid
+  assign source_collections = section.settings.collections
+
+  if section.settings.collection_source == 'related' and collection != blank
+    assign source_collections = collection.metafields.custom.related_collections.value
+  endif
+
   assign resolved_style = section.settings.card_appearance
   assign resolved_darkness = section.settings.overlay_darkness
   assign resolved_radius = section.settings.card_radius
@@ -10,6 +16,8 @@
     assign resolved_hover = 'none'
   endif
 %}
+
+{% if source_collections != blank or request.design_mode %}
 
 {{ 'carousel.css' | asset_url | stylesheet_tag }}
 {{ 'featured-collections.css' | asset_url | stylesheet_tag }}
@@ -89,7 +97,7 @@
       data-carousel-track
       aria-label="Featured collections"
     >
-      {% for collection in section.settings.collections %}
+      {% for collection in source_collections %}
         {% liquid
           assign card_image = collection.image
           if card_image == blank
@@ -127,6 +135,8 @@
 
   </div>
 </section>
+
+{% endif %}
 
 {% schema %}
 {
@@ -451,6 +461,30 @@
         }
       ],
       "default": "0.8"
+    },
+    {
+      "type": "header",
+      "content": "Collection source"
+    },
+    {
+      "type": "select",
+      "id": "collection_source",
+      "label": "Collection source",
+      "options": [
+        {
+          "value": "manual",
+          "label": "Manually selected collections"
+        },
+        {
+          "value": "related",
+          "label": "Current collection's related collections"
+        }
+      ],
+      "default": "manual"
+    },
+    {
+      "type": "paragraph",
+      "content": "Related collections use the custom.related_collections collection metafield."
     },
     {
       "type": "collection_list",

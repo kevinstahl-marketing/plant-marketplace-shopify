@@ -16,10 +16,33 @@
     "main": {
       "type": "collection",
       "settings": {}
+    },
+    "related_collections": {
+      "type": "featured-collections",
+      "settings": {
+        "collection_source": "related",
+        "eyebrow": "",
+        "heading": "Explore categories",
+        "description": "",
+        "button_label": "",
+        "desktop_layout": "grid",
+        "mobile_layout": "carousel",
+        "columns": 5,
+        "mobile_visible": "2",
+        "mobile_columns": "2",
+        "padding_top": 16,
+        "padding_bottom": 24,
+        "gap": 16,
+        "image_ratio": "1",
+        "show_count": false,
+        "show_arrows": true,
+        "card_appearance": "editorial"
+      }
     }
   },
   "order": [
     "banner",
+    "related_collections",
     "main"
   ]
 }
