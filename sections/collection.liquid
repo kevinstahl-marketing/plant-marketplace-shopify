@@ -12,6 +12,10 @@
 <section
   class="collection-products full-width color-{{ section.settings.color_scheme }}"
   id="CollectionProducts-{{ section.id }}"
+  data-facets-root
+  data-section-id="{{ section.id }}"
+  data-loading-message="{{ 'facets.loading' | t | escape }}"
+  data-updated-message="{{ 'facets.updated' | t | escape }}"
   style="
     --grid-columns: {{ section.settings.columns }};
     --grid-mobile-columns: {{ section.settings.mobile_columns }};
@@ -22,6 +26,14 @@
   "
 >
   <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
+    <div
+      class="visually-hidden"
+      data-facets-status
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <div data-facets-content>
     {% paginate collection.products by section.settings.products_per_page %}
 
       {% liquid
@@ -101,6 +113,7 @@
         </div>
       </div>
     {% endpaginate %}
+    </div>
   </div>
 </section>
 

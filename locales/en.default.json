@@ -102,6 +102,8 @@
     "clear_all": "Clear all",
     "remove": "Remove filter",
     "from": "From",
-    "to": "To"
+    "to": "To",
+    "loading": "Updating products.",
+    "updated": "Products updated."
   }
 }

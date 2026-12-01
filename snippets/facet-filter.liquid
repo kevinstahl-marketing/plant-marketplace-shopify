@@ -22,6 +22,7 @@
 
 <details
   class="facets__group ui-disclosure"
+  data-facet-key="{{ filter.param_name | escape }}"
   {% if is_active %}open{% endif %}
 >
   <summary class="facets__summary">

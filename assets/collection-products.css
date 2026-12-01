@@ -15,8 +15,7 @@
   min-width: 0;
 }
 
-.collection-products__filters,
-.collection-products__results {
+.collection-products__filters {
   min-width: 0;
 }
 
@@ -27,6 +26,21 @@
       minmax(0, 4fr);
     gap: var(--space-8);
     align-items: start;
+  }
+}
+
+.collection-products__results {
+  min-width: 0;
+  transition: opacity var(--transition-fast);
+}
+
+[data-facets-root][data-loading] .collection-products__results {
+  opacity: .55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-products__results {
+    transition: none;
   }
 }
 
