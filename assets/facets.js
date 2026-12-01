@@ -2,25 +2,34 @@
   if (window.MarketplaceFacets) return;
   window.MarketplaceFacets = true;
 
-  const rootSelector = '[data-facets-root]';
+  const ROOT = '[data-facets-root]';
+  const FORM = '[data-facets-form]';
+  const RESULTS = '[data-facets-results]';
+
   const requests = new WeakMap();
 
-  function syncApply(form) {
-    const button = form.querySelector('[data-facets-apply]');
-
-    if (!button) return;
-
-    button.hidden = !form.querySelector('.facets__price input');
-  }
-
   function initialize(scope = document) {
-    scope.querySelectorAll('form.facets').forEach(syncApply);
+    scope.querySelectorAll(FORM).forEach(form => {
+      const button = form.querySelector('[data-facets-apply]');
+
+      if (button) {
+        button.hidden = !form.querySelector('.facets__price input');
+      }
+    });
   }
 
   function getFormUrl(form) {
     const url = new URL(form.action, window.location.origin);
+    const current = new URL(window.location.href);
 
     url.search = '';
+
+    // Preserve known storefront preview parameters.
+    for (const name of ['preview_theme_id', '_ab', '_fd', '_sc']) {
+      if (current.searchParams.has(name)) {
+        url.searchParams.set(name, current.searchParams.get(name));
+      }
+    }
 
     for (const [name, value] of new FormData(form)) {
       if (typeof value !== 'string' || value === '') continue;
@@ -33,25 +42,32 @@
 
   function captureState(root) {
     const active = document.activeElement;
-    const drawer = root.querySelector('ui-drawer');
-
-    const groups = new Map(
-      Array.from(root.querySelectorAll('[data-facet-key]'))
-        .map(group => [group.dataset.facetKey, group.open])
-    );
+    const focused = root.contains(active);
 
     return {
-      groups,
-      drawerOpen: Boolean(drawer?.dialog?.open),
-      drawerScroll: drawer?.body?.scrollTop || 0,
-      focusId: root.contains(active) ? active.id : null,
-      focusGroup: root.contains(active)
+      groups: new Map(
+        Array.from(root.querySelectorAll('[data-facet-key]'))
+          .map(group => [
+            group.dataset.facetKey,
+            group.open
+          ])
+      ),
+
+      focused,
+
+      focusId: focused ? active.id : null,
+
+      focusName: focused ? active.name : null,
+
+      focusValue: focused ? active.value : null,
+
+      focusGroup: focused
         ? active.closest('[data-facet-key]')?.dataset.facetKey
         : null
     };
   }
 
-  function restoreState(root, state, restoreFocus) {
+  function restoreState(root, state) {
     root.querySelectorAll('[data-facet-key]').forEach(group => {
       const key = group.dataset.facetKey;
 
@@ -60,20 +76,36 @@
       }
     });
 
-    const drawer = root.querySelector('ui-drawer');
+    if (!state.focused) return;
 
-    if (state.drawerOpen && drawer?.open && !drawer.isInline) {
-      drawer.open();
-      drawer.body.scrollTop = state.drawerScroll;
+    // Don't steal focus from persistent drawer controls.
+    if (root.contains(document.activeElement)) return;
+
+    let target;
+
+    if (state.focusName) {
+      target = Array.from(
+        root.querySelectorAll('input, select, button')
+      ).find(control =>
+        control.name === state.focusName &&
+        (
+          control.type !== 'checkbox' ||
+          control.value === state.focusValue
+        ) &&
+        !control.disabled
+      );
     }
 
-    if (!restoreFocus) return;
+    if (!target && state.focusId && !state.focusName) {
+      target = document.getElementById(state.focusId);
+    }
 
-    const target = state.focusId
-      ? document.getElementById(state.focusId)
-      : null;
-
-    if (target && root.contains(target) && !target.disabled) {
+    if (
+      target &&
+      root.contains(target) &&
+      !target.disabled &&
+      target.getClientRects().length
+    ) {
       target.focus({ preventScroll: true });
       return;
     }
@@ -81,29 +113,82 @@
     if (state.focusGroup) {
       const group = Array.from(
         root.querySelectorAll('[data-facet-key]')
-      ).find(item => item.dataset.facetKey === state.focusGroup);
+      ).find(item =>
+        item.dataset.facetKey === state.focusGroup
+      );
 
-      group?.querySelector('summary')?.focus({
-        preventScroll: true
-      });
+      const summary = group?.querySelector('summary');
+
+      if (summary?.getClientRects().length) {
+        summary.focus({ preventScroll: true });
+        return;
+      }
+    }
+
+    const results = root.querySelector(RESULTS);
+
+    // A removed chip or pagination link needs a stable
+    // focus destination.
+    if (results?.getClientRects().length &&
+        !root.querySelector('dialog[open]')) {
+      results.setAttribute('tabindex', '-1');
+      results.focus({ preventScroll: true });
     }
   }
 
   function setLoading(root, loading) {
     root.toggleAttribute('data-loading', loading);
 
-    const content = root.querySelector('[data-facets-content]');
+    const results = root.querySelector(RESULTS);
     const status = root.querySelector('[data-facets-status]');
 
     if (loading) {
-      content?.setAttribute('aria-busy', 'true');
+      results?.setAttribute('aria-busy', 'true');
 
       if (status) {
         status.textContent = root.dataset.loadingMessage;
       }
     } else {
-      content?.removeAttribute('aria-busy');
+      results?.removeAttribute('aria-busy');
     }
+  }
+
+  function updateRegions(root, incomingRoot) {
+    const currentForm = root.querySelector(FORM);
+    const incomingForm = incomingRoot.querySelector(FORM);
+
+    const currentResults = root.querySelector(RESULTS);
+    const incomingResults = incomingRoot.querySelector(RESULTS);
+
+    if (!currentResults || !incomingResults) {
+      throw new Error('Missing storefront results');
+    }
+
+    // A change to the available filter structure can
+    // require a native navigation to rebuild the layout.
+    if (Boolean(currentForm) !== Boolean(incomingForm)) {
+      throw new Error('Filter layout changed');
+    }
+
+    const currentDrawer = root.querySelector('ui-drawer');
+    const incomingDrawer = incomingRoot.querySelector('ui-drawer');
+
+    if (Boolean(currentDrawer) !== Boolean(incomingDrawer)) {
+      throw new Error('Drawer layout changed');
+    }
+
+    const state = captureState(root);
+
+    // Preserve the actual dialog and its top-layer state.
+    // Only refresh its server-rendered form.
+    if (currentForm && incomingForm) {
+      currentForm.replaceWith(incomingForm);
+    }
+
+    currentResults.replaceWith(incomingResults);
+
+    initialize(root);
+    restoreState(root, state);
   }
 
   async function render(root, url, options = {}) {
@@ -115,11 +200,12 @@
     requests.get(root)?.abort();
 
     const controller = new AbortController();
-    requests.set(root, controller);
 
+    requests.set(root, controller);
     setLoading(root, true);
 
     const requestUrl = new URL(url);
+
     requestUrl.searchParams.set(
       'section_id',
       root.dataset.sectionId
@@ -127,7 +213,8 @@
 
     try {
       const response = await fetch(requestUrl, {
-        signal: controller.signal
+        signal: controller.signal,
+        credentials: 'same-origin'
       });
 
       if (!response.ok) {
@@ -147,25 +234,11 @@
 
       const incomingRoot = html.getElementById(root.id);
 
-      const incoming = incomingRoot?.querySelector(
-        '[data-facets-content]'
-      );
-
-      const current = root.querySelector('[data-facets-content]');
-
-      if (!incoming || !current) {
-        throw new Error('Missing section content');
+      if (!incomingRoot) {
+        throw new Error('Missing storefront section');
       }
 
-      const restoreFocus = root.contains(document.activeElement);
-
-      const state = captureState(root);
-      root.querySelector('ui-drawer')?.close?.();
-
-      current.replaceWith(incoming);
-
-      initialize(root);
-      restoreState(root, state, restoreFocus);
+      updateRegions(root, incomingRoot);
 
       if (history && url.href !== window.location.href) {
         window.history.pushState(null, '', url.href);
@@ -178,12 +251,11 @@
       }
 
       if (scrollToResults) {
-        root.scrollIntoView({
+        root.querySelector(RESULTS)?.scrollIntoView({
           behavior: 'instant',
           block: 'start'
         });
       }
-
     } catch (error) {
       if (
         controller.signal.aborted ||
@@ -193,9 +265,9 @@
 
       console.error('Storefront filtering failed:', error);
 
-      // Native navigation remains the recovery path.
+      // Only navigate when the AJAX request cannot
+      // safely produce a valid storefront state.
       window.location.assign(url.href);
-
     } finally {
       if (requests.get(root) === controller) {
         requests.delete(root);
@@ -204,38 +276,34 @@
     }
   }
 
-  // Native form submission, progressively enhanced.
   document.addEventListener('submit', event => {
     const form = event.target;
 
-    if (!form.matches('form.facets')) return;
-    if (event.defaultPrevented) return;
+    if (!form.matches(FORM) || event.defaultPrevented) return;
 
-    const root = form.closest(rootSelector);
+    const root = form.closest(ROOT);
 
-    if (!root || window.Shopify?.designMode) return;
+    if (!root) return;
 
     event.preventDefault();
 
     render(root, getFormUrl(form));
   });
 
-  // Automatically apply checkbox and sorting changes.
   document.addEventListener('change', event => {
     const control = event.target;
 
     if (!control.matches(
-      '.facets input[type="checkbox"], select[name="sort_by"]'
+      'input[type="checkbox"], select[name="sort_by"]'
     )) return;
 
     const form = control.form;
 
-    if (!form?.matches('.facets')) return;
+    if (!form?.matches(FORM)) return;
 
     form.requestSubmit();
   });
 
-  // Active chips, filter resets and pagination.
   document.addEventListener('click', event => {
     if (
       event.defaultPrevented ||
@@ -252,9 +320,9 @@
 
     if (!link) return;
 
-    const root = link.closest(rootSelector);
+    const root = link.closest(ROOT);
 
-    if (!root || window.Shopify?.designMode) return;
+    if (!root) return;
 
     const url = new URL(link.href);
 
@@ -267,18 +335,15 @@
 
     event.preventDefault();
 
-    if (root.hasAttribute('data-loading')) return;
+    if (requests.has(root)) return;
 
     render(root, url, {
       scrollToResults: Boolean(link.closest('.ui-pagination'))
     });
   });
 
-  // Restore results during back and forward navigation.
   window.addEventListener('popstate', () => {
-    if (window.Shopify?.designMode) return;
-
-    document.querySelectorAll(rootSelector).forEach(root => {
+    document.querySelectorAll(ROOT).forEach(root => {
       render(root, new URL(window.location.href), {
         history: false
       });
@@ -300,7 +365,7 @@
   });
 
   document.addEventListener('shopify:section:unload', event => {
-    event.target.querySelectorAll(rootSelector).forEach(root => {
+    event.target.querySelectorAll(ROOT).forEach(root => {
       requests.get(root)?.abort();
       requests.delete(root);
     });

@@ -6,6 +6,7 @@
     title: Accessible drawer title
     content: Captured HTML
     responsive: Inline on desktop, modal on mobile
+    close_label: Optional footer dismissal label
 {% endcomment %}
 
 {% assign material = settings.overlay_material | default: 'shelter' %}
@@ -64,14 +65,16 @@
 
     <div class="ui-drawer__body" data-drawer-body></div>
 
-    <div class="ui-drawer__footer">
-      <button
-        type="button"
-        class="ui-button ui-button--primary"
-        data-drawer-close
-      >
-        {{ 'facets.view_products' | t }}
-      </button>
-    </div>
+    {% if close_label != blank %}
+      <div class="ui-drawer__footer">
+        <button
+          type="button"
+          class="ui-button ui-button--primary"
+          data-drawer-close
+        >
+          {{ close_label | escape }}
+        </button>
+      </div>
+    {% endif %}
   </dialog>
 </ui-drawer>

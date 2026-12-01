@@ -65,6 +65,7 @@
             {% if has_filters %}
               {% assign drawer_id = 'FacetsDrawer-' | append: section.id %}
               {% assign drawer_title = 'facets.title' | t %}
+              {% assign drawer_close_label = 'facets.view_products' | t %}
 
               <h2 class="facets__heading">{{ drawer_title }}</h2>
 
@@ -72,7 +73,8 @@
                 id: drawer_id,
                 title: drawer_title,
                 content: facets_content,
-                responsive: true
+                responsive: true,
+                close_label: drawer_close_label
               %}
             {% else %}
               {{ facets_content }}
@@ -80,7 +82,7 @@
           </aside>
         {% endif %}
 
-        <div class="collection-products__results">
+        <div class="collection-products__results" data-facets-results>
           <div class="collection-products__toolbar">
             <p class="collection-products__count">
               {{ 'collections.product_count' | t: count: collection.products_count }}
