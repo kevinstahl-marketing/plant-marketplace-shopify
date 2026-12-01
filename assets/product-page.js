@@ -8,6 +8,8 @@
     if (instances.has(root)) return;
     instances.add(root);
 
+    let activateMedia = null;
+
     const gallery = root.querySelector('[data-product-gallery]');
     const viewport = gallery?.querySelector('[data-gallery-viewport]');
 
@@ -104,6 +106,16 @@
         viewport.addEventListener('scrollend', settle);
       }
 
+      activateMedia = mediaId => {
+        if (!mediaId) return;
+
+        const index = slides.findIndex(
+          slide => String(slide.dataset.mediaId) === String(mediaId)
+        );
+
+        if (index !== -1) goTo(index);
+      };
+
       if (slides.length) setActive(0);
     }
 
@@ -136,11 +148,15 @@
       }).format(cents / 100);
     };
 
-    const updateVariant = id => {
+    const updateVariant = (id, updateUrl = true) => {
       const variant = variants.find(item => String(item.id) === String(id));
       if (!variant) return;
 
       hiddenId.value = variant.id;
+
+      const mediaId = variant.featured_media?.id;
+
+      if (mediaId) activateMedia?.(mediaId);
 
       if (price) price.textContent = formatMoney(variant.price);
 
@@ -162,14 +178,24 @@
         inventory.textContent = variant.available ? 'In stock' : 'Sold out';
       }
 
-      const url = new URL(window.location.href);
-      url.searchParams.set('variant', variant.id);
-      window.history.replaceState({}, '', url);
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('variant', variant.id);
+        window.history.replaceState({}, '', url);
+      }
     };
 
     select?.addEventListener('change', event => {
       updateVariant(event.target.value);
     });
+
+    const initialVariant = variants.find(
+      item => String(item.id) === String(hiddenId.value)
+    );
+
+    if (initialVariant?.featured_media?.id) {
+      activateMedia?.(initialVariant.featured_media.id);
+    }
   }
 
 

@@ -16,7 +16,7 @@
         <option
           value="{{ variant.id }}"
           {% if variant.id == current_variant.id %}selected{% endif %}
-          {% unless variant.available %}disabled{% endunless %}
+
         >
           {{ variant.title | escape }}
           {% unless variant.available %} — Sold out{% endunless %}
