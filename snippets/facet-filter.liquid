@@ -1,0 +1,110 @@
+{% comment %}
+  Reusable storefront filter group.
+
+  Accepts:
+    filter: Shopify filter object
+    section_id: Unique section identifier
+{% endcomment %}
+
+{% liquid
+  assign is_active = false
+
+  if filter.active_values.size > 0
+    assign is_active = true
+  endif
+
+  if filter.type == 'price_range'
+    if filter.min_value.value != nil or filter.max_value.value != nil
+      assign is_active = true
+    endif
+  endif
+%}
+
+<details
+  class="facets__group"
+  {% if is_active %}open{% endif %}
+>
+  <summary class="facets__summary">
+    <span>
+      {{ filter.label | escape }}
+
+      {% if filter.active_values.size > 0 %}
+        <span class="facets__selected-count">
+          ({{ filter.active_values.size }})
+        </span>
+      {% endif %}
+    </span>
+
+    <svg
+      class="facets__chevron"
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </summary>
+
+  <div class="facets__content">
+    {% case filter.type %}
+      {% when 'boolean', 'list' %}
+        <ul class="facets__values" role="list">
+          {% for value in filter.values %}
+            {% assign input_id = section_id
+              | append: '-'
+              | append: filter.param_name
+              | append: '-'
+              | append: forloop.index
+            %}
+
+            <li>
+              <label class="facets__value" for="{{ input_id | escape }}">
+                <input
+                  type="checkbox"
+                  class="ui-checkbox"
+                  id="{{ input_id | escape }}"
+                  name="{{ value.param_name | escape }}"
+                  value="{{ value.value | escape }}"
+                  {% if value.active %}checked{% endif %}
+                  {% if value.count == 0 and value.active == false %}
+                    disabled
+                  {% endif %}
+                >
+
+                {% if filter.presentation == 'swatch' and value.swatch != blank %}
+                  {% render 'swatch', swatch: value.swatch %}
+                {% endif %}
+
+                <span class="facets__value-label">
+                  {{ value.label | escape }}
+                </span>
+
+                <span class="facets__value-count">
+                  {{ value.count }}
+                </span>
+              </label>
+            </li>
+          {% endfor %}
+        </ul>
+
+      {% when 'price_range' %}
+        {% render 'facet-price',
+          filter: filter,
+          section_id: section_id
+        %}
+    {% endcase %}
+
+    {% if is_active %}
+      <a
+        href="{{ filter.url_to_remove | escape }}"
+        class="facets__reset ui-button ui-button--link"
+      >
+        {{ 'facets.reset' | t }}
+      </a>
+    {% endif %}
+  </div>
+</details>

@@ -93,5 +93,15 @@
       "gallery": "Product media",
       "view": "View media {{ number }}"
     }
+  },
+  "facets": {
+    "filter": "Filter",
+    "sort_by": "Sort by",
+    "apply": "Apply",
+    "reset": "Reset",
+    "clear_all": "Clear all",
+    "remove": "Remove filter",
+    "from": "From",
+    "to": "To"
   }
 }

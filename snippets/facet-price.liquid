@@ -1,0 +1,63 @@
+{% comment %}
+  Native price range facet.
+  Shopify monetary values are converted from subunits.
+{% endcomment %}
+
+{% liquid
+  assign range_max = filter.range_max | divided_by: 100.0
+
+  assign min_id = section_id | append: '-price-min'
+  assign max_id = section_id | append: '-price-max'
+%}
+
+<div class="facets__price">
+  <div class="facets__price-field">
+    <label for="{{ min_id }}">
+      {{ 'facets.from' | t }}
+    </label>
+
+    <div class="facets__price-input">
+      <span aria-hidden="true">{{ cart.currency.symbol }}</span>
+
+      <input
+        class="ui-input"
+        type="number"
+        inputmode="decimal"
+        id="{{ min_id }}"
+        name="{{ filter.min_value.param_name }}"
+        min="0"
+        max="{{ range_max }}"
+        step="any"
+        placeholder="0"
+        {% if filter.min_value.value != nil %}
+          value="{{ filter.min_value.value | divided_by: 100.0 }}"
+        {% endif %}
+      >
+    </div>
+  </div>
+
+  <div class="facets__price-field">
+    <label for="{{ max_id }}">
+      {{ 'facets.to' | t }}
+    </label>
+
+    <div class="facets__price-input">
+      <span aria-hidden="true">{{ cart.currency.symbol }}</span>
+
+      <input
+        class="ui-input"
+        type="number"
+        inputmode="decimal"
+        id="{{ max_id }}"
+        name="{{ filter.max_value.param_name }}"
+        min="0"
+        max="{{ range_max }}"
+        step="any"
+        placeholder="{{ range_max }}"
+        {% if filter.max_value.value != nil %}
+          value="{{ filter.max_value.value | divided_by: 100.0 }}"
+        {% endif %}
+      >
+    </div>
+  </div>
+</div>

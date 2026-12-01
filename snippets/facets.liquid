@@ -1,0 +1,101 @@
+{% comment %}
+  Shared storefront filtering form.
+
+  Accepts:
+    results: Collection or search object
+    section_id: Unique section identifier
+    action_url: Form destination
+    clear_url: URL with filters removed
+    enable_filtering: Boolean
+    enable_sorting: Boolean
+{% endcomment %}
+
+<form
+  class="facets"
+  action="{{ action_url | escape }}"
+  method="get"
+  id="FacetsForm-{{ section_id }}"
+>
+  {% if results.terms != nil %}
+    <input
+      type="hidden"
+      name="q"
+      value="{{ results.terms | escape }}"
+    >
+  {% endif %}
+
+  {% if enable_sorting %}
+    {% render 'sort-options',
+      results: results,
+      section_id: section_id
+    %}
+  {% elsif results.sort_by != blank %}
+    <input
+      type="hidden"
+      name="sort_by"
+      value="{{ results.sort_by | escape }}"
+    >
+  {% endif %}
+
+  {% if enable_filtering and results.filters.size > 0 %}
+    <details class="facets__panel">
+      <summary class="facets__panel-toggle">
+        {{ 'facets.filter' | t }}
+
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16M7 12h10M10 17h4"/>
+        </svg>
+      </summary>
+
+      <div class="facets__groups">
+        {% for filter in results.filters %}
+          {% render 'facet-filter',
+            filter: filter,
+            section_id: section_id
+          %}
+        {% endfor %}
+      </div>
+    </details>
+  {% elsif enable_filtering == false %}
+    {% for filter in results.filters %}
+      {% if filter.type == 'price_range' %}
+        {% if filter.min_value.value != nil %}
+          <input type="hidden"
+            name="{{ filter.min_value.param_name }}"
+            value="{{ filter.min_value.value | divided_by: 100.0 }}">
+        {% endif %}
+        {% if filter.max_value.value != nil %}
+          <input type="hidden"
+            name="{{ filter.max_value.param_name }}"
+            value="{{ filter.max_value.value | divided_by: 100.0 }}">
+        {% endif %}
+      {% else %}
+        {% for value in filter.active_values %}
+          <input type="hidden"
+            name="{{ value.param_name | escape }}"
+            value="{{ value.value | escape }}">
+        {% endfor %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+
+  <button
+    class="ui-button ui-button--primary"
+    type="submit"
+  >
+    {{ 'facets.apply' | t }}
+  </button>
+</form>
+
+{% render 'active-filters',
+  results: results,
+  clear_url: clear_url
+%}

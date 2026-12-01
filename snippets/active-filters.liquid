@@ -1,0 +1,61 @@
+{% comment %}
+  Shared active filter navigation.
+
+  Accepts:
+    results: Collection or search object
+    clear_url: URL with filters removed
+{% endcomment %}
+
+{% capture filter_chips %}
+  {% for filter in results.filters %}
+    {% if filter.type == 'price_range' %}
+      {% if filter.min_value.value != nil or filter.max_value.value != nil %}
+        {% assign minimum = filter.min_value.value | default: 0 %}
+        {% assign maximum = filter.max_value.value | default: filter.range_max %}
+
+        <a
+          class="ui-chip"
+          href="{{ filter.url_to_remove | escape }}"
+        >
+          <span>
+            {{ minimum | money }} – {{ maximum | money }}
+          </span>
+          <span aria-hidden="true">×</span>
+          <span class="facets__sr-only">
+            {{ 'facets.remove' | t }}
+          </span>
+        </a>
+      {% endif %}
+    {% else %}
+      {% for value in filter.active_values %}
+        <a
+          class="ui-chip"
+          href="{{ value.url_to_remove | escape }}"
+        >
+          <span>
+            {{ filter.label | escape }}: {{ value.label | escape }}
+          </span>
+          <span aria-hidden="true">×</span>
+          <span class="facets__sr-only">
+            {{ 'facets.remove' | t }}
+          </span>
+        </a>
+      {% endfor %}
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+
+{% assign filter_chips = filter_chips | strip %}
+
+{% if filter_chips != blank %}
+  <div class="facets__active">
+    {{ filter_chips }}
+
+    <a
+      class="ui-button ui-button--link"
+      href="{{ clear_url | escape }}"
+    >
+      {{ 'facets.clear_all' | t }}
+    </a>
+  </div>
+{% endif %}
