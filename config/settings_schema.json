@@ -458,5 +458,81 @@
         "default": 18
       }
     ]
+  },
+  {
+    "name": "Overlays",
+    "settings": [
+      {
+        "type": "color_scheme",
+        "id": "overlay_color_scheme",
+        "label": "Overlay color scheme",
+        "default": "scheme-1"
+      },
+      {
+        "type": "select",
+        "id": "overlay_material",
+        "label": "Overlay material",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "shelter",
+            "label": "Shelter glass"
+          },
+          {
+            "value": "cloudlight",
+            "label": "Cloudlight glass"
+          },
+          {
+            "value": "mist",
+            "label": "Morning mist glass"
+          }
+        ],
+        "default": "shelter"
+      },
+      {
+        "type": "range",
+        "id": "drawer_width",
+        "label": "Drawer maximum width",
+        "min": 300,
+        "max": 600,
+        "step": 20,
+        "unit": "px",
+        "default": 420
+      },
+      {
+        "type": "range",
+        "id": "overlay_corner_radius",
+        "label": "Overlay corner radius",
+        "min": 0,
+        "max": 32,
+        "step": 2,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "overlay_backdrop_opacity",
+        "label": "Backdrop darkness",
+        "min": 0,
+        "max": 80,
+        "step": 5,
+        "unit": "%",
+        "default": 30
+      },
+      {
+        "type": "header",
+        "content": "Dropdowns"
+      },
+      {
+        "type": "checkbox",
+        "id": "enhanced_selects",
+        "label": "Use enhanced dropdown appearance",
+        "info": "Uses customizable native dropdowns in supported browsers.",
+        "default": true
+      }
+    ]
   }
 ]

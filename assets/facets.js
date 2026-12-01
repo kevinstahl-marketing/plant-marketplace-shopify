@@ -3,23 +3,7 @@
   window.MarketplaceFacets = true;
 
   const rootSelector = '[data-facets-root]';
-  const desktop = window.matchMedia('(min-width: 990px)');
   const requests = new WeakMap();
-
-  function syncPanel(panel) {
-    const summary = panel.querySelector('summary');
-
-    if (!summary) return;
-
-    if (desktop.matches) {
-      panel.open = true;
-      panel.setAttribute('data-desktop-open', '');
-      summary.setAttribute('tabindex', '-1');
-    } else {
-      panel.removeAttribute('data-desktop-open');
-      summary.removeAttribute('tabindex');
-    }
-  }
 
   function syncApply(form) {
     const button = form.querySelector('[data-facets-apply]');
@@ -30,7 +14,6 @@
   }
 
   function initialize(scope = document) {
-    scope.querySelectorAll('.facets__panel').forEach(syncPanel);
     scope.querySelectorAll('form.facets').forEach(syncApply);
   }
 
@@ -50,7 +33,7 @@
 
   function captureState(root) {
     const active = document.activeElement;
-    const panel = root.querySelector('.facets__panel');
+    const drawer = root.querySelector('ui-drawer');
 
     const groups = new Map(
       Array.from(root.querySelectorAll('[data-facet-key]'))
@@ -59,7 +42,8 @@
 
     return {
       groups,
-      panelOpen: panel?.open,
+      drawerOpen: Boolean(drawer?.dialog?.open),
+      drawerScroll: drawer?.body?.scrollTop || 0,
       focusId: root.contains(active) ? active.id : null,
       focusGroup: root.contains(active)
         ? active.closest('[data-facet-key]')?.dataset.facetKey
@@ -76,10 +60,11 @@
       }
     });
 
-    const panel = root.querySelector('.facets__panel');
+    const drawer = root.querySelector('ui-drawer');
 
-    if (panel && state.panelOpen !== undefined) {
-      panel.open = desktop.matches || state.panelOpen;
+    if (state.drawerOpen && drawer?.open && !drawer.isInline) {
+      drawer.open();
+      drawer.body.scrollTop = state.drawerScroll;
     }
 
     if (!restoreFocus) return;
@@ -132,8 +117,6 @@
     const controller = new AbortController();
     requests.set(root, controller);
 
-    const state = captureState(root);
-
     setLoading(root, true);
 
     const requestUrl = new URL(url);
@@ -175,6 +158,9 @@
       }
 
       const restoreFocus = root.contains(document.activeElement);
+
+      const state = captureState(root);
+      root.querySelector('ui-drawer')?.close?.();
 
       current.replaceWith(incoming);
 
@@ -251,13 +237,6 @@
 
   // Active chips, filter resets and pagination.
   document.addEventListener('click', event => {
-    const summary = event.target.closest('.facets__panel > summary');
-
-    if (summary && desktop.matches) {
-      event.preventDefault();
-      return;
-    }
-
     if (
       event.defaultPrevented ||
       event.button !== 0 ||
@@ -304,10 +283,6 @@
         history: false
       });
     });
-  });
-
-  desktop.addEventListener('change', () => {
-    document.querySelectorAll('.facets__panel').forEach(syncPanel);
   });
 
   if (document.readyState === 'loading') {

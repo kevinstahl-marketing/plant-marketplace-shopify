@@ -32,6 +32,9 @@
     {% endcase %};
     --control-button-border-width: {% if settings.button_border == 'subtle' %}1px{% else %}2px{% endif %};
     --control-input-radius: {{ settings.input_corner_radius }}px;
+    --drawer-width: {{ settings.drawer_width | default: 420 }}px;
+    --overlay-radius: {{ settings.overlay_corner_radius | default: 16 }}px;
+    --overlay-backdrop-opacity: {{ settings.overlay_backdrop_opacity | default: 30, allow_false: true }}%;
 
   }
 

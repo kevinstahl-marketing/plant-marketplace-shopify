@@ -35,32 +35,14 @@
   {% endunless %}
 
   {% if enable_filtering and results.filters.size > 0 %}
-    <details class="facets__panel ui-disclosure">
-      <summary class="facets__panel-toggle">
-        {{ 'facets.filter' | t }}
-
-        <svg
-          viewBox="0 0 24 24"
-          width="20"
-          height="20"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          aria-hidden="true"
-        >
-          <path d="M4 7h16M7 12h10M10 17h4"/>
-        </svg>
-      </summary>
-
-      <div class="facets__groups">
-        {% for filter in results.filters %}
-          {% render 'facet-filter',
-            filter: filter,
-            section_id: section_id
-          %}
-        {% endfor %}
-      </div>
-    </details>
+    <div class="facets__groups">
+      {% for filter in results.filters %}
+        {% render 'facet-filter',
+          filter: filter,
+          section_id: section_id
+        %}
+      {% endfor %}
+    </div>
   {% elsif enable_filtering == false %}
     {% for filter in results.filters %}
       {% if filter.type == 'price_range' %}

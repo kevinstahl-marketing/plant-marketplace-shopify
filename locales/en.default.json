@@ -65,6 +65,9 @@
       "previous": "Previous page",
       "next": "Next page",
       "page": "Page {{ number }}"
+    },
+    "overlay": {
+      "close": "Close"
     }
   },
   "products": {
@@ -104,6 +107,8 @@
     "from": "From",
     "to": "To",
     "loading": "Updating products.",
-    "updated": "Products updated."
+    "updated": "Products updated.",
+    "title": "Filters",
+    "view_products": "View products"
   }
 }

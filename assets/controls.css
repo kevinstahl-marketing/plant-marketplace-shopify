@@ -513,6 +513,45 @@
   }
 }
 
+/* Enhanced native select picker.
+   Unsupported browsers retain the standard native menu. */
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+  body[data-enhanced-selects] .ui-select > select,
+  body[data-enhanced-selects] .ui-select > select::picker(select) {
+    appearance: base-select;
+  }
+
+  body[data-enhanced-selects] .ui-select > select {
+    padding-inline-end: var(--space-4);
+  }
+
+  body[data-enhanced-selects] .ui-select > svg {
+    display: none;
+  }
+
+  body[data-enhanced-selects] .ui-select > select::picker(select) {
+    margin-block: var(--space-2);
+    padding: var(--space-1);
+    border: 1px solid var(--color-border);
+    border-radius: var(--overlay-radius);
+    background: var(--color-background);
+    color: var(--color-foreground);
+    box-shadow: var(--shadow-md);
+  }
+
+  body[data-enhanced-selects] .ui-select option {
+    padding: var(--space-3);
+    border-radius: var(--control-input-radius);
+    color: inherit;
+  }
+
+  body[data-enhanced-selects] .ui-select option:checked,
+  body[data-enhanced-selects] .ui-select option:hover {
+    background: var(--color-surface-muted);
+  }
+}
+
 /* Native disclosure control */
 
 .ui-disclosure > summary {

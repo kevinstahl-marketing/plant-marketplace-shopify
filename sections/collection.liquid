@@ -51,14 +51,32 @@
       <div class="collection-products__layout{% if has_filters %} collection-products__layout--facets{% endif %}">
         {% if has_filters or section.settings.enable_sorting %}
           <aside class="collection-products__filters">
-            {% render 'facets',
-              results: collection,
-              section_id: section.id,
-              action_url: collection.url,
-              clear_url: clear_url,
-              enable_filtering: section.settings.enable_filtering,
-              enable_sorting: section.settings.enable_sorting
-            %}
+            {% capture facets_content %}
+              {% render 'facets',
+                results: collection,
+                section_id: section.id,
+                action_url: collection.url,
+                clear_url: clear_url,
+                enable_filtering: section.settings.enable_filtering,
+                enable_sorting: section.settings.enable_sorting
+              %}
+            {% endcapture %}
+
+            {% if has_filters %}
+              {% assign drawer_id = 'FacetsDrawer-' | append: section.id %}
+              {% assign drawer_title = 'facets.title' | t %}
+
+              <h2 class="facets__heading">{{ drawer_title }}</h2>
+
+              {% render 'drawer',
+                id: drawer_id,
+                title: drawer_title,
+                content: facets_content,
+                responsive: true
+              %}
+            {% else %}
+              {{ facets_content }}
+            {% endif %}
           </aside>
         {% endif %}
 

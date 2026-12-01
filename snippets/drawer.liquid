@@ -1,0 +1,77 @@
+{% comment %}
+  Reusable responsive drawer.
+
+  Accepts:
+    id: Unique drawer identifier
+    title: Accessible drawer title
+    content: Captured HTML
+    responsive: Inline on desktop, modal on mobile
+{% endcomment %}
+
+{% assign material = settings.overlay_material | default: 'shelter' %}
+
+<ui-drawer
+  class="ui-drawer"
+  {% if responsive %}data-responsive{% endif %}
+>
+  <button
+    type="button"
+    class="ui-button ui-button--secondary ui-drawer__trigger"
+    data-drawer-open
+    aria-controls="{{ id | escape }}"
+    aria-haspopup="dialog"
+    hidden
+  >
+    {{ title | escape }}
+  </button>
+
+  <div data-drawer-inline>
+    <div data-drawer-content>
+      {{ content }}
+    </div>
+  </div>
+
+  <dialog
+    id="{{ id | escape }}"
+    class="ui-drawer__dialog color-{{ settings.overlay_color_scheme.id | default: 'scheme-1' }}{% unless material == 'solid' %} glass-surface glass-surface--{{ material }}{% endunless %}"
+    aria-labelledby="{{ id | escape }}-Title"
+    scroll-lock
+  >
+    <div class="ui-drawer__header">
+      <h2 id="{{ id | escape }}-Title" class="ui-drawer__title">
+        {{ title | escape }}
+      </h2>
+
+      <button
+        type="button"
+        class="ui-button ui-button--quiet ui-drawer__close"
+        data-drawer-close
+        aria-label="{{ 'general.overlay.close' | t | escape }}"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="m6 6 12 12M18 6 6 18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="ui-drawer__body" data-drawer-body></div>
+
+    <div class="ui-drawer__footer">
+      <button
+        type="button"
+        class="ui-button ui-button--primary"
+        data-drawer-close
+      >
+        {{ 'facets.view_products' | t }}
+      </button>
+    </div>
+  </dialog>
+</ui-drawer>

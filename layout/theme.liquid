@@ -15,6 +15,7 @@
     {{ 'block-layout.css' | asset_url | stylesheet_tag }}
     {{ 'greenhouse.css' | asset_url | stylesheet_tag }}
     {{ 'glass.css' | asset_url | stylesheet_tag }}
+    {{ 'drawer.css' | asset_url | stylesheet_tag }}
     {{ 'card.css' | asset_url | stylesheet_tag }}
 
     {% # Social, title, etc. %}
@@ -25,12 +26,16 @@
     <script src="{{ 'quantity-input.js' | asset_url }}" defer></script>
     <script src="{{ 'cart-service.js' | asset_url }}" defer></script>
     <script src="{{ 'cart-indicator.js' | asset_url }}" defer></script>
+    <script src="{{ 'drawer.js' | asset_url }}" defer></script>
   </head>
 
   <body
     class="color-scheme-1"
     data-atmosphere="{{ settings.greenhouse_atmosphere | default: 'day' }}"
     data-glass="{{ settings.greenhouse_glass | default: 'mist' }}"
+    {% if settings.enhanced_selects %}
+      data-enhanced-selects
+    {% endif %}
   >
     {% sections 'header-group' %}
 
