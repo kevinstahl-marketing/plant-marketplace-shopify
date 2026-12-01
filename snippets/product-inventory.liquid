@@ -1,9 +1,19 @@
 {% comment %}
-  Renders the product-inventory product section block.
+  Availability of the selected variant.
 {% endcomment %}
 
-<div class="product-page__inventory" {{ block.shopify_attributes }}>
+<div
+  class="product-page__inventory"
+  data-product-inventory-region
+  {{ block.shopify_attributes }}
+>
   <span data-product-inventory aria-live="polite">
-    {% if current_variant.available %}In stock{% else %}Sold out{% endif %}
+    {% if current_variant == blank %}
+      Unavailable
+    {% elsif current_variant.available %}
+      In stock
+    {% else %}
+      Sold out
+    {% endif %}
   </span>
 </div>

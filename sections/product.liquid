@@ -1,4 +1,6 @@
 {{ 'product-page.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-gallery.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'product-page.js' | asset_url }}" defer="defer"></script>
 
 {% liquid
@@ -39,6 +41,8 @@
     --product-thumbnail-size: {{ section.settings.thumbnail_size }}px;
   "
   data-product-page
+  data-section-id="{{ section.id }}"
+  data-product-url="{{ product.url }}"
 >
   <div class="container product-page__layout">
     <div class="product-page__media">
@@ -72,6 +76,7 @@
           type="hidden"
           name="id"
           value="{{ current_variant.id }}"
+          {% if current_variant == blank %}disabled{% endif %}
           data-product-variant-id
         >
 
@@ -108,8 +113,8 @@
           </div>
         {% endif %}
 
-        <script type="application/json" data-product-variants>
-          {{ product.variants | json }}
+        <script type="application/json" data-selected-variant>
+          {{ current_variant | json }}
         </script>
       {% endform %}
     </div>
@@ -495,6 +500,22 @@
           "id": "label",
           "label": "Label",
           "default": "Choose an option"
+        },
+        {
+          "type": "select",
+          "id": "picker_style",
+          "label": "Picker style",
+          "options": [
+            {
+              "value": "pills",
+              "label": "Pills"
+            },
+            {
+              "value": "dropdown",
+              "label": "Dropdowns"
+            }
+          ],
+          "default": "pills"
         }
       ]
     },

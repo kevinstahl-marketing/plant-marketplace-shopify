@@ -1,27 +1,28 @@
 {% comment %}
-  Renders the product-variants product section block.
+  Product option selection.
+  Variant state is resolved by Shopify.
 {% endcomment %}
 
 {% unless product.has_only_default_variant %}
   <div class="product-page__field" {{ block.shopify_attributes }}>
-    <label for="ProductVariants-{{ section.id }}">
-      {{ block.settings.label | escape }}
-    </label>
-    <select
-      id="ProductVariants-{{ section.id }}"
-      class="ui-input product-page__variant-select"
-      data-product-variant-select
-    >
-      {% for variant in product.variants %}
-        <option
-          value="{{ variant.id }}"
-          {% if variant.id == current_variant.id %}selected{% endif %}
-
-        >
-          {{ variant.title | escape }}
-          {% unless variant.available %} — Sold out{% endunless %}
-        </option>
+    <div data-product-options>
+      {% for option in product.options_with_values %}
+        {% render 'product-option-picker',
+          option: option,
+          picker_style: block.settings.picker_style,
+          section_id: section.id
+        %}
       {% endfor %}
-    </select>
+    </div>
+
+    <noscript>
+      <p>Enable JavaScript to change product options.</p>
+    </noscript>
+
+    <p
+      data-product-option-error
+      role="alert"
+      hidden
+    ></p>
   </div>
 {% endunless %}

@@ -1,0 +1,212 @@
+(() => {
+  if (window.MarketplaceProductInfo) return;
+
+  window.MarketplaceProductInfo = {
+    initialize(root, activateMedia) {
+      const form = root.querySelector('.product-page__form');
+      const hiddenId = root.querySelector('[data-product-variant-id]');
+      const selectedVariant = root.querySelector('[data-selected-variant]');
+
+      if (!form || !hiddenId || !selectedVariant) return;
+
+      let requestController = null;
+      let requestVersion = 0;
+      let pending = false;
+      let canPurchase = false;
+
+      const readVariant = element => {
+        try {
+          return JSON.parse(element.textContent);
+        } catch {
+          return null;
+        }
+      };
+
+      const initialVariant = readVariant(selectedVariant);
+      canPurchase = Boolean(initialVariant?.available);
+
+      const setPurchaseState = () => {
+        const button = root.querySelector('[data-product-add]');
+        const checkout = root.querySelector('.product-page__dynamic-checkout');
+
+        if (button) button.disabled = pending || !canPurchase;
+
+        if (checkout) {
+          checkout.hidden = pending || !canPurchase;
+        }
+      };
+
+      const getOptionIds = () => {
+        return Array.from(root.querySelectorAll('[data-product-option]'))
+          .sort((a, b) => Number(a.dataset.optionPosition) -
+                          Number(b.dataset.optionPosition))
+          .map(group => {
+            const selected = group.querySelector('input:checked') ||
+              group.querySelector('select')?.selectedOptions[0];
+
+            return selected?.dataset.optionValueId;
+          });
+      };
+
+      const showError = message => {
+        const error = root.querySelector('[data-product-option-error]');
+
+        if (!error) return;
+
+        error.textContent = message;
+        error.hidden = !message;
+      };
+
+      const synchronize = async event => {
+        if (!event.target.closest('[data-product-options]')) return;
+
+        const optionIds = getOptionIds();
+
+        if (!optionIds.length || optionIds.some(id => !id)) return;
+
+        requestController?.abort();
+
+        const controller = new AbortController();
+        requestController = controller;
+
+        const version = ++requestVersion;
+
+        pending = true;
+        canPurchase = false;
+        hiddenId.disabled = true;
+        setPurchaseState();
+
+        root.setAttribute('aria-busy', 'true');
+        showError('');
+
+        const requestUrl = new URL(
+          root.dataset.productUrl,
+          window.location.origin
+        );
+
+        requestUrl.searchParams.set('section_id', root.dataset.sectionId);
+        requestUrl.searchParams.set('option_values', optionIds.join(','));
+
+        const focusedId = document.activeElement?.id;
+        const focusedPosition = document.activeElement
+          ?.closest('[data-product-option]')?.dataset.optionPosition;
+
+        try {
+          const response = await fetch(requestUrl, {
+            signal: controller.signal
+          });
+
+          if (!response.ok) {
+            throw new Error(`Product request failed: ${response.status}`);
+          }
+
+          const html = new DOMParser().parseFromString(
+            await response.text(),
+            'text/html'
+          );
+
+          if (version !== requestVersion || !root.isConnected) return;
+
+          const incoming = html.querySelector('[data-product-page]');
+          const incomingState = incoming?.querySelector('[data-selected-variant]');
+
+          if (!incomingState) {
+            throw new Error('Missing product state');
+          }
+
+          const variant = readVariant(incomingState);
+
+          const selectors = [
+            '[data-product-options]',
+            '[data-product-price-region]',
+            '[data-product-inventory-region]',
+            '[data-product-buy-region]'
+          ];
+
+          selectors.forEach(selector => {
+            const current = root.querySelector(selector);
+            const next = incoming.querySelector(selector);
+
+            if (current && next) {
+              current.replaceWith(next);
+            }
+          });
+
+          selectedVariant.textContent = incomingState.textContent;
+
+          hiddenId.value = variant?.id || '';
+          hiddenId.disabled = !variant;
+          hiddenId.dispatchEvent(new Event('change', { bubbles: true }));
+
+          canPurchase = Boolean(variant?.available);
+
+          if (variant?.featured_media?.id) {
+            activateMedia?.(variant.featured_media.id);
+          }
+
+          if (!window.Shopify?.designMode) {
+            const url = new URL(window.location.href);
+
+            url.searchParams.delete('variant');
+            url.searchParams.delete('option_values');
+
+            if (variant?.id) {
+              url.searchParams.set('variant', variant.id);
+            } else {
+              url.searchParams.set('option_values', optionIds.join(','));
+            }
+
+            window.history.replaceState(window.history.state, '', url);
+          }
+
+          if (focusedId) {
+            const target = document.getElementById(focusedId);
+
+            if (target && root.contains(target)) {
+              target.focus({ preventScroll: true });
+            }
+          } else if (focusedPosition) {
+            const group = Array.from(
+              root.querySelectorAll('[data-product-option]')
+            ).find(item => item.dataset.optionPosition === focusedPosition);
+
+            group?.querySelector('select, input:checked')
+              ?.focus({ preventScroll: true });
+          }
+        } catch (error) {
+          if (error.name === 'AbortError' || version !== requestVersion) return;
+
+          console.error('Product option update failed:', error);
+
+          showError('Unable to update product options. Please select an option again.');
+        } finally {
+          if (version === requestVersion) {
+            pending = false;
+            root.removeAttribute('aria-busy');
+            setPurchaseState();
+          }
+        }
+      };
+
+      root.addEventListener('change', synchronize);
+
+      form.addEventListener('submit', event => {
+        if (pending || !canPurchase || !hiddenId.value) {
+          event.preventDefault();
+        }
+      });
+
+      root.addEventListener('product:dispose', () => {
+        requestVersion++;
+        requestController?.abort();
+        root.removeEventListener('change', synchronize);
+      }, { once: true });
+
+      if (initialVariant?.featured_media?.id) {
+        activateMedia?.(initialVariant.featured_media.id);
+      }
+
+      setPurchaseState();
+    }
+  };
+})();

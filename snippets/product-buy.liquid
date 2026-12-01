@@ -1,8 +1,12 @@
 {% comment %}
-  Renders the product-buy product section block.
+  Primary product purchase control.
 {% endcomment %}
 
-<div class="product-page__buy-buttons" {{ block.shopify_attributes }}>
+<div
+  class="product-page__buy-buttons"
+  data-product-buy-region
+  {{ block.shopify_attributes }}
+>
   <button
     type="submit"
     name="add"
@@ -11,7 +15,13 @@
     {% unless current_variant.available %}disabled{% endunless %}
   >
     <span data-product-add-label>
-      {% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}
+      {% if current_variant == blank %}
+        Unavailable
+      {% elsif current_variant.available %}
+        Add to cart
+      {% else %}
+        Sold out
+      {% endif %}
     </span>
   </button>
 </div>

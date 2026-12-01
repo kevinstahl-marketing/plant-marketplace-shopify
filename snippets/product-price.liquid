@@ -1,11 +1,24 @@
 {% comment %}
-  Renders the product-price product section block.
+  Server-rendered, market-aware variant pricing.
 {% endcomment %}
 
-<div class="product-page__price" {{ block.shopify_attributes }}>
-  <span data-product-price>{{ current_variant.price | money }}</span>
-  <s data-product-compare-price
-    {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}>
-    {{ current_variant.compare_at_price | money }}
-  </s>
+<div
+  class="product-page__price"
+  data-product-price-region
+  aria-live="polite"
+  {{ block.shopify_attributes }}
+>
+  {% if current_variant != blank %}
+    <span data-product-price>
+      {{ current_variant.price | money }}
+    </span>
+    <s
+      data-product-compare-price
+      {% unless current_variant.compare_at_price > current_variant.price %}
+        hidden
+      {% endunless %}
+    >
+      {{ current_variant.compare_at_price | money }}
+    </s>
+  {% endif %}
 </div>

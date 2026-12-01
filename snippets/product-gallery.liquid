@@ -56,7 +56,7 @@
           {% unless section.settings.gallery_show_arrows %}hidden{% endunless %}>
           <button
             type="button"
-            class="product-gallery__arrow"
+            class="control-arrow product-gallery__arrow"
             data-gallery-prev
             aria-label="Previous product media"
             disabled
@@ -66,7 +66,7 @@
 
           <button
             type="button"
-            class="product-gallery__arrow"
+            class="control-arrow product-gallery__arrow"
             data-gallery-next
             aria-label="Next product media"
           >
@@ -92,7 +92,11 @@
         {% endfor %}
       </div>
 
-      <div class="product-gallery__thumbnails" aria-label="Product media">
+      <div
+        class="product-gallery__thumbnails"
+        data-gallery-thumbnails
+        aria-label="Product media"
+      >
         {% for media in product.media %}
           <button
             type="button"

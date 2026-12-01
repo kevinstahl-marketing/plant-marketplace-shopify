@@ -1,0 +1,67 @@
+{% comment %}
+  Renders an individual Shopify product option.
+
+  Accepts:
+    option: Product option
+    picker_style: pills or dropdown
+    section_id: Unique section identifier
+{% endcomment %}
+
+<fieldset
+  class="ui-option-group"
+  data-product-option
+  data-option-position="{{ option.position }}"
+>
+  <legend class="ui-option-group__legend">
+    {{ option.name | escape }}
+  </legend>
+
+  {% if picker_style == 'dropdown' %}
+    <select
+      class="ui-input ui-option-group__select"
+      data-option-select
+      aria-label="{{ option.name | escape }}"
+    >
+      {% for value in option.values %}
+        <option
+          value="{{ value.name | escape }}"
+          data-option-value-id="{{ value.id }}"
+          data-available="{{ value.available }}"
+          {% if value.selected %}selected{% endif %}
+        >
+          {{ value.name | escape }}
+        </option>
+      {% endfor %}
+    </select>
+  {% else %}
+    <div class="ui-option-group__values">
+      {% for value in option.values %}
+        {% assign input_id = section_id
+          | append: '-option-'
+          | append: option.position
+          | append: '-'
+          | append: forloop.index0
+        %}
+
+        <div class="ui-option">
+          <input
+            class="ui-option__input"
+            type="radio"
+            id="{{ input_id }}"
+            name="{{ section_id }}-option-{{ option.position }}"
+            value="{{ value.name | escape }}"
+            data-option-value-id="{{ value.id }}"
+          data-available="{{ value.available }}"
+            {% if value.selected %}checked{% endif %}
+          >
+          <label
+            class="ui-option__label"
+            for="{{ input_id }}"
+          >
+            {{ value.name | escape }}
+          </label>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</fieldset>

@@ -94,12 +94,12 @@
 .control-arrow {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: var(--control-arrow-size, 42px);
+  height: var(--control-arrow-size, 42px);
   padding: 0;
-  border: 1px solid currentColor;
+  border: 1px solid var(--control-arrow-border, currentColor);
   border-radius: 50%;
-  background: transparent;
+  background: var(--control-arrow-background, transparent);
   color: inherit;
   font: inherit;
   cursor: pointer;
@@ -182,5 +182,100 @@
 
   .ui-button--link:not(:disabled):hover {
     opacity: 0.75;
+  }
+}
+
+/* Reusable option selection controls */
+
+.ui-option-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+}
+
+.ui-option-group__legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: inherit;
+}
+
+.ui-option-group__values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ui-option-group__select {
+  width: 100%;
+}
+
+.ui-option {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ui-option__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.ui-option__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  max-width: 100%;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--control-input-radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.ui-option__input[data-available="false"] + .ui-option__label {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  border-style: dashed;
+}
+
+.ui-option__input:checked + .ui-option__label {
+  border-color: var(--color-foreground);
+  background: var(--color-surface-muted);
+  box-shadow: inset 0 0 0 1px var(--color-foreground);
+}
+
+.ui-option__input:focus-visible + .ui-option__label {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .ui-option__input:not(:checked) + .ui-option__label:hover {
+    border-color: var(--color-foreground);
+    background: var(--color-surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-option__label {
+    transition: none;
   }
 }
