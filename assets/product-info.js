@@ -12,6 +12,7 @@
       let requestController = null;
       let requestVersion = 0;
       let pending = false;
+      let submitting = false;
       let canPurchase = false;
 
       const readVariant = element => {
@@ -29,10 +30,22 @@
         const button = root.querySelector('[data-product-add]');
         const checkout = root.querySelector('.product-page__dynamic-checkout');
 
-        if (button) button.disabled = pending || !canPurchase;
+        if (button) button.disabled = pending || submitting || !canPurchase;
 
         if (checkout) {
-          checkout.hidden = pending || !canPurchase;
+          checkout.hidden = pending || submitting || !canPurchase;
+        }
+
+        root.querySelectorAll('[data-product-option]').forEach(group => {
+          group.disabled = submitting;
+        });
+
+        const quantity = root.querySelector(
+          '[data-product-quantity-region] input'
+        );
+
+        if (quantity) {
+          quantity.disabled = submitting || pending || !canPurchase;
         }
       };
 
@@ -192,7 +205,7 @@
       root.addEventListener('change', synchronize);
 
       form.addEventListener('submit', event => {
-        if (pending || !canPurchase || !hiddenId.value) {
+        if (pending || submitting || !canPurchase || !hiddenId.value) {
           event.preventDefault();
         }
       });
@@ -208,6 +221,21 @@
       }
 
       setPurchaseState();
+
+      window.MarketplaceProductForm?.initialize(root, {
+        canSubmit() {
+          return !pending &&
+            !submitting &&
+            canPurchase &&
+            Boolean(hiddenId.value) &&
+            !hiddenId.disabled;
+        },
+
+        setSubmitting(value) {
+          submitting = value;
+          setPurchaseState();
+        }
+      });
     }
   };
 })();

@@ -1,5 +1,6 @@
 {% comment %}
   Primary product purchase control.
+  Commerce operations belong to the shared cart service.
 {% endcomment %}
 
 <div
@@ -12,16 +13,27 @@
     name="add"
     class="ui-button ui-button--primary product-page__add-to-cart"
     data-product-add
+    data-loading-label="{{ 'products.purchase.adding' | t | escape }}"
+    data-success-message="{{ 'products.purchase.added' | t | escape }}"
+    data-error-message="{{ 'products.purchase.error' | t | escape }}"
     {% unless current_variant.available %}disabled{% endunless %}
   >
     <span data-product-add-label>
       {% if current_variant == blank %}
-        Unavailable
+        {{ 'products.purchase.unavailable' | t }}
       {% elsif current_variant.available %}
-        Add to cart
+        {{ 'products.purchase.add_to_cart' | t }}
       {% else %}
-        Sold out
+        {{ 'products.purchase.sold_out' | t }}
       {% endif %}
     </span>
   </button>
+
+  <div
+    class="product-page__purchase-feedback"
+    data-product-feedback
+    role="status"
+    aria-live="polite"
+    hidden
+  ></div>
 </div>

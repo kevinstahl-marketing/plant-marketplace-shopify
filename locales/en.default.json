@@ -55,5 +55,15 @@
       "increase": "Increase quantity",
       "decrease": "Decrease quantity"
     }
+  },
+  "products": {
+    "purchase": {
+      "add_to_cart": "Add to cart",
+      "adding": "Adding…",
+      "added": "Added to your cart.",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "error": "Unable to add this item. Please check your cart before trying again."
+    }
   }
 }

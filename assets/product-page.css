@@ -502,3 +502,15 @@
   min-width: 0;
   gap: var(--product-block-gap, 18px);
 }
+
+/* Product purchase feedback */
+
+.product-page__purchase-feedback {
+  font-size: var(--text-sm);
+  color: var(--color-foreground);
+}
+
+.product-page__purchase-feedback[data-status="error"] {
+  border-inline-start: 2px solid currentColor;
+  padding-inline-start: var(--space-3);
+}
