@@ -1,5 +1,3 @@
-{{ 'grid.css' | asset_url | stylesheet_tag }}
-
 <div
   class="theme-grid-section full-width color-{{ section.settings.color_scheme }}"
   style="
@@ -11,7 +9,7 @@
   "
 >
   <div
-    class="theme-grid"
+    class="theme-grid layout-grid"
     style="
       --grid-columns: {{ section.settings.columns }};
       --grid-tablet-columns: {{ section.settings.tablet_columns }};

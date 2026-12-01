@@ -11,9 +11,9 @@
   class="collection-products color-{{ section.settings.color_scheme }}"
   id="CollectionProducts-{{ section.id }}"
   style="
-    --collection-columns: {{ section.settings.columns }};
-    --collection-mobile-columns: {{ section.settings.mobile_columns }};
-    --collection-gap: {{ section.settings.gap }}px;
+    --grid-columns: {{ section.settings.columns }};
+    --grid-mobile-columns: {{ section.settings.mobile_columns }};
+    --grid-gap: {{ section.settings.gap }}px;
     --collection-padding-top: {{ section.settings.padding_top }}px;
     --collection-padding-bottom: {{ section.settings.padding_bottom }}px;
     --product-card-radius: {{ section.settings.card_radius }}px;
@@ -29,7 +29,7 @@
       </div>
 
       {% if collection.products.size > 0 %}
-        <div class="collection-products__grid">
+        <div class="layout-grid">
           {% for product in collection.products %}
             <div class="collection-products__item{% if section.settings.use_card_color_scheme %} color-{{ section.settings.card_color_scheme }}{% endif %}">
               {% render 'product-card',
