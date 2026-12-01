@@ -1,0 +1,57 @@
+/* Collection listing layout.
+   Product appearance belongs to product-card.css. */
+
+.collection-products {
+  padding-block:
+    var(--collection-padding-top)
+    var(--collection-padding-bottom);
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.collection-products__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.collection-products__count {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.collection-products__grid {
+  display: grid;
+  grid-template-columns:
+    repeat(var(--collection-columns), minmax(0, 1fr));
+  gap: var(--collection-gap);
+  align-items: stretch;
+}
+
+.collection-products__item {
+  min-width: 0;
+}
+
+.collection-products__empty {
+  padding-block: var(--space-8);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 750px) and (max-width: 989px) {
+  .collection-products__grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 749px) {
+  .collection-products__grid {
+    grid-template-columns:
+      repeat(var(--collection-mobile-columns), minmax(0, 1fr));
+  }
+}

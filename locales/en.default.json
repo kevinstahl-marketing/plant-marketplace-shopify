@@ -28,7 +28,12 @@
     }
   },
   "collections": {
-    "title": "Collections"
+    "title": "Collections",
+    "product_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "empty": "No products found."
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
@@ -54,6 +59,12 @@
       "label": "Quantity",
       "increase": "Increase quantity",
       "decrease": "Decrease quantity"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {{ number }}"
     }
   },
   "products": {

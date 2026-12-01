@@ -1,0 +1,56 @@
+{% comment %}
+  Shared native Shopify pagination.
+
+  Accepts:
+    paginate: Shopify pagination object
+{% endcomment %}
+
+{% if paginate.pages > 1 %}
+  <nav
+    class="ui-pagination"
+    aria-label="{{ 'general.pagination.label' | t | escape }}"
+  >
+    {% if paginate.previous %}
+      <a
+        class="control-arrow"
+        href="{{ paginate.previous.url }}"
+        aria-label="{{ 'general.pagination.previous' | t | escape }}"
+      >
+        <span aria-hidden="true">&#8249;</span>
+      </a>
+    {% endif %}
+
+    {% for part in paginate.parts %}
+      {% if part.is_link %}
+        <a
+          class="ui-pagination__page"
+          href="{{ part.url }}"
+          aria-label="{{ 'general.pagination.page' | t: number: part.title | escape }}"
+        >
+          {{ part.title }}
+        </a>
+      {% elsif part.title == paginate.current_page %}
+        <span
+          class="ui-pagination__page"
+          aria-current="page"
+        >
+          {{ part.title }}
+        </span>
+      {% else %}
+        <span class="ui-pagination__ellipsis">
+          {{ part.title }}
+        </span>
+      {% endif %}
+    {% endfor %}
+
+    {% if paginate.next %}
+      <a
+        class="control-arrow"
+        href="{{ paginate.next.url }}"
+        aria-label="{{ 'general.pagination.next' | t | escape }}"
+      >
+        <span aria-hidden="true">&#8250;</span>
+      </a>
+    {% endif %}
+  </nav>
+{% endif %}

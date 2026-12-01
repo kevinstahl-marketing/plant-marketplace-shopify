@@ -1,0 +1,141 @@
+{{ 'collection-banner.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="collection-banner color-{{ section.settings.color_scheme }}"
+  data-image-position="{{ section.settings.image_position }}"
+  data-alignment="{{ section.settings.alignment }}"
+  style="
+    --banner-padding: {{ section.settings.padding }}px;
+    --banner-image-radius: {{ section.settings.image_radius }}px;
+  "
+>
+  <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
+    {% assign banner_image = section.settings.image | default: collection.image %}
+
+    <div class="collection-banner__layout{% if section.settings.show_image and banner_image != blank %} collection-banner__layout--with-image{% endif %}">
+      {% if section.settings.show_image and banner_image != blank %}
+        <div class="collection-banner__media">
+          {{
+            banner_image
+            | image_url: width: 1800
+            | image_tag:
+              class: 'collection-banner__image',
+              loading: 'eager',
+              widths: '480, 750, 990, 1200, 1800',
+              sizes: '(min-width: 750px) 50vw, 100vw'
+          }}
+        </div>
+      {% endif %}
+
+      <div class="collection-banner__content">
+        {% if section.settings.eyebrow != blank %}
+          <p class="collection-banner__eyebrow">
+            {{ section.settings.eyebrow | escape }}
+          </p>
+        {% endif %}
+
+        <h1 class="collection-banner__title">
+          {{ collection.title | escape }}
+        </h1>
+
+        {% if section.settings.show_description and collection.description != blank %}
+          <div class="collection-banner__description">
+            {{ collection.description }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection banner",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show collection description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show collection image",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Override collection image"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        {"value": "left", "label": "Left"},
+        {"value": "right", "label": "Right"},
+        {"value": "top", "label": "Above content"}
+      ],
+      "default": "right"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text alignment",
+      "options": [
+        {"value": "left", "label": "Left"},
+        {"value": "center", "label": "Center"},
+        {"value": "right", "label": "Right"}
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Vertical spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Image corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection banner"
+    }
+  ]
+}
+{% endschema %}
