@@ -120,6 +120,7 @@
             '[data-product-options]',
             '[data-product-price-region]',
             '[data-product-inventory-region]',
+            '[data-product-quantity-region]',
             '[data-product-buy-region]'
           ];
 

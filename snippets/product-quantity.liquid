@@ -1,17 +1,37 @@
 {% comment %}
-  Renders the product-quantity product section block.
+  Product-specific quantity configuration.
+  Rendering and interaction belong to the shared quantity control.
 {% endcomment %}
 
-<div class="product-page__field" {{ block.shopify_attributes }}>
-  <label for="ProductQuantity-{{ section.id }}">Quantity</label>
-  <input
-    id="ProductQuantity-{{ section.id }}"
-    class="ui-input product-page__quantity"
-    type="number"
-    name="quantity"
-    value="1"
-    min="1"
-    step="1"
-    inputmode="numeric"
-  >
+{% liquid
+  assign quantity_id = 'ProductQuantity-' | append: section.id
+  assign minimum = current_variant.quantity_rule.min | default: 1
+  assign increment = current_variant.quantity_rule.increment | default: 1
+  assign maximum = current_variant.quantity_rule.max
+
+  assign quantity_disabled = false
+
+  unless current_variant.available
+    assign quantity_disabled = true
+  endunless
+%}
+
+<div
+  class="product-page__field"
+  data-product-quantity-region
+  {{ block.shopify_attributes }}
+>
+  <label for="{{ quantity_id }}">
+    {{ 'general.quantity.label' | t }}
+  </label>
+
+  {% render 'quantity-input',
+    input_id: quantity_id,
+    name: 'quantity',
+    value: minimum,
+    minimum: minimum,
+    maximum: maximum,
+    increment: increment,
+    disabled: quantity_disabled
+  %}
 </div>

@@ -104,10 +104,6 @@
   font-weight: 600;
 }
 
-.product-page__quantity {
-  width: 100px;
-}
-
 .product-page__buy-buttons {
   display: grid;
   gap: 12px;

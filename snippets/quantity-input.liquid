@@ -1,0 +1,50 @@
+{% comment %}
+  Reusable quantity input.
+
+  Accepts:
+    input_id: Unique input identifier
+    name: Form field name
+    value: Initial quantity
+    minimum: Minimum quantity
+    maximum: Optional maximum
+    increment: Quantity step
+    disabled: Disable the control
+{% endcomment %}
+
+<quantity-input class="ui-quantity">
+  <button
+    type="button"
+    class="ui-quantity__button"
+    data-quantity-decrease
+    aria-label="{{ 'general.quantity.decrease' | t }}"
+    hidden
+    disabled
+  >
+    <span aria-hidden="true">−</span>
+  </button>
+
+  <input
+    class="ui-input ui-quantity__input"
+    id="{{ input_id }}"
+    type="number"
+    name="{{ name | default: 'quantity' }}"
+    value="{{ value | default: 1 }}"
+    min="{{ minimum | default: 1 }}"
+    step="{{ increment | default: 1 }}"
+    {% if maximum != blank %}max="{{ maximum }}"{% endif %}
+    {% if disabled %}disabled{% endif %}
+    inputmode="numeric"
+    required
+  >
+
+  <button
+    type="button"
+    class="ui-quantity__button"
+    data-quantity-increase
+    aria-label="{{ 'general.quantity.increase' | t }}"
+    hidden
+    disabled
+  >
+    <span aria-hidden="true">+</span>
+  </button>
+</quantity-input>
