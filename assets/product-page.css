@@ -134,47 +134,64 @@
 }
 
 .product-gallery {
+  --gallery-thumb-size: var(--product-thumbnail-size, 72px);
+  --gallery-thumb-padding: var(--space-1);
+  --gallery-thumb-track: calc(
+    var(--gallery-thumb-size) + 2 * var(--gallery-thumb-padding)
+  );
+
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "stage"
+    "dots"
+    "thumbnails";
   gap: var(--space-3);
   min-width: 0;
 }
 
 .product-gallery--left {
   grid-template-columns:
-    calc(var(--product-thumbnail-size) + 8px)
+    var(--gallery-thumb-track)
     minmax(0, 1fr);
+  grid-template-areas:
+    "thumbnails stage"
+    ". dots";
 }
 
 .product-gallery--right {
   grid-template-columns:
     minmax(0, 1fr)
-    calc(var(--product-thumbnail-size) + 8px);
+    var(--gallery-thumb-track);
+  grid-template-areas:
+    "stage thumbnails"
+    "dots .";
 }
 
-.product-gallery--left .product-gallery__stage {
-  grid-column: 2;
-  grid-row: 1;
+.product-gallery--bottom:not(:has(.product-gallery__dots:not([hidden]))) {
+  grid-template-areas:
+    "stage"
+    "thumbnails";
 }
 
-.product-gallery--left .product-gallery__thumbnails {
-  grid-column: 1;
-  grid-row: 1;
+.product-gallery--left:not(:has(.product-gallery__dots:not([hidden]))) {
+  grid-template-areas: "thumbnails stage";
 }
 
-.product-gallery--right .product-gallery__stage {
-  grid-column: 1;
-  grid-row: 1;
+.product-gallery--right:not(:has(.product-gallery__dots:not([hidden]))) {
+  grid-template-areas: "stage thumbnails";
 }
 
-.product-gallery--right .product-gallery__thumbnails {
-  grid-column: 2;
-  grid-row: 1;
+.product-gallery:not(:has(.product-gallery__thumbnails)) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "stage";
 }
 
 .product-gallery__stage {
+  grid-area: stage;
   position: relative;
   min-width: 0;
+  align-self: start;
 }
 
 .product-gallery__viewport {
@@ -210,11 +227,12 @@
 }
 
 .product-gallery__thumbnails {
+  grid-area: thumbnails;
   display: flex;
   gap: var(--space-2);
   min-width: 0;
   min-height: 0;
-  padding: 4px;
+  padding: var(--gallery-thumb-padding);
   overflow: auto;
   scrollbar-width: none;
 }
@@ -225,22 +243,27 @@
 
 .product-gallery--bottom .product-gallery__thumbnails {
   flex-direction: row;
+  justify-content: safe center;
   overflow-x: auto;
   overflow-y: hidden;
+  overscroll-behavior-inline: contain;
 }
 
 .product-gallery--left .product-gallery__thumbnails,
 .product-gallery--right .product-gallery__thumbnails {
   flex-direction: column;
+  align-items: center;
   overflow-x: hidden;
   overflow-y: auto;
-  max-height: var(--product-gallery-max-height, 500px);
+  overscroll-behavior-block: contain;
+  contain: size;
+  align-self: stretch;
 }
 
 .product-gallery__thumbnail {
-  flex: 0 0 var(--product-thumbnail-size, 72px);
-  width: var(--product-thumbnail-size, 72px);
-  height: var(--product-thumbnail-size, 72px);
+  flex: 0 0 var(--gallery-thumb-size);
+  width: var(--gallery-thumb-size);
+  height: var(--gallery-thumb-size);
   padding: 0;
   overflow: hidden;
   border: 2px solid transparent;
@@ -266,6 +289,7 @@
 }
 
 .product-gallery__empty {
+  grid-area: stage;
   padding: 20%;
   background: var(--color-surface);
   border-radius: var(--product-gallery-radius, 12px);
@@ -337,10 +361,9 @@
     font-size: clamp(1.8rem, 8vw, 2.5rem);
   }
 
-  .product-gallery__thumbnail {
-    flex-basis: min(var(--product-thumbnail-size, 72px), 64px);
-    width: min(var(--product-thumbnail-size, 72px), 64px);
-    height: min(var(--product-thumbnail-size, 72px), 64px);
+  .product-gallery {
+    --gallery-thumb-size:
+      min(var(--product-thumbnail-size, 72px), 64px);
   }
 }
 
@@ -395,6 +418,7 @@
 }
 
 .product-gallery__dots {
+  grid-area: dots;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -427,11 +451,6 @@
 .product-gallery__dot:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
-}
-
-.product-gallery--left .product-gallery__dots,
-.product-gallery--right .product-gallery__dots {
-  grid-column: 1 / -1;
 }
 
 @media (prefers-reduced-motion: reduce) {
