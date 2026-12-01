@@ -30,6 +30,9 @@
           {% if value.selected %}selected{% endif %}
         >
           {{ value.name | escape }}
+          {% unless value.available %}
+            — {{ 'products.options.unavailable' | t }}
+          {% endunless %}
         </option>
       {% endfor %}
     </select>
@@ -51,7 +54,7 @@
             name="{{ section_id }}-option-{{ option.position }}"
             value="{{ value.name | escape }}"
             data-option-value-id="{{ value.id }}"
-          data-available="{{ value.available }}"
+            data-available="{{ value.available }}"
             {% if value.selected %}checked{% endif %}
           >
           <label

@@ -9,11 +9,11 @@
 >
   <span data-product-inventory aria-live="polite">
     {% if current_variant == blank %}
-      Unavailable
+      {{ 'products.inventory.unavailable' | t }}
     {% elsif current_variant.available %}
-      In stock
+      {{ 'products.inventory.in_stock' | t }}
     {% else %}
-      Sold out
+      {{ 'products.inventory.sold_out' | t }}
     {% endif %}
   </span>
 </div>

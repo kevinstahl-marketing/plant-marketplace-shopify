@@ -58,7 +58,7 @@
             type="button"
             class="control-arrow product-gallery__arrow"
             data-gallery-prev
-            aria-label="Previous product media"
+            aria-label="{{ 'products.media.previous' | t | escape }}"
             disabled
           >
             <span aria-hidden="true">&#8249;</span>
@@ -68,7 +68,7 @@
             type="button"
             class="control-arrow product-gallery__arrow"
             data-gallery-next
-            aria-label="Next product media"
+            aria-label="{{ 'products.media.next' | t | escape }}"
           >
             <span aria-hidden="true">&#8250;</span>
           </button>
@@ -78,7 +78,7 @@
 
     {% if product.media.size > 1 %}
       <div class="product-gallery__dots"
-        aria-label="Product media navigation"
+        aria-label="{{ 'products.media.navigation' | t | escape }}"
         {% unless section.settings.gallery_show_dots %}hidden{% endunless %}>
         {% for media in product.media %}
           <button
@@ -86,7 +86,7 @@
             class="product-gallery__dot"
             data-gallery-dot
             data-gallery-index="{{ forloop.index0 }}"
-            aria-label="View media {{ forloop.index }}"
+            aria-label="{{ 'products.media.view' | t: number: forloop.index | escape }}"
             aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
           ></button>
         {% endfor %}
@@ -95,7 +95,7 @@
       <div
         class="product-gallery__thumbnails"
         data-gallery-thumbnails
-        aria-label="Product media"
+        aria-label="{{ 'products.media.gallery' | t | escape }}"
       >
         {% for media in product.media %}
           <button
@@ -103,7 +103,7 @@
             class="product-gallery__thumbnail"
             data-gallery-thumbnail
             data-target="{{ gallery_id }}-{{ media.id }}"
-            aria-label="View media {{ forloop.index }}"
+            aria-label="{{ 'products.media.view' | t: number: forloop.index | escape }}"
             aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
           >
             {{

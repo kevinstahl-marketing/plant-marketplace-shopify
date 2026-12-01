@@ -16,11 +16,12 @@
     </div>
 
     <noscript>
-      <p>Enable JavaScript to change product options.</p>
+      <p>{{ 'products.options.javascript_required' | t }}</p>
     </noscript>
 
     <p
       data-product-option-error
+      data-message="{{ 'products.options.update_error' | t | escape }}"
       role="alert"
       hidden
     ></p>

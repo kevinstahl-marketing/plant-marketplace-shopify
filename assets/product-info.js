@@ -192,7 +192,9 @@
 
           console.error('Product option update failed:', error);
 
-          showError('Unable to update product options. Please select an option again.');
+          showError(
+            root.querySelector('[data-product-option-error]')?.dataset.message || ''
+          );
         } finally {
           if (version === requestVersion) {
             pending = false;

@@ -84,6 +84,8 @@
         <div class="product-page__blocks">
           {% for block in section.blocks %}
             {% case block.type %}
+            {% when '@app' %}
+              {% render block %}
             {% when 'product-vendor' %}
               {% render 'product-vendor', block: block, product: product, section: section, current_variant: current_variant %}
             {% when 'product-title' %}
@@ -767,6 +769,9 @@
           "default": "scheme-1"
         }
       ]
+    },
+    {
+      "type": "@app"
     }
   ]
 }

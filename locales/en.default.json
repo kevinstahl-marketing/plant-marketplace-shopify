@@ -64,6 +64,23 @@
       "sold_out": "Sold out",
       "unavailable": "Unavailable",
       "error": "Unable to add this item. Please check your cart before trying again."
+    },
+    "inventory": {
+      "in_stock": "In stock",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable"
+    },
+    "options": {
+      "javascript_required": "Enable JavaScript to change product options.",
+      "update_error": "Unable to update product options. Please select an option again.",
+      "unavailable": "Unavailable"
+    },
+    "media": {
+      "previous": "Previous product media",
+      "next": "Next product media",
+      "navigation": "Product media navigation",
+      "gallery": "Product media",
+      "view": "View media {{ number }}"
     }
   }
 }
