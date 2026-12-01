@@ -6,10 +6,11 @@
 {{ 'product-card.css' | asset_url | stylesheet_tag }}
 {{ 'collection-products.css' | asset_url | stylesheet_tag }}
 {{ 'facets.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'facets.js' | asset_url }}" defer></script>
 <script src="{{ 'product-quick-add.js' | asset_url }}" defer></script>
 
 <section
-  class="collection-products color-{{ section.settings.color_scheme }}"
+  class="collection-products full-width color-{{ section.settings.color_scheme }}"
   id="CollectionProducts-{{ section.id }}"
   style="
     --grid-columns: {{ section.settings.columns }};
@@ -23,32 +24,50 @@
   <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
     {% paginate collection.products by section.settings.products_per_page %}
 
-      <div class="collection-products__toolbar">
-        <p class="collection-products__count">
-          {{ 'collections.product_count' | t: count: collection.products_count }}
-        </p>
-      </div>
-
       {% liquid
         assign current_sort = collection.sort_by | default: collection.default_sort_by
         assign clear_url = collection.url | append: '?sort_by=' | append: current_sort
       %}
 
-      {% if section.settings.enable_filtering or section.settings.enable_sorting %}
-        {% render 'facets',
-          results: collection,
-          section_id: section.id,
-          action_url: collection.url,
-          clear_url: clear_url,
-          enable_filtering: section.settings.enable_filtering,
-          enable_sorting: section.settings.enable_sorting
-        %}
-      {% else %}
-        {% render 'active-filters',
-          results: collection,
-          clear_url: clear_url
-        %}
-      {% endif %}
+      {% liquid
+        assign has_filters = false
+        if section.settings.enable_filtering and collection.filters.size > 0
+          assign has_filters = true
+        endif
+      %}
+
+      <div class="collection-products__layout{% if has_filters %} collection-products__layout--facets{% endif %}">
+        {% if has_filters or section.settings.enable_sorting %}
+          <aside class="collection-products__filters">
+            {% render 'facets',
+              results: collection,
+              section_id: section.id,
+              action_url: collection.url,
+              clear_url: clear_url,
+              enable_filtering: section.settings.enable_filtering,
+              enable_sorting: section.settings.enable_sorting
+            %}
+          </aside>
+        {% endif %}
+
+        <div class="collection-products__results">
+          <div class="collection-products__toolbar">
+            <p class="collection-products__count">
+              {{ 'collections.product_count' | t: count: collection.products_count }}
+            </p>
+
+            {% if section.settings.enable_sorting %}
+              {% render 'sort-options',
+                results: collection,
+                section_id: section.id
+              %}
+            {% endif %}
+          </div>
+
+          {% render 'active-filters',
+            results: collection,
+            clear_url: clear_url
+          %}
 
       {% if collection.products.size > 0 %}
         <div class="layout-grid">
@@ -79,6 +98,8 @@
         </div>
       {% endif %}
 
+        </div>
+      </div>
     {% endpaginate %}
   </div>
 </section>

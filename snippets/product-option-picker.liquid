@@ -17,25 +17,28 @@
   </legend>
 
   {% if picker_style == 'dropdown' %}
-    <select
-      class="ui-input ui-option-group__select"
-      data-option-select
-      aria-label="{{ option.name | escape }}"
-    >
-      {% for value in option.values %}
-        <option
-          value="{{ value.name | escape }}"
-          data-option-value-id="{{ value.id }}"
-          data-available="{{ value.available }}"
-          {% if value.selected %}selected{% endif %}
-        >
-          {{ value.name | escape }}
-          {% unless value.available %}
-            — {{ 'products.options.unavailable' | t }}
-          {% endunless %}
-        </option>
-      {% endfor %}
-    </select>
+    <div class="ui-select">
+      <select
+        class="ui-input ui-option-group__select"
+        data-option-select
+        aria-label="{{ option.name | escape }}"
+      >
+        {% for value in option.values %}
+          <option
+            value="{{ value.name | escape }}"
+            data-option-value-id="{{ value.id }}"
+            data-available="{{ value.available }}"
+            {% if value.selected %}selected{% endif %}
+          >
+            {{ value.name | escape }}
+            {% unless value.available %}
+              — {{ 'products.options.unavailable' | t }}
+            {% endunless %}
+          </option>
+        {% endfor %}
+      </select>
+      {% render 'icon-chevron-down' %}
+    </div>
   {% else %}
     <div class="ui-option-group__values">
       {% for value in option.values %}

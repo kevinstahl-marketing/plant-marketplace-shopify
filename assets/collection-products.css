@@ -9,6 +9,27 @@
   color: var(--color-foreground);
 }
 
+.collection-products__layout {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.collection-products__filters,
+.collection-products__results {
+  min-width: 0;
+}
+
+@media (min-width: 990px) {
+  .collection-products__layout--facets {
+    grid-template-columns:
+      minmax(220px, 1fr)
+      minmax(0, 4fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+}
+
 .collection-products__toolbar {
   display: flex;
   align-items: center;

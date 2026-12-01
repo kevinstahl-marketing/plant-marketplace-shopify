@@ -24,6 +24,10 @@
     opacity 180ms ease;
 }
 
+.ui-button[hidden] {
+  display: none;
+}
+
 .ui-button--primary {
   background: var(--color-primary);
   color: var(--color-background);
@@ -467,5 +471,81 @@
 @media (hover: hover) {
   .ui-chip:hover {
     background: var(--color-surface-muted);
+  }
+}
+
+/* Shared native select presentation */
+
+.ui-select {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+
+.ui-select > select {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  padding-inline-end: 2.75rem;
+  cursor: pointer;
+}
+
+.ui-select > select:disabled {
+  cursor: not-allowed;
+}
+
+.ui-select > svg {
+  position: absolute;
+  inset-inline-end: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-foreground);
+}
+
+@media (forced-colors: active) {
+  .ui-select > select {
+    appearance: auto;
+  }
+
+  .ui-select > svg {
+    display: none;
+  }
+}
+
+/* Native disclosure control */
+
+.ui-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  list-style: none;
+  cursor: pointer;
+}
+
+.ui-disclosure > summary::marker {
+  content: "";
+}
+
+.ui-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ui-disclosure__icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  transition: transform var(--transition-fast);
+}
+
+.ui-disclosure[open] > summary > .ui-disclosure__icon {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-disclosure__icon {
+    transition: none;
   }
 }

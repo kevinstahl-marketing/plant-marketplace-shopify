@@ -24,21 +24,18 @@
     >
   {% endif %}
 
-  {% if enable_sorting %}
-    {% render 'sort-options',
-      results: results,
-      section_id: section_id
-    %}
-  {% elsif results.sort_by != blank %}
-    <input
-      type="hidden"
-      name="sort_by"
-      value="{{ results.sort_by | escape }}"
-    >
-  {% endif %}
+  {% unless enable_sorting %}
+    {% if results.sort_by != blank %}
+      <input
+        type="hidden"
+        name="sort_by"
+        value="{{ results.sort_by | escape }}"
+      >
+    {% endif %}
+  {% endunless %}
 
   {% if enable_filtering and results.filters.size > 0 %}
-    <details class="facets__panel">
+    <details class="facets__panel ui-disclosure">
       <summary class="facets__panel-toggle">
         {{ 'facets.filter' | t }}
 
@@ -88,14 +85,10 @@
   {% endif %}
 
   <button
-    class="ui-button ui-button--primary"
+    class="ui-button ui-button--secondary facets__apply"
     type="submit"
+    data-facets-apply
   >
     {{ 'facets.apply' | t }}
   </button>
 </form>
-
-{% render 'active-filters',
-  results: results,
-  clear_url: clear_url
-%}

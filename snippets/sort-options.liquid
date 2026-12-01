@@ -15,18 +15,22 @@
     {{ 'facets.sort_by' | t }}
   </label>
 
-  <select
-    class="ui-input"
-    id="SortBy-{{ section_id }}"
-    name="sort_by"
-  >
-    {% for option in results.sort_options %}
-      <option
-        value="{{ option.value | escape }}"
-        {% if option.value == current_sort %}selected{% endif %}
-      >
-        {{ option.name | escape }}
-      </option>
-    {% endfor %}
-  </select>
+  <div class="ui-select">
+    <select
+      class="ui-input"
+      id="SortBy-{{ section_id }}"
+      name="sort_by"
+      form="FacetsForm-{{ section_id }}"
+    >
+      {% for option in results.sort_options %}
+        <option
+          value="{{ option.value | escape }}"
+          {% if option.value == current_sort %}selected{% endif %}
+        >
+          {{ option.name | escape }}
+        </option>
+      {% endfor %}
+    </select>
+    {% render 'icon-chevron-down' %}
+  </div>
 </div>
