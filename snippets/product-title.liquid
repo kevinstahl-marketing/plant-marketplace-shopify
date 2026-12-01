@@ -1,0 +1,7 @@
+{% comment %}
+  Renders the product-title product section block.
+{% endcomment %}
+
+<h1 class="product-page__title" {{ block.shopify_attributes }}>
+  {{ product.title | escape }}
+</h1>

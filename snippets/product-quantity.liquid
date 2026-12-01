@@ -1,0 +1,17 @@
+{% comment %}
+  Renders the product-quantity product section block.
+{% endcomment %}
+
+<div class="product-page__field" {{ block.shopify_attributes }}>
+  <label for="ProductQuantity-{{ section.id }}">Quantity</label>
+  <input
+    id="ProductQuantity-{{ section.id }}"
+    class="ui-input product-page__quantity"
+    type="number"
+    name="quantity"
+    value="1"
+    min="1"
+    step="1"
+    inputmode="numeric"
+  >
+</div>

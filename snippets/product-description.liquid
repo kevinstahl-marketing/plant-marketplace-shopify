@@ -1,0 +1,22 @@
+{% comment %}
+  Renders the product-description product section block.
+{% endcomment %}
+
+{% if product.description != blank %}
+  {% if block.settings.collapsible %}
+    <details
+      class="product-page__details product-page__description-details"
+      {% if block.settings.open_by_default %}open{% endif %}
+      {{ block.shopify_attributes }}
+    >
+      <summary>{{ block.settings.heading | default: 'Description' | escape }}</summary>
+      <div class="product-page__details-content product-page__description rte">
+        {{ product.description }}
+      </div>
+    </details>
+  {% else %}
+    <div class="product-page__description rte" {{ block.shopify_attributes }}>
+      {{ product.description }}
+    </div>
+  {% endif %}
+{% endif %}

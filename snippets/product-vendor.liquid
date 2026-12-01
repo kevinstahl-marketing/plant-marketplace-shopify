@@ -1,0 +1,9 @@
+{% comment %}
+  Renders the product-vendor product section block.
+{% endcomment %}
+
+{% if product.vendor != blank %}
+  <p class="product-page__vendor" {{ block.shopify_attributes }}>
+    {{ product.vendor | escape }}
+  </p>
+{% endif %}

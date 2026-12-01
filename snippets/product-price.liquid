@@ -1,0 +1,11 @@
+{% comment %}
+  Renders the product-price product section block.
+{% endcomment %}
+
+<div class="product-page__price" {{ block.shopify_attributes }}>
+  <span data-product-price>{{ current_variant.price | money }}</span>
+  <s data-product-compare-price
+    {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}>
+    {{ current_variant.compare_at_price | money }}
+  </s>
+</div>

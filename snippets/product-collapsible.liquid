@@ -1,0 +1,12 @@
+{% comment %}
+  Renders the product-collapsible product section block.
+{% endcomment %}
+
+<details class="product-page__details"
+  {% if block.settings.open_by_default %}open{% endif %}
+  {{ block.shopify_attributes }}>
+  <summary>{{ block.settings.heading | escape }}</summary>
+  <div class="product-page__details-content rte">
+    {{ block.settings.content }}
+  </div>
+</details>

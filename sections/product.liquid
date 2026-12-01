@@ -56,52 +56,11 @@
         {% for block in section.blocks %}
           {% case block.type %}
             {% when 'editorial-heading' %}
-              {% if block.settings.heading != blank %}
-                <h2
-                  class="product-page__editorial-heading{% if block.settings.use_color_scheme %} product-page__editorial--scheme color-{{ block.settings.color_scheme }}{% endif %}"
-                  style="text-align: {{ block.settings.alignment }};"
-                  {{ block.shopify_attributes }}
-                >
-                  {{ block.settings.heading | escape }}
-                </h2>
-              {% endif %}
-
+              {% render 'product-editorial-heading', block: block, product: product, section: section, current_variant: current_variant %}
             {% when 'editorial-text' %}
-              {% if block.settings.content != blank %}
-                <div
-                  class="product-page__editorial-text rte{% if block.settings.use_color_scheme %} product-page__editorial--scheme color-{{ block.settings.color_scheme }}{% endif %}"
-                  style="text-align: {{ block.settings.alignment }};"
-                  {{ block.shopify_attributes }}
-                >
-                  {{ block.settings.content }}
-                </div>
-              {% endif %}
-
+              {% render 'product-editorial-text', block: block, product: product, section: section, current_variant: current_variant %}
             {% when 'editorial-image' %}
-              {% if block.settings.image != blank %}
-                <figure
-                  class="product-page__editorial-image{% if block.settings.use_color_scheme %} product-page__editorial--scheme color-{{ block.settings.color_scheme }}{% endif %}"
-                  style="
-                    --editorial-image-ratio: {{ block.settings.aspect_ratio }};
-                    --editorial-image-fit: {{ block.settings.image_fit }};
-                    --editorial-image-radius: {{ block.settings.radius }}px;
-                    text-align: {{ block.settings.alignment }};
-                  "
-                  {{ block.shopify_attributes }}
-                >
-                  {{
-                    block.settings.image
-                    | image_url: width: 1400
-                    | image_tag:
-                      loading: 'lazy',
-                      widths: '360, 540, 750, 990, 1400',
-                      sizes: '(min-width: 750px) 50vw, 100vw'
-                  }}
-                  {% if block.settings.caption != blank %}
-                    <figcaption>{{ block.settings.caption | escape }}</figcaption>
-                  {% endif %}
-                </figure>
-              {% endif %}
+              {% render 'product-editorial-image', block: block, product: product, section: section, current_variant: current_variant %}
           {% endcase %}
         {% endfor %}
       </div>
@@ -120,115 +79,25 @@
           {% for block in section.blocks %}
             {% case block.type %}
             {% when 'product-vendor' %}
-              {% if product.vendor != blank %}
-                <p class="product-page__vendor" {{ block.shopify_attributes }}>
-                  {{ product.vendor | escape }}
-                </p>
-              {% endif %}
+              {% render 'product-vendor', block: block, product: product, section: section, current_variant: current_variant %}
             {% when 'product-title' %}
-              <h1 class="product-page__title" {{ block.shopify_attributes }}>
-                {{ product.title | escape }}
-              </h1>
+              {% render 'product-title', block: block, product: product, section: section, current_variant: current_variant %}
             {% when 'product-price' %}
-              <div class="product-page__price" {{ block.shopify_attributes }}>
-                <span data-product-price>{{ current_variant.price | money }}</span>
-                <s data-product-compare-price
-                  {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}>
-                  {{ current_variant.compare_at_price | money }}
-                </s>
-              </div>
+              {% render 'product-price', block: block, product: product, section: section, current_variant: current_variant %}
             {% when 'product-description' %}
-              {% if product.description != blank %}
-                {% if block.settings.collapsible %}
-                  <details
-                    class="product-page__details product-page__description-details"
-                    {% if block.settings.open_by_default %}open{% endif %}
-                    {{ block.shopify_attributes }}
-                  >
-                    <summary>{{ block.settings.heading | default: 'Description' | escape }}</summary>
-                    <div class="product-page__details-content product-page__description rte">
-                      {{ product.description }}
-                    </div>
-                  </details>
-                {% else %}
-                  <div class="product-page__description rte" {{ block.shopify_attributes }}>
-                    {{ product.description }}
-                  </div>
-                {% endif %}
-              {% endif %}
+              {% render 'product-description', block: block, product: product, section: section, current_variant: current_variant %}
             {% when 'product-variants' %}
-              {% unless product.has_only_default_variant %}
-                <div class="product-page__field" {{ block.shopify_attributes }}>
-                  <label for="ProductVariants-{{ section.id }}">
-                    {{ block.settings.label | escape }}
-                  </label>
-                  <select
-                    id="ProductVariants-{{ section.id }}"
-                    class="ui-input product-page__variant-select"
-                    data-product-variant-select
-                  >
-                    {% for variant in product.variants %}
-                      <option
-                        value="{{ variant.id }}"
-                        {% if variant.id == current_variant.id %}selected{% endif %}
-                        {% unless variant.available %}disabled{% endunless %}
-                      >
-                        {{ variant.title | escape }}
-                        {% unless variant.available %} — Sold out{% endunless %}
-                      </option>
-                    {% endfor %}
-                  </select>
-                </div>
-              {% endunless %}
+              {% render 'product-variants', block: block, product: product, section: section, current_variant: current_variant %}
             {% when 'product-quantity' %}
-              <div class="product-page__field" {{ block.shopify_attributes }}>
-                <label for="ProductQuantity-{{ section.id }}">Quantity</label>
-                <input
-                  id="ProductQuantity-{{ section.id }}"
-                  class="ui-input product-page__quantity"
-                  type="number"
-                  name="quantity"
-                  value="1"
-                  min="1"
-                  step="1"
-                  inputmode="numeric"
-                >
-              </div>
+              {% render 'product-quantity', block: block, product: product, section: section, current_variant: current_variant %}
             {% when 'product-inventory' %}
-              <div class="product-page__inventory" {{ block.shopify_attributes }}>
-                <span data-product-inventory aria-live="polite">
-                  {% if current_variant.available %}In stock{% else %}Sold out{% endif %}
-                </span>
-              </div>
+              {% render 'product-inventory', block: block, product: product, section: section, current_variant: current_variant %}
             {% when 'product-text' %}
-              {% if block.settings.text != blank %}
-                <div class="product-page__custom-text rte" {{ block.shopify_attributes }}>
-                  {{ block.settings.text }}
-                </div>
-              {% endif %}
+              {% render 'product-text', block: block, product: product, section: section, current_variant: current_variant %}
             {% when 'product-collapsible' %}
-              <details class="product-page__details"
-                {% if block.settings.open_by_default %}open{% endif %}
-                {{ block.shopify_attributes }}>
-                <summary>{{ block.settings.heading | escape }}</summary>
-                <div class="product-page__details-content rte">
-                  {{ block.settings.content }}
-                </div>
-              </details>
+              {% render 'product-collapsible', block: block, product: product, section: section, current_variant: current_variant %}
             {% when 'product-buy' %}
-              <div class="product-page__buy-buttons" {{ block.shopify_attributes }}>
-                <button
-                  type="submit"
-                  name="add"
-                  class="ui-button ui-button--primary product-page__add-to-cart"
-                  data-product-add
-                  {% unless current_variant.available %}disabled{% endunless %}
-                >
-                  <span data-product-add-label>
-                    {% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}
-                  </span>
-                </button>
-              </div>
+              {% render 'product-buy', block: block, product: product, section: section, current_variant: current_variant %}
             {% endcase %}
           {% endfor %}
         </div>

@@ -1,0 +1,13 @@
+{% comment %}
+  Renders the editorial-heading product section block.
+{% endcomment %}
+
+{% if block.settings.heading != blank %}
+  <h2
+    class="product-page__editorial-heading{% if block.settings.use_color_scheme %} product-page__editorial--scheme color-{{ block.settings.color_scheme }}{% endif %}"
+    style="text-align: {{ block.settings.alignment }};"
+    {{ block.shopify_attributes }}
+  >
+    {{ block.settings.heading | escape }}
+  </h2>
+{% endif %}

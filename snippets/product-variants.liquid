@@ -1,0 +1,27 @@
+{% comment %}
+  Renders the product-variants product section block.
+{% endcomment %}
+
+{% unless product.has_only_default_variant %}
+  <div class="product-page__field" {{ block.shopify_attributes }}>
+    <label for="ProductVariants-{{ section.id }}">
+      {{ block.settings.label | escape }}
+    </label>
+    <select
+      id="ProductVariants-{{ section.id }}"
+      class="ui-input product-page__variant-select"
+      data-product-variant-select
+    >
+      {% for variant in product.variants %}
+        <option
+          value="{{ variant.id }}"
+          {% if variant.id == current_variant.id %}selected{% endif %}
+          {% unless variant.available %}disabled{% endunless %}
+        >
+          {{ variant.title | escape }}
+          {% unless variant.available %} — Sold out{% endunless %}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+{% endunless %}

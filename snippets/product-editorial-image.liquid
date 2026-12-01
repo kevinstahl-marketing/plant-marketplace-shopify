@@ -1,0 +1,28 @@
+{% comment %}
+  Renders the editorial-image product section block.
+{% endcomment %}
+
+{% if block.settings.image != blank %}
+  <figure
+    class="product-page__editorial-image{% if block.settings.use_color_scheme %} product-page__editorial--scheme color-{{ block.settings.color_scheme }}{% endif %}"
+    style="
+      --editorial-image-ratio: {{ block.settings.aspect_ratio }};
+      --editorial-image-fit: {{ block.settings.image_fit }};
+      --editorial-image-radius: {{ block.settings.radius }}px;
+      text-align: {{ block.settings.alignment }};
+    "
+    {{ block.shopify_attributes }}
+  >
+    {{
+      block.settings.image
+      | image_url: width: 1400
+      | image_tag:
+        loading: 'lazy',
+        widths: '360, 540, 750, 990, 1400',
+        sizes: '(min-width: 750px) 50vw, 100vw'
+    }}
+    {% if block.settings.caption != blank %}
+      <figcaption>{{ block.settings.caption | escape }}</figcaption>
+    {% endif %}
+  </figure>
+{% endif %}

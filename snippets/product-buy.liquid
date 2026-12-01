@@ -1,0 +1,17 @@
+{% comment %}
+  Renders the product-buy product section block.
+{% endcomment %}
+
+<div class="product-page__buy-buttons" {{ block.shopify_attributes }}>
+  <button
+    type="submit"
+    name="add"
+    class="ui-button ui-button--primary product-page__add-to-cart"
+    data-product-add
+    {% unless current_variant.available %}disabled{% endunless %}
+  >
+    <span data-product-add-label>
+      {% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}
+    </span>
+  </button>
+</div>

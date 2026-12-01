@@ -1,0 +1,9 @@
+{% comment %}
+  Renders the product-text product section block.
+{% endcomment %}
+
+{% if block.settings.text != blank %}
+  <div class="product-page__custom-text rte" {{ block.shopify_attributes }}>
+    {{ block.settings.text }}
+  </div>
+{% endif %}
