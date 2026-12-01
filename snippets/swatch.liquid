@@ -1,0 +1,25 @@
+{% comment %}
+  Reusable native Shopify swatch.
+
+  Accepts:
+    swatch: Shopify swatch object
+{% endcomment %}
+
+{% if swatch.image != blank %}
+  <span class="ui-swatch" aria-hidden="true">
+    {{
+      swatch.image
+      | image_url: width: 120
+      | image_tag:
+        class: 'ui-swatch__image',
+        loading: 'lazy',
+        alt: ''
+    }}
+  </span>
+{% elsif swatch.color != blank %}
+  <span
+    class="ui-swatch"
+    style="--swatch-color: {{ swatch.color }};"
+    aria-hidden="true"
+  ></span>
+{% endif %}

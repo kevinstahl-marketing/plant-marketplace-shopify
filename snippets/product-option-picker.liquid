@@ -58,7 +58,12 @@
             class="ui-option__label"
             for="{{ input_id }}"
           >
-            {{ value.name | escape }}
+            {% if picker_style == 'swatches' and value.swatch != blank %}
+              {% render 'swatch', swatch: value.swatch %}
+            {% endif %}
+            <span class="ui-option__text">
+              {{ value.name | escape }}
+            </span>
           </label>
         </div>
       {% endfor %}
