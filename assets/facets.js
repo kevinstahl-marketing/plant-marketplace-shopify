@@ -24,14 +24,32 @@
 
     url.search = '';
 
-    // Preserve known storefront preview parameters.
-    for (const name of ['preview_theme_id', '_ab', '_fd', '_sc']) {
-      if (current.searchParams.has(name)) {
-        url.searchParams.set(name, current.searchParams.get(name));
+    // Preserve storefront preview parameters and native
+    // search options without retaining stale filters or pagination.
+    const previewParams = new Set([
+      'preview_theme_id',
+      '_ab',
+      '_fd',
+      '_sc'
+    ]);
+
+    const formData = new FormData(form);
+    const isSearch = formData.has('q');
+
+    for (const [name, value] of current.searchParams) {
+      if (
+        previewParams.has(name) ||
+        (isSearch && name.startsWith('options['))
+      ) {
+        url.searchParams.append(name, value);
       }
     }
 
-    for (const [name, value] of new FormData(form)) {
+    for (const name of new Set(formData.keys())) {
+      url.searchParams.delete(name);
+    }
+
+    for (const [name, value] of formData) {
       if (typeof value !== 'string' || value === '') continue;
 
       url.searchParams.append(name, value);
