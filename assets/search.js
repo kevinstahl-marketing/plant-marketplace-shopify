@@ -22,31 +22,33 @@ if (!customElements.get('site-search')) {
 
       if (!this.input || !this.results) return;
 
-      this.input.addEventListener('input', () => this.onInput());
-      this.input.addEventListener('keydown', event => this.onKeydown(event));
+      this.listeners?.abort();
+      this.listeners = new AbortController();
+
+      const options = { signal: this.listeners.signal };
+
+      this.input.addEventListener('input', () => this.onInput(), options);
+      this.input.addEventListener('keydown', event => this.onKeydown(event), options);
 
       this.addEventListener('focusout', event => {
         if (!this.contains(event.relatedTarget)) this.close();
-      });
+      }, options);
 
       this.onDocumentPointer = event => {
         if (!this.contains(event.target)) this.close();
       };
 
-      document.addEventListener('pointerdown', this.onDocumentPointer);
+      document.addEventListener('pointerdown', this.onDocumentPointer, options);
     }
 
     disconnectedCallback() {
-      clearTimeout(this.timer);
-      this.controller?.abort();
-      document.removeEventListener('pointerdown', this.onDocumentPointer);
+      this.listeners?.abort();
+      if (this.results) this.close();
     }
 
     onInput() {
-      clearTimeout(this.timer);
-      this.controller?.abort();
-      this.requestVersion++;
-      this.activeIndex = -1;
+      this.close();
+      this.results.replaceChildren();
 
       const query = this.input.value.trim();
 
@@ -57,8 +59,10 @@ if (!customElements.get('site-search')) {
 
       this.status.textContent = 'Searching';
 
+      const version = this.requestVersion;
+
       this.timer = setTimeout(() => {
-        this.search(query, this.requestVersion);
+        this.search(query, version);
       }, 220);
     }
 
@@ -124,6 +128,7 @@ if (!customElements.get('site-search')) {
           const link = document.createElement('a');
           link.className = 'site-search__result';
           link.href = this.safeUrl(item.url);
+          link.id = `${this.results.id}-option-${count}`;
           link.setAttribute('role', 'option');
           link.setAttribute('aria-selected', 'false');
 
@@ -166,7 +171,17 @@ if (!customElements.get('site-search')) {
 
       const all = document.createElement('a');
       all.className = 'site-search__all';
-      all.href = `${this.form.action}?q=${encodeURIComponent(query)}`;
+      const fullSearchUrl = new URL(
+        this.form.action,
+        window.location.origin
+      );
+
+      for (const [name, value] of new FormData(this.form)) {
+        fullSearchUrl.searchParams.set(name, value);
+      }
+
+      fullSearchUrl.searchParams.set('q', query);
+      all.href = fullSearchUrl.href;
       all.textContent = `View all results for “${query}”`;
       this.results.append(all);
 
@@ -224,6 +239,17 @@ if (!customElements.get('site-search')) {
         option.setAttribute('aria-selected', String(active));
         if (active) option.scrollIntoView({ block: 'nearest' });
       });
+
+      const activeOption = options[this.activeIndex];
+
+      if (activeOption) {
+        this.input.setAttribute(
+          'aria-activedescendant',
+          activeOption.id
+        );
+      } else {
+        this.input.removeAttribute('aria-activedescendant');
+      }
     }
 
     open() {
@@ -232,9 +258,22 @@ if (!customElements.get('site-search')) {
     }
 
     close() {
+      clearTimeout(this.timer);
+      this.controller?.abort();
+      this.requestVersion++;
+
       this.results.hidden = true;
       this.input?.setAttribute('aria-expanded', 'false');
+      this.input?.removeAttribute('aria-activedescendant');
       this.activeIndex = -1;
+
+      if (this.status) this.status.textContent = '';
+
+      this.results
+        .querySelectorAll('[aria-selected="true"]')
+        .forEach(option => {
+          option.setAttribute('aria-selected', 'false');
+        });
     }
   });
 }

@@ -31,7 +31,7 @@
     role="search"
     class="site-search__form"
   >
-    <input type="hidden" name="type" value="product,collection,article,page">
+    <input type="hidden" name="type" value="product,article,page">
 
     <label class="visually-hidden" for="{{ search_id }}">
       Search the marketplace
@@ -58,6 +58,7 @@
         placeholder="{{ search_placeholder | escape }}"
         autocomplete="off"
         spellcheck="false"
+        role="combobox"
         aria-autocomplete="list"
         aria-expanded="false"
         aria-controls="{{ search_id }}-results"
