@@ -42,6 +42,8 @@
     </div>
 
     {% if search.performed %}
+      {% render 'search-type-navigation', results: search %}
+
       {% liquid
         assign escaped_terms = search.terms | escape
         assign encoded_terms = search.terms | url_encode

@@ -31,7 +31,19 @@
     role="search"
     class="site-search__form"
   >
-    <input type="hidden" name="type" value="product,article,page">
+    {% liquid
+      assign form_search_types = 'product,article,page'
+
+      if search_context == 'page' and search.performed
+        assign form_search_types = search.types | join: ',' | default: 'product,article,page'
+      endif
+    %}
+
+    <input
+      type="hidden"
+      name="type"
+      value="{{ form_search_types | escape }}"
+    >
 
     <label class="visually-hidden" for="{{ search_id }}">
       Search the marketplace

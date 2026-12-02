@@ -1,0 +1,47 @@
+{% comment %}
+  Native navigation between search result types.
+
+  Accepts:
+    results: Shopify search object
+{% endcomment %}
+
+{% liquid
+  assign encoded_terms = results.terms | url_encode
+  assign search_base = routes.search_url | append: '?q=' | append: encoded_terms
+  assign result_types = 'all,product,article,page' | split: ','
+  assign current_types = results.types
+%}
+
+<nav
+  class="search-type-navigation"
+  aria-label="{{ 'search.title' | t | escape }}"
+>
+  {% for result_type in result_types %}
+    {% liquid
+      assign active = false
+      assign target_type = result_type
+
+      if result_type == 'all'
+        assign target_type = 'product,article,page'
+        if current_types.size == 3
+          assign active = true
+        endif
+      elsif current_types.size == 1
+        if current_types contains result_type
+          assign active = true
+        endif
+      endif
+
+      assign target_url = search_base | append: '&type=' | append: target_type
+      assign label_key = 'search.types.' | append: result_type
+    %}
+
+    <a
+      class="ui-button{% if active %} ui-button--primary{% else %} ui-button--secondary{% endif %}"
+      href="{{ target_url | escape }}"
+      {% if active %}aria-current="page"{% endif %}
+    >
+      {{ label_key | t }}
+    </a>
+  {% endfor %}
+</nav>
