@@ -1,0 +1,98 @@
+/* Full marketplace search results.
+   Predictive search appearance belongs to search.css.
+   Product card appearance belongs to product-card.css. */
+
+.marketplace-search {
+  padding-block:
+    var(--search-padding-top)
+    var(--search-padding-bottom);
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.marketplace-search__intro {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 760px;
+  margin-inline: auto;
+  margin-block-end: var(--space-8);
+  text-align: center;
+}
+
+.marketplace-search__intro h1 {
+  margin: 0;
+}
+
+.marketplace-search__intro .site-search__results {
+  text-align: start;
+}
+
+.marketplace-search__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-block-end: var(--space-6);
+}
+
+.marketplace-search__toolbar p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.marketplace-search__item {
+  min-width: 0;
+}
+
+.marketplace-search__content-card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--product-card-radius);
+  background: var(--color-surface);
+  color: var(--color-foreground);
+}
+
+.marketplace-search__content-card a {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.marketplace-search__content-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.marketplace-search__content-copy {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.marketplace-search__content-copy h3,
+.marketplace-search__content-copy p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.marketplace-search__content-copy p {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.marketplace-search__type {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  text-transform: capitalize;
+}
+
+.marketplace-search__empty {
+  padding-block: var(--space-8);
+  text-align: center;
+  color: var(--color-text-muted);
+}

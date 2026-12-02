@@ -1,70 +1,386 @@
 {% comment %}
-  This section is used in the search template to render search results for
-  products, articles, and pages.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/search
+  Marketplace search results.
+  Uses shared search, product card, grid and pagination components.
 {% endcomment %}
 
-<h1>{{ 'search.title' | t }}</h1>
+{{ 'product-card.css' | asset_url | stylesheet_tag }}
+{{ 'search-page.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-quick-add.js' | asset_url }}" defer></script>
 
-<form action="{{ routes.search_url }}" method="get" role="search">
-  <input
-    type="search"
-    size="50"
-    name="q"
-    value="{{ search.terms | escape }}"
-    placeholder="{{ 'search.placeholder' | t }}"
-  >
-  <button type="submit">{{ 'search.submit' | t }}</button>
-</form>
+<section
+  class="marketplace-search full-width color-{{ section.settings.color_scheme }}"
+  style="
+    --grid-columns: {{ section.settings.columns }};
+    --grid-mobile-columns: {{ section.settings.mobile_columns }};
+    --grid-gap: {{ section.settings.gap }}px;
+    --search-padding-top: {{ section.settings.padding_top }}px;
+    --search-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --product-card-radius: {{ section.settings.card_radius }}px;
+  "
+>
+  <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
+    <div class="marketplace-search__intro">
+      <h1>{{ 'search.title' | t }}</h1>
 
-{% if search.performed %}
-  {% if search.results_count == 0 %}
-    <p>{{ 'search.no_results_html' | t: terms: search.terms }}</p>
-  {% else %}
-    <p>{{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}</p>
+      {% assign search_placeholder = 'search.placeholder' | t %}
 
-    <div class="search-results">
-      {% paginate search.results by 20 %}
-        {% # Search result items may be an article, a page, or a product. %}
-        {% for result in search.results %}
-          <div class="search-result">
-            {% assign featured_image = result.featured_image | default: result.image %}
-            {% if featured_image %}
-              {% render 'image', class: 'search-result__image', image: featured_image, url: result.url, width: 400 %}
-            {% endif %}
-            <div class="search-result__content">
-              <p>
-                {{ result.title | link_to: result.url }}
-                {% if result.price %}
-                  {{ result.price | money_with_currency }}
-                {% endif %}
-              </p>
-            </div>
-          </div>
-        {% endfor %}
-
-        {{ paginate | default_pagination }}
-      {% endpaginate %}
+      {% render 'search-form',
+        context: 'page',
+        placeholder: search_placeholder,
+        show_button: true
+      %}
     </div>
-  {% endif %}
-{% endif %}
 
-{% stylesheet %}
-  .search-results {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  }
-  .search-results .prev,
-  .search-results .page,
-  .search-results .next {
-    grid-column: 1 / -1;
-  }
-{% endstylesheet %}
+    {% if search.performed %}
+      {% assign escaped_terms = search.terms | escape %}
+
+      {% paginate search.results by section.settings.products_per_page %}
+        {% if search.results_count > 0 %}
+          <div class="marketplace-search__toolbar">
+            <p>
+              {{ 'search.results_for_html' | t:
+                terms: escaped_terms,
+                count: search.results_count
+              }}
+            </p>
+          </div>
+
+          <div class="layout-grid">
+            {% for result in search.results %}
+              <div class="marketplace-search__item{% if section.settings.use_card_color_scheme %} color-{{ section.settings.card_color_scheme }}{% endif %}">
+                {% if result.object_type == 'product' %}
+                  {% render 'product-card',
+                    product: result,
+                    presentation: section.settings.card_presentation,
+                    title_lines: section.settings.title_lines,
+                    description_lines: section.settings.description_lines,
+                    image_ratio: section.settings.image_ratio,
+                    appearance: section.settings.card_appearance,
+                    glass: section.settings.glass,
+                    glass_material: section.settings.glass_material,
+                    show_vendor: section.settings.show_vendor,
+                    show_badges: section.settings.show_badges
+                  %}
+                {% else %}
+                  <article class="marketplace-search__content-card">
+                    <a href="{{ result.url | escape }}">
+                      {% assign featured_image = result.image | default: result.featured_image %}
+
+                      {% if featured_image != blank %}
+                        {{
+                          featured_image
+                          | image_url: width: 640
+                          | image_tag:
+                            class: 'marketplace-search__content-image',
+                            loading: 'lazy',
+                            widths: '240, 360, 480, 640'
+                        }}
+                      {% endif %}
+
+                      <div class="marketplace-search__content-copy">
+                        <span class="marketplace-search__type">
+                          {{ result.object_type | escape }}
+                        </span>
+
+                        <h3>{{ result.title | escape }}</h3>
+
+                        {% assign excerpt = result.excerpt | default: result.content %}
+                        {% if excerpt != blank %}
+                          <p>
+                            {{ excerpt | strip_html | strip | truncate: 140 | escape }}
+                          </p>
+                        {% endif %}
+                      </div>
+                    </a>
+                  </article>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+
+          {% render 'pagination', paginate: paginate %}
+        {% else %}
+          <div class="marketplace-search__empty">
+            <p>
+              {{ 'search.no_results_html' | t: terms: escaped_terms }}
+            </p>
+          </div>
+        {% endif %}
+      {% endpaginate %}
+    {% endif %}
+  </div>
+</section>
 
 {% schema %}
 {
-  "name": "t:general.search",
-  "settings": []
+  "name": "Marketplace search",
+  "tag": "section",
+  "class": "marketplace-search-section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_card_color_scheme",
+      "label": "Use separate card color scheme",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "card_color_scheme",
+      "label": "Card color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Product grid"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full-width content",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Desktop columns",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "Mobile columns",
+      "options": [
+        {
+          "value": "1",
+          "label": "One"
+        },
+        {
+          "value": "2",
+          "label": "Two"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Card spacing",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Product cards"
+    },
+    {
+      "type": "select",
+      "id": "card_presentation",
+      "label": "Card presentation",
+      "options": [
+        {
+          "value": "shop",
+          "label": "Shop"
+        },
+        {
+          "value": "discover",
+          "label": "Discover"
+        },
+        {
+          "value": "minimal",
+          "label": "Minimal"
+        }
+      ],
+      "default": "shop"
+    },
+    {
+      "type": "select",
+      "id": "title_lines",
+      "label": "Product title lines",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 line"
+        },
+        {
+          "value": "2",
+          "label": "2 lines"
+        },
+        {
+          "value": "3",
+          "label": "3 lines"
+        },
+        {
+          "value": "4",
+          "label": "4 lines"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "description_lines",
+      "label": "Product description lines",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 line"
+        },
+        {
+          "value": "2",
+          "label": "2 lines"
+        },
+        {
+          "value": "3",
+          "label": "3 lines"
+        },
+        {
+          "value": "4",
+          "label": "4 lines"
+        },
+        {
+          "value": "5",
+          "label": "5 lines"
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "checkbox",
+      "id": "glass",
+      "label": "Use glass cards",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "glass_material",
+      "label": "Glass material",
+      "options": [
+        {
+          "value": "default",
+          "label": "Global preset"
+        },
+        {
+          "value": "clear",
+          "label": "Clear"
+        },
+        {
+          "value": "mist",
+          "label": "Mist"
+        },
+        {
+          "value": "cloudlight",
+          "label": "Cloudlight"
+        },
+        {
+          "value": "canopy",
+          "label": "Canopy"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "card_appearance",
+      "label": "Card appearance",
+      "options": [
+        {
+          "value": "editorial",
+          "label": "Editorial"
+        },
+        {
+          "value": "glasshouse",
+          "label": "Glasshouse"
+        },
+        {
+          "value": "reveal",
+          "label": "Reveal"
+        }
+      ],
+      "default": "editorial"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape"
+        }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badges",
+      "label": "Show sale and sold-out badges",
+      "default": true
+    }
+  ]
 }
 {% endschema %}
