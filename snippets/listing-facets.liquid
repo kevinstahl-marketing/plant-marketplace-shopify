@@ -1,0 +1,45 @@
+{% comment %}
+  Shared storefront listing filter sidebar.
+
+  Accepts:
+    results: Collection or search object
+    section_id: Unique section identifier
+    action_url: Native form destination
+    clear_url: URL without active filters
+    has_filters: Whether filters are available
+    enable_filtering: Boolean
+    enable_sorting: Boolean
+{% endcomment %}
+
+{% if has_filters or enable_sorting %}
+  <aside class="storefront-listing__filters">
+    {% capture facets_content %}
+      {% render 'facets',
+        results: results,
+        section_id: section_id,
+        action_url: action_url,
+        clear_url: clear_url,
+        enable_filtering: enable_filtering,
+        enable_sorting: enable_sorting
+      %}
+    {% endcapture %}
+
+    {% if has_filters %}
+      {% assign drawer_id = 'FacetsDrawer-' | append: section_id %}
+      {% assign drawer_title = 'facets.title' | t %}
+      {% assign drawer_close_label = 'facets.view_products' | t %}
+
+      <h2 class="facets__heading">{{ drawer_title }}</h2>
+
+      {% render 'drawer',
+        id: drawer_id,
+        title: drawer_title,
+        content: facets_content,
+        responsive: true,
+        close_label: drawer_close_label
+      %}
+    {% else %}
+      {{ facets_content }}
+    {% endif %}
+  </aside>
+{% endif %}

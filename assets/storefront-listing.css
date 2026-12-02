@@ -1,0 +1,57 @@
+/* Shared storefront listing layout and states. */
+
+.storefront-listing__layout {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.storefront-listing__filters {
+  min-width: 0;
+}
+
+@media (min-width: 990px) {
+  .storefront-listing__layout--facets {
+    grid-template-columns:
+      minmax(220px, 1fr)
+      minmax(0, 4fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+}
+
+.storefront-listing__results {
+  min-width: 0;
+  transition: opacity var(--transition-fast);
+}
+
+[data-facets-root][data-loading] .storefront-listing__results {
+  opacity: .55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storefront-listing__results {
+    transition: none;
+  }
+}
+
+.storefront-listing__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.storefront-listing__count {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.storefront-listing__empty {
+  padding-block: var(--space-8);
+  text-align: center;
+  color: var(--color-text-muted);
+}

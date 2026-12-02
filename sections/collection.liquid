@@ -5,6 +5,7 @@
 
 {{ 'product-card.css' | asset_url | stylesheet_tag }}
 {{ 'collection-products.css' | asset_url | stylesheet_tag }}
+{{ 'storefront-listing.css' | asset_url | stylesheet_tag }}
 {{ 'facets.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'facets.js' | asset_url }}" defer></script>
 <script src="{{ 'product-quick-add.js' | asset_url }}" defer></script>
@@ -48,43 +49,20 @@
         endif
       %}
 
-      <div class="collection-products__layout{% if has_filters %} collection-products__layout--facets{% endif %}">
-        {% if has_filters or section.settings.enable_sorting %}
-          <aside class="collection-products__filters">
-            {% capture facets_content %}
-              {% render 'facets',
-                results: collection,
-                section_id: section.id,
-                action_url: collection.url,
-                clear_url: clear_url,
-                enable_filtering: section.settings.enable_filtering,
-                enable_sorting: section.settings.enable_sorting
-              %}
-            {% endcapture %}
+      <div class="storefront-listing__layout{% if has_filters %} storefront-listing__layout--facets{% endif %}">
+        {% render 'listing-facets',
+          results: collection,
+          section_id: section.id,
+          action_url: collection.url,
+          clear_url: clear_url,
+          has_filters: has_filters,
+          enable_filtering: section.settings.enable_filtering,
+          enable_sorting: section.settings.enable_sorting
+        %}
 
-            {% if has_filters %}
-              {% assign drawer_id = 'FacetsDrawer-' | append: section.id %}
-              {% assign drawer_title = 'facets.title' | t %}
-              {% assign drawer_close_label = 'facets.view_products' | t %}
-
-              <h2 class="facets__heading">{{ drawer_title }}</h2>
-
-              {% render 'drawer',
-                id: drawer_id,
-                title: drawer_title,
-                content: facets_content,
-                responsive: true,
-                close_label: drawer_close_label
-              %}
-            {% else %}
-              {{ facets_content }}
-            {% endif %}
-          </aside>
-        {% endif %}
-
-        <div class="collection-products__results" data-facets-results>
-          <div class="collection-products__toolbar">
-            <p class="collection-products__count">
+        <div class="storefront-listing__results" data-facets-results>
+          <div class="storefront-listing__toolbar">
+            <p class="storefront-listing__count">
               {{ 'collections.product_count' | t: count: collection.products_count }}
             </p>
 
@@ -105,17 +83,9 @@
         <div class="layout-grid">
           {% for product in collection.products %}
             <div class="collection-products__item{% if section.settings.use_card_color_scheme %} color-{{ section.settings.card_color_scheme }}{% endif %}">
-              {% render 'product-card',
+              {% render 'listing-product-card',
                 product: product,
-                presentation: section.settings.card_presentation,
-                title_lines: section.settings.title_lines,
-                description_lines: section.settings.description_lines,
-                image_ratio: section.settings.image_ratio,
-                appearance: section.settings.card_appearance,
-                glass: section.settings.glass,
-                glass_material: section.settings.glass_material,
-                show_vendor: section.settings.show_vendor,
-                show_badges: section.settings.show_badges
+                listing_settings: section.settings
               %}
             </div>
           {% endfor %}
@@ -125,7 +95,7 @@
           {% render 'pagination', paginate: paginate %}
         {% endif %}
       {% else %}
-        <div class="collection-products__empty">
+        <div class="storefront-listing__empty">
           <p>{{ 'collections.empty' | t }}</p>
 
           {% if collection.all_products_count > 0 and collection.products_count == 0 %}

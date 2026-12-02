@@ -49,17 +49,9 @@
             {% for result in search.results %}
               <div class="marketplace-search__item{% if section.settings.use_card_color_scheme %} color-{{ section.settings.card_color_scheme }}{% endif %}">
                 {% if result.object_type == 'product' %}
-                  {% render 'product-card',
+                  {% render 'listing-product-card',
                     product: result,
-                    presentation: section.settings.card_presentation,
-                    title_lines: section.settings.title_lines,
-                    description_lines: section.settings.description_lines,
-                    image_ratio: section.settings.image_ratio,
-                    appearance: section.settings.card_appearance,
-                    glass: section.settings.glass,
-                    glass_material: section.settings.glass_material,
-                    show_vendor: section.settings.show_vendor,
-                    show_badges: section.settings.show_badges
+                    listing_settings: section.settings
                   %}
                 {% else %}
                   <article class="marketplace-search__content-card">

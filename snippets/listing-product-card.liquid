@@ -1,0 +1,20 @@
+{% comment %}
+  Shared product listing card configuration.
+
+  Accepts:
+    product: Shopify product object
+    listing_settings: Settings of the parent listing section
+{% endcomment %}
+
+{% render 'product-card',
+  product: product,
+  presentation: listing_settings.card_presentation,
+  title_lines: listing_settings.title_lines,
+  description_lines: listing_settings.description_lines,
+  image_ratio: listing_settings.image_ratio,
+  appearance: listing_settings.card_appearance,
+  glass: listing_settings.glass,
+  glass_material: listing_settings.glass_material,
+  show_vendor: listing_settings.show_vendor,
+  show_badges: listing_settings.show_badges
+%}
