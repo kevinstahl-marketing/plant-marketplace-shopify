@@ -23,6 +23,11 @@
       name="q"
       value="{{ results.terms | escape }}"
     >
+    <input
+      type="hidden"
+      name="type"
+      value="{{ results.types | join: ',' | escape }}"
+    >
   {% endif %}
 
   {% unless enable_sorting %}

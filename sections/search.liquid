@@ -5,10 +5,20 @@
 
 {{ 'product-card.css' | asset_url | stylesheet_tag }}
 {{ 'search-page.css' | asset_url | stylesheet_tag }}
+{{ 'storefront-listing.css' | asset_url | stylesheet_tag }}
+{{ 'facets.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'facets.js' | asset_url }}" defer></script>
 <script src="{{ 'product-quick-add.js' | asset_url }}" defer></script>
 
 <section
   class="marketplace-search full-width color-{{ section.settings.color_scheme }}"
+  id="SearchResults-{{ section.id }}"
+  {% if search.performed %}
+    data-facets-root
+    data-section-id="{{ section.id }}"
+    data-loading-message="{{ 'facets.loading' | t | escape }}"
+    data-updated-message="{{ 'facets.updated' | t | escape }}"
+  {% endif %}
   style="
     --grid-columns: {{ section.settings.columns }};
     --grid-mobile-columns: {{ section.settings.mobile_columns }};
@@ -32,19 +42,66 @@
     </div>
 
     {% if search.performed %}
-      {% assign escaped_terms = search.terms | escape %}
+      {% liquid
+        assign escaped_terms = search.terms | escape
+        assign encoded_terms = search.terms | url_encode
+        assign search_types = search.types | join: ',' | default: 'product,article,page'
+        assign current_sort = search.sort_by | default: search.default_sort_by
+        assign clear_url = routes.search_url | append: '?q=' | append: encoded_terms | append: '&type=' | append: search_types | append: '&sort_by=' | append: current_sort
+
+        assign has_filters = false
+        if section.settings.enable_filtering and search.filters.size > 0
+          assign has_filters = true
+        endif
+
+        assign enable_sorting = false
+        if section.settings.enable_sorting and search.sort_options.size > 0
+          assign enable_sorting = true
+        endif
+      %}
+
+      <div
+        class="visually-hidden"
+        data-facets-status
+        role="status"
+        aria-live="polite"
+      ></div>
 
       {% paginate search.results by section.settings.products_per_page %}
-        {% if search.results_count > 0 %}
-          <div class="marketplace-search__toolbar">
-            <p>
+        <div class="storefront-listing__layout{% if has_filters %} storefront-listing__layout--facets{% endif %}">
+          {% render 'listing-facets',
+            results: search,
+            section_id: section.id,
+            action_url: routes.search_url,
+            clear_url: clear_url,
+            has_filters: has_filters,
+            enable_filtering: section.settings.enable_filtering,
+            enable_sorting: enable_sorting
+          %}
+
+          <div class="storefront-listing__results" data-facets-results>
+          <div class="storefront-listing__toolbar">
+            <p class="storefront-listing__count">
               {{ 'search.results_for_html' | t:
                 terms: escaped_terms,
                 count: search.results_count
               }}
             </p>
+
+            {% if enable_sorting %}
+              {% render 'sort-options',
+                results: search,
+                section_id: section.id
+              %}
+            {% endif %}
           </div>
 
+          {% render 'active-filters',
+            results: search,
+            clear_url: clear_url
+          %}
+
+          {% if search.results_count > 0 %}
           <div class="layout-grid">
             {% for result in search.results %}
               <div class="marketplace-search__item{% if section.settings.use_card_color_scheme %} color-{{ section.settings.card_color_scheme }}{% endif %}">
@@ -92,12 +149,14 @@
 
           {% render 'pagination', paginate: paginate %}
         {% else %}
-          <div class="marketplace-search__empty">
+          <div class="storefront-listing__empty">
             <p>
               {{ 'search.no_results_html' | t: terms: escaped_terms }}
             </p>
           </div>
-        {% endif %}
+          {% endif %}
+          </div>
+        </div>
       {% endpaginate %}
     {% endif %}
   </div>
@@ -126,6 +185,22 @@
       "id": "card_color_scheme",
       "label": "Card color scheme",
       "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Filtering and sorting"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Enable filtering",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "Enable sorting",
+      "default": true
     },
     {
       "type": "header",
