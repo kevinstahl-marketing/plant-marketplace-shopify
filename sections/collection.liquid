@@ -127,6 +127,15 @@
       {% else %}
         <div class="collection-products__empty">
           <p>{{ 'collections.empty' | t }}</p>
+
+          {% if collection.all_products_count > 0 and collection.products_count == 0 %}
+            <a
+              class="ui-button ui-button--secondary facets__reset"
+              href="{{ clear_url | escape }}"
+            >
+              {{ 'facets.clear_all' | t }}
+            </a>
+          {% endif %}
         </div>
       {% endif %}
 

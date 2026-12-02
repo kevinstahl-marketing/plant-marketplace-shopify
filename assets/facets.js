@@ -144,12 +144,12 @@
 
     if (loading) {
       results?.setAttribute('aria-busy', 'true');
-
-      if (status) {
-        status.textContent = root.dataset.loadingMessage;
-      }
     } else {
       results?.removeAttribute('aria-busy');
+    }
+
+    if (loading && status) {
+      status.textContent = root.dataset.loadingMessage;
     }
   }
 
@@ -183,6 +183,10 @@
     // Only refresh its server-rendered form.
     if (currentForm && incomingForm) {
       currentForm.replaceWith(incomingForm);
+    }
+
+    if (root.hasAttribute('data-loading')) {
+      incomingResults.setAttribute('aria-busy', 'true');
     }
 
     currentResults.replaceWith(incomingResults);
