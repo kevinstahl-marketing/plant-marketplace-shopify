@@ -11,7 +11,23 @@
   "sections": {
     "main": {
       "type": "cart",
-      "settings": {}
+      "settings": {},
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Order summary"
+          }
+        },
+        "summary": {
+          "type": "summary",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "summary"
+      ]
     }
   },
   "order": [

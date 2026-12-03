@@ -17,7 +17,18 @@
     "checkout": "Checkout",
     "title": "Cart",
     "update": "Update",
-    "remove": "Remove"
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "checkout_note": "Shipping and taxes calculated at checkout.",
+    "taxes_included": "Taxes included. Shipping calculated at checkout.",
+    "empty": "Your cart is waiting to grow.",
+    "continue_shopping": "Continue shopping",
+    "order_summary": "Order summary",
+    "note": "Order note",
+    "item_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    }
   },
   "customers": {
     "login": {

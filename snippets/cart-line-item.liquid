@@ -1,0 +1,137 @@
+{% comment %}
+  Shared cart line item.
+
+  Accepts:
+    item: Shopify cart line item
+    instance_id: Unique presentation identifier
+    line_index: One-based cart line index
+
+  Shopify owns pricing, discounts and variant information.
+  Quantity controls belong to quantity-input.
+{% endcomment %}
+
+{% liquid
+  assign quantity_id = 'CartQuantity-' | append: instance_id | append: '-' | append: line_index
+  assign minimum = item.variant.quantity_rule.min | default: 1
+  assign increment = item.variant.quantity_rule.increment | default: 1
+  assign maximum = item.variant.quantity_rule.max
+%}
+
+<article
+  class="cart-line"
+  data-cart-line
+  data-line-key="{{ item.key | escape }}"
+>
+  <a
+    class="cart-line__media"
+    href="{{ item.url }}"
+    tabindex="-1"
+    aria-hidden="true"
+  >
+    {% if item.image != blank %}
+      {{
+        item.image
+        | image_url: width: 480
+        | image_tag:
+          class: 'cart-line__image',
+          loading: 'lazy',
+          widths: '120, 240, 360, 480',
+          sizes: '120px'
+      }}
+    {% else %}
+      {{ 'product-1' | placeholder_svg_tag: 'cart-line__image' }}
+    {% endif %}
+  </a>
+
+  <div class="cart-line__information">
+    {% if item.vendor != blank %}
+      <p class="cart-line__vendor">
+        {{ item.vendor | escape }}
+      </p>
+    {% endif %}
+
+    <h3 class="cart-line__title">
+      <a href="{{ item.url }}">
+        {{ item.product.title | escape }}
+      </a>
+    </h3>
+
+    {% unless item.product.has_only_default_variant %}
+      <dl class="cart-line__options">
+        {% for option in item.options_with_values %}
+          <div>
+            <dt>{{ option.name | escape }}:</dt>
+            <dd>{{ option.value | escape }}</dd>
+          </div>
+        {% endfor %}
+      </dl>
+    {% endunless %}
+
+    {% if item.selling_plan_allocation != blank %}
+      <p class="cart-line__meta">
+        {{ item.selling_plan_allocation.selling_plan.name | escape }}
+      </p>
+    {% endif %}
+
+    {% for property in item.properties %}
+      {% assign first_character = property.first | slice: 0 %}
+
+      {% if property.last != blank and first_character != '_' %}
+        <div class="cart-line__meta">
+          {{ property.first | escape }}:
+          {% if property.last contains '/uploads/' %}
+            <a href="{{ property.last | escape }}">
+              {{ property.last | split: '/' | last | escape }}
+            </a>
+          {% else %}
+            {{ property.last | escape }}
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    <div class="cart-line__price">
+      {% if item.original_line_price > item.final_line_price %}
+        <s>{{ item.original_line_price | money }}</s>
+      {% endif %}
+
+      <span>{{ item.final_line_price | money }}</span>
+    </div>
+
+    {% if item.line_level_discount_allocations.size > 0 %}
+      <div class="cart-line__discounts">
+        {% for discount in item.line_level_discount_allocations %}
+          <span class="cart-line__discount">
+            {{ discount.discount_application.title | escape }}
+            (-{{ discount.amount | money }})
+          </span>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="cart-line__actions">
+      <label class="visually-hidden" for="{{ quantity_id }}">
+        {{ 'general.quantity.label' | t }}
+        — {{ item.product.title | escape }}
+      </label>
+
+      {% render 'quantity-input',
+        input_id: quantity_id,
+        name: 'updates[]',
+        value: item.quantity,
+        minimum: minimum,
+        maximum: maximum,
+        increment: increment
+      %}
+
+      <a
+        class="ui-button ui-button--quiet cart-line__remove"
+        href="{{ item.url_to_remove }}"
+        data-cart-remove
+        aria-label="{{ 'cart.remove' | t | escape }} — {{ item.product.title | escape }}"
+      >
+        {{ 'cart.remove' | t }}
+      </a>
+    </div>
+  </div>
+</article>
