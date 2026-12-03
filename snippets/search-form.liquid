@@ -14,6 +14,8 @@
 
 {% liquid
   assign search_context = context | default: 'standard'
+  assign dropdown_material = settings.search_dropdown_material | default: 'cloudlight'
+  assign dropdown_scheme = settings.search_dropdown_color_scheme.id | default: 'scheme-1'
   assign search_placeholder = placeholder | default: 'Search plants, seeds, cultivars...'
   assign search_id = 'site-search-' | append: section.id | append: '-' | append: search_context
   if instance_id != blank
@@ -86,7 +88,7 @@
 
     <div
       id="{{ search_id }}-results"
-      class="site-search__results"
+      class="site-search__results color-{{ dropdown_scheme }}{% unless dropdown_material == 'solid' %} glass-surface glass-surface--{{ dropdown_material }}{% endunless %}"
       role="listbox"
       aria-label="Search suggestions"
       hidden
