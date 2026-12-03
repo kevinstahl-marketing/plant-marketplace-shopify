@@ -152,7 +152,8 @@
     onCartUpdated() {
       this.needsRefresh = true;
 
-      if (!this.busy && !this.stale) {
+      if (!this.busy) {
+        this.stale = false;
         this.synchronize();
       }
     }
@@ -354,6 +355,7 @@
 
       try {
         await this.renderLatest();
+        this.showError('');
       } catch (error) {
         if (this.lifecycle.signal.aborted) return;
 

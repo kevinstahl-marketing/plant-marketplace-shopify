@@ -20,6 +20,9 @@
     {{ 'card.css' | asset_url | stylesheet_tag }}
     {{ 'product-purchase.css' | asset_url | stylesheet_tag }}
     {{ 'cart-components.css' | asset_url | stylesheet_tag }}
+    {% if settings.cart_type == 'drawer' %}
+      {{ 'cart-drawer.css' | asset_url | stylesheet_tag }}
+    {% endif %}
     {{ 'product-quick-view.css' | asset_url | stylesheet_tag }}
 
     {% # Social, title, etc. %}
@@ -37,6 +40,9 @@
     <script src="{{ 'product-quick-view.js' | asset_url }}" defer></script>
     <script src="{{ 'cart-indicator.js' | asset_url }}" defer></script>
     <script src="{{ 'drawer.js' | asset_url }}" defer></script>
+    {% if settings.cart_type == 'drawer' %}
+      <script src="{{ 'cart-drawer.js' | asset_url }}" defer></script>
+    {% endif %}
   </head>
 
   <body
@@ -54,5 +60,6 @@
     {% sections 'footer-group' %}
 
     {% render 'product-quick-view-dialog' %}
+    {% section 'cart-drawer' %}
   </body>
 </html>

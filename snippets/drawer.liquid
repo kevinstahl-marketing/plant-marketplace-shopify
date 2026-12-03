@@ -8,12 +8,14 @@
     responsive: Inline on desktop, modal on mobile
     material: Optional material selection or inherit
     close_label: Optional footer dismissal label
+    external_trigger: Drawer uses an external opening control
 {% endcomment %}
 
 
 <ui-drawer
   class="ui-drawer"
   {% if responsive %}data-responsive{% endif %}
+  {% if external_trigger %}data-external-trigger{% endif %}
 >
   <button
     type="button"

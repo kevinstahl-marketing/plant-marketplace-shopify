@@ -134,6 +134,28 @@
     }
   });
 
+  window.MarketplaceQuickView = Object.freeze({
+    get isOpen() {
+      return dialog.open;
+    },
+
+    dismiss() {
+      if (!dialog.open) {
+        return Promise.resolve(null);
+      }
+
+      const returnTarget = trigger;
+
+      return new Promise(resolve => {
+        dialog.addEventListener('close', () => {
+          resolve(returnTarget);
+        }, { once: true });
+
+        dialog.close();
+      });
+    }
+  });
+
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
 

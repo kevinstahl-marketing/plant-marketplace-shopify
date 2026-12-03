@@ -31,7 +31,8 @@
     },
     "update_error": "Unable to update your cart. Please try again.",
     "refresh_error": "Your cart may have changed. Reload the cart before continuing.",
-    "reload": "Reload cart"
+    "reload": "Reload cart",
+    "view_cart": "View full cart"
   },
   "customers": {
     "login": {
