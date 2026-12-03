@@ -11,6 +11,12 @@
   --material-tint: var(--color-background);
   --material-ink: var(--color-foreground);
 
+  --surface-text-muted: color-mix(
+    in srgb,
+    var(--material-ink) 82%,
+    var(--material-tint)
+  );
+
   position: relative;
   color: var(--material-ink);
   background: var(--material-tint);

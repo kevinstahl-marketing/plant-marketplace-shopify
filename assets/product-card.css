@@ -14,6 +14,9 @@
   height: 100%;
   isolation: isolate;
   border-radius: var(--card-radius);
+}
+
+.product-card:not(.glass-surface) {
   background: var(--color-surface, var(--color-background));
   color: var(--color-foreground);
 }
@@ -88,7 +91,7 @@
 
 .product-card__vendor {
   margin: 0;
-  color: var(--color-text-muted);
+  color: var(--surface-text-muted, var(--color-text-muted));
   font-size: var(--type-card-meta);
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -120,7 +123,7 @@
 }
 
 .product-card__compare {
-  color: var(--color-text-muted);
+  color: var(--surface-text-muted, var(--color-text-muted));
   font-size: .85em;
   font-weight: 400;
 }
@@ -202,13 +205,12 @@
   display: none;
 }
 
-
 /* Product-card content presets.
    Visual appearance remains independent of presentation. */
 
 .product-card__description {
   margin: 2px 0 0;
-  color: var(--color-text-muted);
+  color: var(--surface-text-muted, var(--color-text-muted));
   font-size: var(--type-card-description);
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -227,7 +229,7 @@
 }
 
 /* Editorial: open, quiet, image-led. */
-.product-card--editorial {
+.product-card--editorial:not(.glass-surface) {
   background: transparent;
 }
 
@@ -277,44 +279,11 @@
   bottom: 25px;
 }
 
-
-
-
 .product-card--glasshouse .product-card__content:not(.glass-surface),
 .product-card--reveal .product-card__content:not(.glass-surface) {
   background: var(--color-background);
   color: var(--color-foreground);
   border: 1px solid var(--color-border);
-}
-
-.product-card--editorial.glass-surface {
-  background: var(--material-tint);
-  color: var(--material-ink);
-}
-
-/* Glass materials own their surface, tint and blur. */
-.product-card--glasshouse .product-card__content.glass-surface,
-.product-card--reveal .product-card__content.glass-surface {
-  background: var(--material-tint);
-  color: var(--material-ink);
-  border-color: color-mix(
-    in srgb,
-    var(--color-foreground) var(--material-border),
-    transparent
-  );
-}
-
-@supports ((backdrop-filter: blur(1px)) or
-           (-webkit-backdrop-filter: blur(1px))) {
-  .product-card--glasshouse .product-card__content.glass-surface,
-  .product-card--reveal .product-card__content.glass-surface {
-    background: color-mix(
-      in srgb,
-      var(--material-tint)
-      var(--glass-opacity-override, var(--material-opacity)),
-      transparent
-    );
-  }
 }
 
 /* Reveal: readable by default, subtle interaction on desktop. */

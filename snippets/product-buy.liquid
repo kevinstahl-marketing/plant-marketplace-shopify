@@ -4,14 +4,14 @@
 {% endcomment %}
 
 <div
-  class="product-page__buy-buttons"
+  class="product-purchase__actions"
   data-product-buy-region
   {{ block.shopify_attributes }}
 >
   <button
     type="submit"
     name="add"
-    class="ui-button ui-button--primary product-page__add-to-cart"
+    class="ui-button ui-button--primary product-purchase__submit"
     data-product-add
     data-loading-label="{{ 'products.purchase.adding' | t | escape }}"
     data-success-message="{{ 'products.purchase.added' | t | escape }}"
@@ -30,7 +30,7 @@
   </button>
 
   <div
-    class="product-page__purchase-feedback"
+    class="product-purchase__feedback"
     data-product-feedback
     role="status"
     aria-live="polite"

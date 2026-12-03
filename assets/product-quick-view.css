@@ -1,0 +1,145 @@
+/* Product quick view.
+   Materials belong to glass.css.
+   Purchase controls belong to product-purchase.css. */
+
+.quick-view {
+  --product-form-gap: var(--space-4);
+
+  position: fixed;
+  inset: 0;
+  width: min(780px, calc(100% - 2 * var(--space-4)));
+  max-width: 100%;
+  max-height: calc(100dvh - 2 * var(--space-6));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.quick-view[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.quick-view__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-6);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.quick-view__header h2 {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.quick-view__close {
+  flex: 0 0 auto;
+  padding: var(--space-2);
+}
+
+.quick-view__body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-6);
+}
+
+.quick-view__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-8);
+}
+
+.quick-view__media {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-muted);
+}
+
+.quick-view__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.quick-view__information,
+.quick-view__heading,
+.quick-view__status {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.quick-view__heading {
+  gap: var(--space-2);
+}
+
+.quick-view__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.quick-view__details {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: inherit;
+  font-size: var(--text-sm);
+}
+
+.quick-view__status {
+  justify-items: center;
+  padding-block: var(--space-8);
+  text-align: center;
+}
+
+.quick-view__status[hidden] {
+  display: none;
+}
+
+@media (max-width: 749px) {
+  .quick-view {
+    max-height: calc(100dvh - 2 * var(--space-3));
+  }
+
+  .quick-view__header,
+  .quick-view__body {
+    padding: var(--space-4);
+  }
+
+  .quick-view__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .quick-view__media {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quick-view[open] {
+    animation: quick-view-enter 200ms ease-out;
+  }
+
+  @keyframes quick-view-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(.985);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

@@ -77,6 +77,13 @@
     }
   },
   "products": {
+    "quick_view": {
+      "title": "Quick shop",
+      "choose_options": "Choose options",
+      "details": "View full product details",
+      "loading": "Loading product options…",
+      "error": "Unable to load product options. You can still view the full product."
+    },
     "purchase": {
       "add_to_cart": "Add to cart",
       "adding": "Adding…",

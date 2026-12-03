@@ -1,0 +1,57 @@
+<dialog
+  id="ProductQuickView"
+  class="quick-view {% render 'overlay-appearance', material: settings.quick_view_material %}"
+  aria-labelledby="ProductQuickViewTitle"
+  data-quick-view-dialog
+  scroll-lock
+>
+  <div class="quick-view__header">
+    <h2 id="ProductQuickViewTitle">
+      {{ 'products.quick_view.title' | t }}
+    </h2>
+
+    <button
+      type="button"
+      class="ui-button ui-button--quiet quick-view__close"
+      data-quick-view-close
+      aria-label="{{ 'general.overlay.close' | t | escape }}"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        aria-hidden="true"
+      >
+        <path d="m6 6 12 12M18 6 6 18"/>
+      </svg>
+    </button>
+  </div>
+
+  <div
+    class="quick-view__body"
+    data-quick-view-body
+  >
+    <div class="quick-view__status" data-quick-view-status>
+      <p
+        role="status"
+        aria-live="polite"
+        data-quick-view-message
+        data-loading-message="{{ 'products.quick_view.loading' | t | escape }}"
+        data-error-message="{{ 'products.quick_view.error' | t | escape }}"
+      ></p>
+
+      <a
+        class="ui-button ui-button--secondary"
+        data-quick-view-fallback
+        hidden
+      >
+        {{ 'products.quick_view.details' | t }}
+      </a>
+    </div>
+
+    <div data-quick-view-content></div>
+  </div>
+</dialog>

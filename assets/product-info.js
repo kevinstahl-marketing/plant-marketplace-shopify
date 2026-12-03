@@ -2,8 +2,11 @@
   if (window.MarketplaceProductInfo) return;
 
   window.MarketplaceProductInfo = {
-    initialize(root, activateMedia) {
-      const form = root.querySelector('.product-page__form');
+    initialize(root, activateMedia, {
+      rootSelector = '[data-product-page]',
+      updateUrl = true
+    } = {}) {
+      const form = root.querySelector('[data-product-variant-id]')?.form;
       const hiddenId = root.querySelector('[data-product-variant-id]');
       const selectedVariant = root.querySelector('[data-selected-variant]');
 
@@ -31,7 +34,7 @@
 
       const setPurchaseState = () => {
         const button = root.querySelector('[data-product-add]');
-        const checkout = root.querySelector('.product-page__dynamic-checkout');
+        const checkout = root.querySelector('[data-product-dynamic-checkout]');
 
         if (button) button.disabled = pending || submitting || !canPurchase;
 
@@ -103,10 +106,13 @@
           window.location.origin
         );
 
+        requestUrl.searchParams.delete('variant');
+        requestUrl.searchParams.delete('option_values');
         requestUrl.searchParams.set('section_id', root.dataset.sectionId);
         requestUrl.searchParams.set('option_values', optionIds.join(','));
 
-        const focusedId = document.activeElement?.id;
+        const focusedControl = document.activeElement;
+        const focusedId = focusedControl?.id;
         const focusedPosition = document.activeElement
           ?.closest('[data-product-option]')?.dataset.optionPosition;
 
@@ -126,7 +132,7 @@
 
           if (version !== requestVersion || !root.isConnected) return;
 
-          const incoming = html.querySelector('[data-product-page]');
+          const incoming = html.querySelector(rootSelector);
           const incomingState = incoming?.querySelector('[data-selected-variant]');
 
           if (!incomingState) {
@@ -151,17 +157,32 @@
             '[data-product-price-region]',
             '[data-product-inventory-region]',
             '[data-product-quantity-region]',
-            '[data-product-buy-region]'
+            '[data-product-buy-region]',
+            '[data-product-media-region]',
+            '[data-product-detail-region]'
           ];
 
-          selectors.forEach(selector => {
-            const current = root.querySelector(selector);
-            const next = incoming.querySelector(selector);
+          const regions = selectors.map(selector => ({
+            selector,
+            current: root.querySelector(selector),
+            next: incoming.querySelector(selector)
+          }));
 
+          for (const { selector, current, next } of regions) {
+            if (current && !next) {
+              throw new Error(`Missing product region: ${selector}`);
+            }
+          }
+
+          const restoreFocus =
+            document.activeElement === focusedControl &&
+            root.contains(focusedControl);
+
+          for (const { current, next } of regions) {
             if (current && next) {
               current.replaceWith(next);
             }
-          });
+          }
 
           selectedVariant.textContent = incomingState.textContent;
 
@@ -175,7 +196,7 @@
             activateMedia?.(variant.featured_media.id);
           }
 
-          if (!window.Shopify?.designMode) {
+          if (updateUrl && !window.Shopify?.designMode) {
             const url = new URL(window.location.href);
 
             url.searchParams.delete('variant');
@@ -190,13 +211,13 @@
             window.history.replaceState(window.history.state, '', url);
           }
 
-          if (focusedId) {
+          if (restoreFocus && focusedId) {
             const target = document.getElementById(focusedId);
 
             if (target && root.contains(target)) {
               target.focus({ preventScroll: true });
             }
-          } else if (focusedPosition) {
+          } else if (restoreFocus && focusedPosition) {
             const group = Array.from(
               root.querySelectorAll('[data-product-option]')
             ).find(item => item.dataset.optionPosition === focusedPosition);
@@ -224,7 +245,13 @@
       root.addEventListener('change', synchronize, { signal });
 
       form.addEventListener('submit', event => {
-        if (pending || submitting || !canPurchase || !hiddenId.value) {
+        if (
+          pending ||
+          submitting ||
+          !canPurchase ||
+          !hiddenId.value ||
+          hiddenId.disabled
+        ) {
           event.preventDefault();
         }
       }, { signal });

@@ -19,23 +19,11 @@
   padding: 0;
   overflow: hidden;
 
-  --glass-radius-override: var(--overlay-radius);
-}
-
-.ui-drawer__dialog:not(.glass-surface) {
-  background: var(--color-background);
-  color: var(--color-foreground);
-  border: 1px solid var(--color-border);
-  border-radius: var(--overlay-radius);
 }
 
 .ui-drawer__dialog[open] {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-}
-
-.ui-drawer__dialog::backdrop {
-  background: rgb(0 0 0 / var(--overlay-backdrop-opacity, 30%));
 }
 
 .ui-drawer__header,

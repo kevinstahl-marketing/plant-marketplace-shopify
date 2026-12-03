@@ -3,7 +3,7 @@
 
   window.MarketplaceProductForm = {
     initialize(root, state) {
-      const form = root.querySelector('.product-page__form');
+      const form = root.querySelector('[data-product-variant-id]')?.form;
 
       if (!form || !window.MarketplaceCart) return;
 

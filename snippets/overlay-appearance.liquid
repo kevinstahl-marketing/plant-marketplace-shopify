@@ -1,0 +1,19 @@
+{%- comment -%}
+  Shared overlay appearance resolver.
+
+  Accepts:
+    material: Optional component material or inherit
+
+  Returns:
+    Overlay color scheme and material classes.
+{%- endcomment -%}
+
+{%- liquid
+  assign resolved_material = material | default: 'inherit'
+
+  if resolved_material == 'inherit'
+    assign resolved_material = settings.overlay_material | default: 'shelter'
+  endif
+-%}
+
+ui-overlay color-{{ settings.overlay_color_scheme.id | default: 'scheme-1' }}{% unless resolved_material == 'solid' %} glass-surface glass-surface--{{ resolved_material }}{% endunless %}

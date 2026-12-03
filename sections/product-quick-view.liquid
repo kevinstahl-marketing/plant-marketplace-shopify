@@ -1,0 +1,113 @@
+{% comment %}
+  On-demand product purchase interface.
+  Rendered through Shopify's Section Rendering API.
+  Reuses the full product page's purchasing components.
+{% endcomment %}
+
+{% if product != blank and product.requires_selling_plan == false %}
+  {% liquid
+    assign current_variant = product.selected_or_first_available_variant
+    assign preview_image = current_variant.featured_image | default: product.featured_image
+    assign product_form_id = 'QuickViewForm-' | append: section.id
+  %}
+
+  <div
+    class="quick-view__layout"
+    data-product-quick-view
+    data-product-url="{{ product.url | escape }}"
+    data-section-id="{{ section.id }}"
+  >
+    <div
+      class="quick-view__media"
+      data-product-media-region
+    >
+      {% if preview_image != blank %}
+        {{
+          preview_image
+          | image_url: width: 1000
+          | image_tag:
+            class: 'quick-view__image',
+            widths: '320, 480, 640, 800, 1000',
+            sizes: '(min-width: 750px) 350px, 90vw',
+            loading: 'eager'
+        }}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'quick-view__image' }}
+      {% endif %}
+    </div>
+
+    <div class="quick-view__information">
+      <div class="quick-view__heading">
+        {% if product.vendor != blank %}
+          <p class="product-purchase__vendor">
+            {{ product.vendor | escape }}
+          </p>
+        {% endif %}
+
+        <h3 class="quick-view__title">
+          {{ product.title | escape }}
+        </h3>
+      </div>
+
+      {% form 'product', product,
+        id: product_form_id,
+        class: 'product-purchase__form'
+      %}
+        <input
+          type="hidden"
+          name="id"
+          value="{{ current_variant.id }}"
+          data-product-variant-id
+          {% if current_variant == blank %}disabled{% endif %}
+        >
+
+        {% render 'product-price',
+          product: product,
+          current_variant: current_variant
+        %}
+
+        {% render 'product-inventory',
+          current_variant: current_variant
+        %}
+
+        {% render 'product-variants',
+          product: product,
+          section: section,
+          picker_style: 'swatches'
+        %}
+
+        {% render 'product-quantity',
+          product: product,
+          section: section,
+          current_variant: current_variant
+        %}
+
+        {% render 'product-buy',
+          product: product,
+          current_variant: current_variant
+        %}
+
+        <script type="application/json" data-selected-variant>
+          {{ current_variant | json }}
+        </script>
+      {% endform %}
+
+      <div data-product-detail-region>
+        <a
+          class="quick-view__details"
+          href="{{ current_variant.url | default: product.url | escape }}"
+        >
+          {{ 'products.quick_view.details' | t }}
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product quick view",
+  "settings": []
+}
+{% endschema %}

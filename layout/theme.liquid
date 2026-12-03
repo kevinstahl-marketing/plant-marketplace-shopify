@@ -15,8 +15,11 @@
     {{ 'block-layout.css' | asset_url | stylesheet_tag }}
     {{ 'greenhouse.css' | asset_url | stylesheet_tag }}
     {{ 'glass.css' | asset_url | stylesheet_tag }}
+    {{ 'overlay.css' | asset_url | stylesheet_tag }}
     {{ 'drawer.css' | asset_url | stylesheet_tag }}
     {{ 'card.css' | asset_url | stylesheet_tag }}
+    {{ 'product-purchase.css' | asset_url | stylesheet_tag }}
+    {{ 'product-quick-view.css' | asset_url | stylesheet_tag }}
 
     {% # Social, title, etc. %}
     {% render 'meta-tags' %}
@@ -26,6 +29,9 @@
     <script src="{{ 'sticky-header.js' | asset_url }}" defer></script>
     <script src="{{ 'quantity-input.js' | asset_url }}" defer></script>
     <script src="{{ 'cart-service.js' | asset_url }}" defer></script>
+    <script src="{{ 'product-form.js' | asset_url }}" defer></script>
+    <script src="{{ 'product-info.js' | asset_url }}" defer></script>
+    <script src="{{ 'product-quick-view.js' | asset_url }}" defer></script>
     <script src="{{ 'cart-indicator.js' | asset_url }}" defer></script>
     <script src="{{ 'drawer.js' | asset_url }}" defer></script>
   </head>
@@ -43,5 +49,7 @@
     {{ content_for_layout }}
 
     {% sections 'footer-group' %}
+
+    {% render 'product-quick-view-dialog' %}
   </body>
 </html>

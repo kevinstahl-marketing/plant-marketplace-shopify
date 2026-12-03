@@ -471,26 +471,106 @@
       {
         "type": "select",
         "id": "overlay_material",
-        "label": "Overlay material",
+        "label": "Default overlay material",
         "options": [
           {
             "value": "solid",
             "label": "Solid"
           },
           {
-            "value": "shelter",
-            "label": "Shelter glass"
+            "value": "clear",
+            "label": "Clear glass"
+          },
+          {
+            "value": "mist",
+            "label": "Mist glass"
           },
           {
             "value": "cloudlight",
             "label": "Cloudlight glass"
           },
           {
-            "value": "mist",
-            "label": "Morning mist glass"
+            "value": "canopy",
+            "label": "Canopy glass"
+          },
+          {
+            "value": "shelter",
+            "label": "Shelter glass"
           }
         ],
         "default": "shelter"
+      },
+      {
+        "type": "select",
+        "id": "quick_view_material",
+        "label": "Quick Shop material",
+        "options": [
+          {
+            "value": "inherit",
+            "label": "Inherit default overlay"
+          },
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "clear",
+            "label": "Clear glass"
+          },
+          {
+            "value": "mist",
+            "label": "Mist glass"
+          },
+          {
+            "value": "cloudlight",
+            "label": "Cloudlight glass"
+          },
+          {
+            "value": "canopy",
+            "label": "Canopy glass"
+          },
+          {
+            "value": "shelter",
+            "label": "Shelter glass"
+          }
+        ],
+        "default": "inherit"
+      },
+      {
+        "type": "select",
+        "id": "filter_drawer_material",
+        "label": "Filter drawer material",
+        "options": [
+          {
+            "value": "inherit",
+            "label": "Inherit default overlay"
+          },
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "clear",
+            "label": "Clear glass"
+          },
+          {
+            "value": "mist",
+            "label": "Mist glass"
+          },
+          {
+            "value": "cloudlight",
+            "label": "Cloudlight glass"
+          },
+          {
+            "value": "canopy",
+            "label": "Canopy glass"
+          },
+          {
+            "value": "shelter",
+            "label": "Shelter glass"
+          }
+        ],
+        "default": "inherit"
       },
       {
         "type": "range",

@@ -3,13 +3,18 @@
   Variant state is resolved by Shopify.
 {% endcomment %}
 
+{% assign option_picker_style = picker_style
+  | default: block.settings.picker_style
+  | default: 'pills'
+%}
+
 {% unless product.has_only_default_variant %}
-  <div class="product-page__field" {{ block.shopify_attributes }}>
+  <div class="product-purchase__field" {{ block.shopify_attributes }}>
     <div data-product-options>
       {% for option in product.options_with_values %}
         {% render 'product-option-picker',
           option: option,
-          picker_style: block.settings.picker_style,
+          picker_style: option_picker_style,
           section_id: section.id
         %}
       {% endfor %}

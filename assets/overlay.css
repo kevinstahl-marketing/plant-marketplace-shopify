@@ -1,0 +1,22 @@
+/*
+ * Shared overlay appearance.
+ * Glass rendering belongs to glass.css.
+ * Individual components own their geometry and layout.
+ */
+
+.ui-overlay {
+  --glass-radius-override: var(--overlay-radius);
+}
+
+.ui-overlay:not(.glass-surface) {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  border: 1px solid var(--color-border);
+  border-radius: var(--overlay-radius);
+}
+
+.ui-overlay::backdrop {
+  background: rgb(
+    0 0 0 / var(--overlay-backdrop-opacity, 30%)
+  );
+}

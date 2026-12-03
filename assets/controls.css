@@ -101,18 +101,25 @@
   width: var(--control-arrow-size, 42px);
   height: var(--control-arrow-size, 42px);
   padding: 0;
-  border: 1px solid var(--control-arrow-border, currentColor);
   border-radius: 50%;
-  background: var(--control-arrow-background, transparent);
-  color: inherit;
   font: inherit;
   cursor: pointer;
   transition: background-color 180ms ease, opacity 180ms ease;
 }
 
+.control-arrow:not(.glass-surface) {
+  border: 1px solid var(--control-arrow-border, currentColor);
+  background: var(--control-arrow-background, transparent);
+  color: inherit;
+}
+
 @media (hover: hover) {
-  .control-arrow:not(:disabled):hover {
+  .control-arrow:not(.glass-surface):not(:disabled):hover {
     background: var(--color-surface-muted, var(--color-background));
+  }
+
+  .control-arrow.glass-surface:not(:disabled):hover {
+    box-shadow: var(--shadow-sm);
   }
 }
 
@@ -144,6 +151,10 @@
   height: 52px;
 }
 
+.carousel-controls[data-control-shape="circle"] .control-arrow {
+  border-radius: 50%;
+}
+
 .carousel-controls[data-control-shape="rounded"] .control-arrow {
   border-radius: 12px;
 }
@@ -152,12 +163,6 @@
   background: var(--color-foreground);
   color: var(--color-background);
   border-color: transparent;
-}
-
-.carousel-controls[data-control-style="glass"] .control-arrow {
-  background: var(--color-surface-muted, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 
 /* Additional semantic button variants. */

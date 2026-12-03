@@ -19,7 +19,6 @@
   min-height: var(--header-height);
   padding-block: 10px;
   padding-inline: var(--header-padding);
-  color: var(--color-text);
 }
 
 .site-header--width-page {
@@ -43,6 +42,7 @@
 
 .site-header:not(.glass-surface) {
   background: var(--color-background);
+  color: var(--color-text);
 }
 
 .site-header a {

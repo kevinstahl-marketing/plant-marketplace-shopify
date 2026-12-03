@@ -6,10 +6,10 @@
     title: Accessible drawer title
     content: Captured HTML
     responsive: Inline on desktop, modal on mobile
+    material: Optional material selection or inherit
     close_label: Optional footer dismissal label
 {% endcomment %}
 
-{% assign material = settings.overlay_material | default: 'shelter' %}
 
 <ui-drawer
   class="ui-drawer"
@@ -34,7 +34,7 @@
 
   <dialog
     id="{{ id | escape }}"
-    class="ui-drawer__dialog color-{{ settings.overlay_color_scheme.id | default: 'scheme-1' }}{% unless material == 'solid' %} glass-surface glass-surface--{{ material }}{% endunless %}"
+    class="ui-drawer__dialog {% render 'overlay-appearance', material: material %}"
     aria-labelledby="{{ id | escape }}-Title"
     scroll-lock
   >

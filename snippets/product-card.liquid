@@ -144,14 +144,22 @@
         </form>
       {% else %}
         <a class="product-card__action product-card__action--secondary"
-          href="{{ product.url }}" aria-label="Choose options for {{ product.title | escape }}">
+          href="{{ product.url }}"
+          {% unless product.requires_selling_plan %}
+            data-quick-view-open
+            aria-haspopup="dialog"
+            aria-controls="ProductQuickView"
+          {% endunless %}
+          aria-label="{{ 'products.quick_view.choose_options' | t | escape }} — {{ product.title | escape }}">
           <svg viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="1.7"
             stroke-linecap="round" stroke-linejoin="round"
             aria-hidden="true">
             <path d="M5 12h14m-7-7 7 7-7 7"/>
           </svg>
-          <span class="product-card__action-label">Choose options</span>
+          <span class="product-card__action-label">
+            {{ 'products.quick_view.choose_options' | t }}
+          </span>
         </a>
       {% endif %}
     {% endunless %}

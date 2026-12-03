@@ -12,7 +12,7 @@
   data-control-size="{{ size | default: 'medium' }}" data-carousel-controls>
   <button
     type="button"
-    class="control-arrow"
+    class="control-arrow{% if style == 'glass' %} glass-surface glass-surface--default{% endif %}"
     data-carousel-prev
     aria-label="Previous {{ label | escape }}"
     aria-controls="{{ track_id }}"
@@ -23,7 +23,7 @@
 
   <button
     type="button"
-    class="control-arrow"
+    class="control-arrow{% if style == 'glass' %} glass-surface glass-surface--default{% endif %}"
     data-carousel-next
     aria-label="Next {{ label | escape }}"
     aria-controls="{{ track_id }}"
