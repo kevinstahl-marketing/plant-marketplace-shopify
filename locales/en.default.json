@@ -28,7 +28,10 @@
     "item_count": {
       "one": "{{ count }} item",
       "other": "{{ count }} items"
-    }
+    },
+    "update_error": "Unable to update your cart. Please try again.",
+    "refresh_error": "Your cart may have changed. Reload the cart before continuing.",
+    "reload": "Reload cart"
   },
   "customers": {
     "login": {

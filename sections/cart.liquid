@@ -15,6 +15,9 @@
   class="cart-page full-width color-{{ section.settings.color_scheme }}"
   data-cart-page
   data-section-id="{{ section.id }}"
+  data-cart-url="{{ routes.cart_url }}"
+  data-cart-update-error="{{ 'cart.update_error' | t | escape }}"
+  data-cart-refresh-error="{{ 'cart.refresh_error' | t | escape }}"
   style="
     --cart-padding-top: {{ section.settings.padding_top }}px;
     --cart-padding-bottom: {{ section.settings.padding_bottom }}px;
@@ -24,15 +27,27 @@
 >
   <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
 
-    <header class="cart-page__heading">
+    <div class="cart-feedback" data-cart-feedback hidden>
+      <p data-cart-message role="alert"></p>
+
+      <a
+        href="{{ routes.cart_url }}"
+        class="ui-button ui-button--secondary"
+        data-cart-reload
+        hidden
+      >
+        {{ 'cart.reload' | t }}
+      </a>
+    </div>
+
+    <div data-cart-content>
+      <header class="cart-page__heading">
       <h1>{{ 'cart.title' | t }}</h1>
 
       {% if cart.item_count > 0 %}
         <p>{{ 'cart.item_count' | t: count: cart.item_count }}</p>
       {% endif %}
-    </header>
-
-    <div data-cart-content>
+      </header>
       {% if cart.item_count > 0 %}
         <form
           id="{{ cart_form_id }}"
