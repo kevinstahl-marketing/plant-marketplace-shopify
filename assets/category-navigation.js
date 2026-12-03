@@ -106,7 +106,6 @@ if (!customElements.get('category-navigation')) {
 
       this.handleResize = () => {
         if (window.innerWidth >= 750) this.closeDrawer(false);
-        this.updateHeaderHeight();
       };
 
       this.handleDetailsToggle = event => {
@@ -123,15 +122,9 @@ if (!customElements.get('category-navigation')) {
         });
       };
 
-      this.handleSectionLoad = () => {
-        this.observeHeader();
-        this.updateHeaderHeight();
-      };
-
       document.addEventListener('click', this.handleDocumentClick);
       document.addEventListener('keydown', this.handleKeydown);
       document.addEventListener('pointerdown', this.handleOutsidePointer);
-      document.addEventListener('shopify:section:load', this.handleSectionLoad);
       window.addEventListener('resize', this.handleResize);
       this.overlay.addEventListener('click', this.handleOverlayClick);
 
@@ -139,11 +132,6 @@ if (!customElements.get('category-navigation')) {
         item.addEventListener('toggle', this.handleDetailsToggle);
       });
 
-      this.headerObserver = new ResizeObserver(() => {
-        this.updateHeaderHeight();
-      });
-
-      this.observeHeader();
     }
 
     disconnectedCallback() {
@@ -153,15 +141,12 @@ if (!customElements.get('category-navigation')) {
       document.removeEventListener('click', this.handleDocumentClick);
       document.removeEventListener('keydown', this.handleKeydown);
       document.removeEventListener('pointerdown', this.handleOutsidePointer);
-      document.removeEventListener('shopify:section:load', this.handleSectionLoad);
       window.removeEventListener('resize', this.handleResize);
       this.overlay?.removeEventListener('click', this.handleOverlayClick);
 
       this.items?.forEach(item => {
         item.removeEventListener('toggle', this.handleDetailsToggle);
       });
-
-      this.headerObserver?.disconnect();
 
       // Restore owned elements before Shopify removes the section.
       if (this.overlayParent?.isConnected) {
@@ -185,29 +170,6 @@ if (!customElements.get('category-navigation')) {
       } else {
         this.drawer?.remove();
       }
-    }
-
-    observeHeader() {
-      const header = document.querySelector('.site-header');
-      if (this.header === header) return;
-
-      this.headerObserver?.disconnect();
-      this.header = header;
-
-      if (header) this.headerObserver?.observe(header);
-      this.updateHeaderHeight();
-    }
-
-    updateHeaderHeight() {
-      const isSticky = this.header?.dataset.sticky === 'true';
-      const height = isSticky
-        ? this.header.getBoundingClientRect().height
-        : 0;
-
-      document.documentElement.style.setProperty(
-        '--marketplace-sticky-header-height',
-        `${height}px`
-      );
     }
 
     showDesktopView(panel, name) {

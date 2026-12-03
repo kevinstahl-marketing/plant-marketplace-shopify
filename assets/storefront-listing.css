@@ -18,6 +18,28 @@
     gap: var(--space-8);
     align-items: start;
   }
+
+  .storefront-listing__layout--facets
+  > .storefront-listing__filters {
+    --listing-sticky-top: calc(
+      var(--marketplace-sticky-stack-height, 0px)
+      + var(--space-4)
+    );
+
+    position: sticky;
+    align-self: start;
+    top: var(--listing-sticky-top);
+
+    max-height: calc(
+      100dvh
+      - var(--listing-sticky-top)
+      - var(--space-4)
+    );
+
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-gutter: stable;
+  }
 }
 
 .storefront-listing__results {
