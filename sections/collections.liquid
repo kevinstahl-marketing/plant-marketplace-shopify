@@ -1,71 +1,266 @@
 {% comment %}
-  This section is used in the list-collections template to render a list of
-  collections.
+  Native collection directory.
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/collection
+  Reuses the existing editorial heading, responsive grid,
+  botanical collection card and pagination components.
 {% endcomment %}
 
-<h1>{{ 'collections.title' | t }}</h1>
+{% liquid
+  assign directory_title = section.settings.heading
+  if directory_title == blank
+    assign directory_title = 'collections.title' | t
+  endif
 
-<div
-  class="collections {{ section.settings.grid_item_width }}"
-  style="--grid-gap: {{ section.settings.grid_gap }}px"
+  assign directory_columns = section.settings.columns
+
+  if directory_columns == 'auto'
+    if section.settings.grid_item_width == 'collections--compact'
+      assign directory_columns = 5
+    else
+      assign directory_columns = 3
+    endif
+  endif
+%}
+
+<section
+  class="editorial-section full-width color-{{ section.settings.color_scheme }}"
+  style="
+    --editorial-padding-top: {{ section.settings.padding_top }}px;
+    --editorial-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --grid-columns: {{ directory_columns }};
+    --grid-tablet-columns: {{ section.settings.tablet_columns }};
+    --grid-mobile-columns: {{ section.settings.mobile_columns }};
+    --grid-gap: {{ section.settings.grid_gap }}px;
+    --featured-image-ratio: {{ section.settings.image_ratio }};
+    --featured-card-radius: {{ section.settings.card_radius }}px;
+    --featured-overlay-darkness: {{ section.settings.overlay_darkness | divided_by: 100.0 }};
+  "
 >
-  {% for collection in collections %}
-    <a class="collection-card" href="{{ collection.url }}">
-      {% if collection.featured_image %}
-        {% render 'image',
-          class: 'collection-card__image',
-          image: collection.featured_image,
-          width: 600,
-          height: 600,
-          crop: 'center'
-        %}
+  <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
+
+    {% render 'editorial-heading',
+      title: directory_title,
+      eyebrow: section.settings.eyebrow,
+      description: section.settings.description,
+      alignment: section.settings.heading_alignment,
+      heading_level: 'h1'
+    %}
+
+    {% paginate collections by section.settings.collections_per_page %}
+
+      {% if collections.size > 0 %}
+
+        <div class="layout-grid">
+          {% for collection in collections %}
+
+            {% liquid
+              assign card_image = collection.featured_image
+
+              if card_image == blank
+                assign card_image = collection.products.first.featured_image
+              endif
+
+              assign card_subtitle = blank
+
+              if section.settings.show_description
+                assign card_subtitle = collection.description | strip_html | truncatewords: 18
+              endif
+            %}
+
+            {% render 'botanical-collection-card',
+              collection: collection,
+              image: card_image,
+              subtitle: card_subtitle,
+              show_count: section.settings.show_count,
+              appearance: section.settings.card_appearance,
+              glass: section.settings.glass,
+              glass_material: section.settings.glass_material,
+              heading_level: 'h2'
+            %}
+
+          {% endfor %}
+        </div>
+
+        {% if paginate.pages > 1 %}
+          <div class="collection-directory__pagination">
+            {% render 'pagination', paginate: paginate %}
+          </div>
+        {% endif %}
+
+      {% else %}
+
+        <div class="editorial-content editorial-richtext text-center">
+          <p>{{ 'collections.directory_empty' | t }}</p>
+        </div>
+
       {% endif %}
 
-      <div class="collection-card__content">
-        <p>{{ collection.title }}</p>
+    {% endpaginate %}
 
-        {% if collection.description %}
-          <p>{{ collection.description | strip_html | truncatewords: 15 }}</p>
-        {% endif %}
-      </div>
-    </a>
-  {% endfor %}
-</div>
+  </div>
+</section>
 
 {% stylesheet %}
-  .collections {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(var(--collection-card-size), 100%), 1fr));
-    gap: var(--grid-gap);
-  }
-  .collections--compact {
-    --collection-card-size: 160px;
-  }
-  .collections--full {
-    --collection-card-size: 280px;
-  }
-  .collection-card {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
+  .collection-directory__pagination {
+    margin-block-start: var(--space-8);
   }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "t:general.collections_grid",
+  "name": "Collection directory",
   "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Introduction"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Grid layout"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Desktop columns",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automatic"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "5",
+          "label": "5"
+        },
+        {
+          "value": "6",
+          "label": "6"
+        }
+      ],
+      "default": "auto"
+    },
     {
       "type": "select",
       "id": "grid_item_width",
       "label": "t:labels.grid_item_width",
       "options": [
-        { "value": "collections--compact", "label": "t:options.size.small" },
-        { "value": "collections--full", "label": "t:options.size.large" }
+        {
+          "value": "collections--compact",
+          "label": "t:options.size.small"
+        },
+        {
+          "value": "collections--full",
+          "label": "t:options.size.large"
+        }
       ],
-      "default": "collections--full"
+      "default": "collections--full",
+      "visible_if": "{{ section.settings.columns == 'auto' }}"
+    },
+    {
+      "type": "select",
+      "id": "tablet_columns",
+      "label": "Tablet columns",
+      "options": [
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "Mobile columns",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "2"
     },
     {
       "type": "range",
@@ -76,8 +271,134 @@
       "step": 5,
       "unit": "px",
       "default": 10
+    },
+    {
+      "type": "range",
+      "id": "collections_per_page",
+      "label": "Collections per page",
+      "min": 12,
+      "max": 48,
+      "step": 12,
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Card appearance"
+    },
+    {
+      "type": "select",
+      "id": "card_appearance",
+      "label": "Card style",
+      "options": [
+        {
+          "value": "editorial",
+          "label": "Editorial"
+        },
+        {
+          "value": "cinematic",
+          "label": "Cinematic"
+        },
+        {
+          "value": "glass",
+          "label": "Glass overlay"
+        }
+      ],
+      "default": "editorial"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        {
+          "value": "0.8",
+          "label": "Portrait"
+        },
+        {
+          "value": "1",
+          "label": "Square"
+        },
+        {
+          "value": "1.3333",
+          "label": "Landscape"
+        },
+        {
+          "value": "1.7778",
+          "label": "Wide"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "overlay_darkness",
+      "label": "Overlay darkness",
+      "min": 20,
+      "max": 90,
+      "step": 5,
+      "default": 65,
+      "unit": "%"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "Show product count",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show description",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "glass",
+      "label": "Glass card surface",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "glass_material",
+      "label": "Glass material",
+      "options": [
+        {
+          "value": "default",
+          "label": "Global glass"
+        },
+        {
+          "value": "clear",
+          "label": "Clear"
+        },
+        {
+          "value": "mist",
+          "label": "Mist"
+        },
+        {
+          "value": "cloudlight",
+          "label": "Cloudlight"
+        },
+        {
+          "value": "canopy",
+          "label": "Canopy"
+        },
+        {
+          "value": "shelter",
+          "label": "Shelter"
+        }
+      ],
+      "default": "default"
     }
-  ],
-  "presets": [{ "name": "t:general.collections_grid" }]
+  ]
 }
 {% endschema %}

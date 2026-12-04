@@ -50,7 +50,9 @@
       "one": "{{ count }} product",
       "other": "{{ count }} products"
     },
-    "empty": "No products found."
+    "empty": "No products found.",
+    "directory_empty": "There are no collections to explore yet.",
+    "choose_collection": "Choose a collection"
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
