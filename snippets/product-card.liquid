@@ -74,7 +74,7 @@
 
       {% if card_presentation == 'discover' and card_excerpt != blank %}
         <p class="product-card__description">
-          {{ card_excerpt | strip_html | strip | truncate: 115 }}
+          {{ card_excerpt | strip_html | strip | truncate: 115 | escape }}
         </p>
       {% endif %}
 

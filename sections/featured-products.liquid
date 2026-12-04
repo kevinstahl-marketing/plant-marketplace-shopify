@@ -1,8 +1,14 @@
-{{ 'carousel.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'carousel.js' | asset_url }}" defer="defer"></script>
-{{ 'product-card.css' | asset_url | stylesheet_tag }}
-{{ 'featured-products.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'product-quick-add.js' | asset_url }}" defer="defer"></script>
+{% liquid
+  assign showcase_collection = section.settings.collection
+  assign showcase_products = showcase_collection.products
+
+  if section.settings.product_source == 'manual'
+    assign showcase_collection = blank
+    assign showcase_products = section.settings.products
+  endif
+%}
+
+{% if request.design_mode or showcase_products.size > 0 %}
 
 <section
   id="FeaturedProducts-{{ section.id }}"
@@ -27,38 +33,10 @@
 >
   <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
 
-    <div class="featured-products__heading{% if section.settings.use_heading_color_scheme %} color-{{ section.settings.heading_color_scheme }} featured-products__heading--separate-scheme{% endif %}">
-      <div class="featured-products__intro">
-        {% if section.settings.eyebrow != blank %}
-          <p class="featured-products__eyebrow">
-            {{ section.settings.eyebrow | escape }}
-          </p>
-        {% endif %}
-
-        {% if section.settings.heading != blank %}
-          <h2 class="featured-products__title">
-            {{ section.settings.heading | escape }}
-          </h2>
-        {% endif %}
-
-        {% if section.settings.description != blank %}
-          <div class="featured-products__description">
-            {{ section.settings.description }}
-          </div>
-        {% endif %}
-      </div>
-
-      {% if section.settings.collection != blank and section.settings.show_view_all %}
-        <a
-          class="featured-products__view-all"
-          href="{{ section.settings.collection.url }}"
-        >
-          View all
-          <span aria-hidden="true">&rarr;</span>
-        </a>
-      {% endif %}
-    </div>
-
+    {% render 'product-showcase-heading',
+      showcase_settings: section.settings,
+      collection: showcase_collection
+    %}
 
 {% assign carousel_track_id = 'ProductsTrack-' | append: section.id %}
 {% capture carousel_navigation %}
@@ -81,29 +59,19 @@
       data-carousel-track
       aria-label="Featured products"
     >
-      {% if section.settings.collection != blank %}
-        {% for product in section.settings.collection.products limit: section.settings.product_limit %}
-          <div class="featured-products__item{% if section.settings.use_card_color_scheme %} color-{{ section.settings.card_color_scheme }}{% endif %}" data-carousel-item>
-            {% render 'product-card',
-              product: product,
-            presentation: section.settings.card_presentation,
-            title_lines: section.settings.title_lines,
-            description_lines: section.settings.description_lines,
-              image_ratio: section.settings.image_ratio,
-              appearance: section.settings.card_appearance,
-              glass: section.settings.glass,
-              glass_material: section.settings.glass_material,
-              show_vendor: section.settings.show_vendor,
-              show_badges: section.settings.show_badges
-            %}
-          </div>
+      {% if showcase_products != blank %}
+        {% for product in showcase_products limit: section.settings.product_limit %}
+          {% render 'product-showcase-card',
+            product: product,
+            showcase_settings: section.settings
+          %}
         {% else %}
           {% if request.design_mode %}
-            <p>No products in the selected collection.</p>
+            <p>{{ 'products.showcase.empty' | t }}</p>
           {% endif %}
         {% endfor %}
       {% elsif request.design_mode %}
-        <p>Select a collection to display products.</p>
+        <p>{{ 'products.showcase.select_source' | t }}</p>
       {% endif %}
     </div>
 
@@ -113,6 +81,8 @@
 
   </div>
 </section>
+
+{% endif %}
 
 {% schema %}
 {
@@ -193,9 +163,33 @@
       "default": "<p>Meet the plants and growing essentials catching our eye.</p>"
     },
     {
+      "type": "select",
+      "id": "product_source",
+      "label": "Product source",
+      "options": [
+        {
+          "value": "collection",
+          "label": "Collection"
+        },
+        {
+          "value": "manual",
+          "label": "Handpicked products"
+        }
+      ],
+      "default": "collection"
+    },
+    {
       "type": "collection",
       "id": "collection",
-      "label": "Collection"
+      "label": "Collection",
+      "info": "Used when Collection is selected as the product source."
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Products",
+      "limit": 24,
+      "info": "Used when Handpicked products is selected as the product source."
     },
     {
       "type": "range",
@@ -210,7 +204,8 @@
       "type": "checkbox",
       "id": "show_view_all",
       "label": "Show View all link",
-      "default": true
+      "default": true,
+      "visible_if": "{{ section.settings.product_source == 'collection' }}"
     },
     {
       "type": "header",

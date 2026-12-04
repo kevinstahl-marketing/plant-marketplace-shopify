@@ -1,8 +1,3 @@
-{{ 'carousel.css' | asset_url | stylesheet_tag }}
-{{ 'product-card.css' | asset_url | stylesheet_tag }}
-{{ 'featured-products.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'carousel.js' | asset_url }}" defer="defer"></script>
-<script src="{{ 'product-quick-add.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'related-products.js' | asset_url }}" defer="defer"></script>
 
 {% liquid
@@ -45,27 +40,9 @@
   {% if show_related or request.design_mode %}
     <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
 
-      <div class="featured-products__heading{% if section.settings.use_heading_color_scheme %} color-{{ section.settings.heading_color_scheme }} featured-products__heading--separate-scheme{% endif %}">
-        <div class="featured-products__intro">
-          {% if section.settings.eyebrow != blank %}
-            <p class="featured-products__eyebrow">
-              {{ section.settings.eyebrow | escape }}
-            </p>
-          {% endif %}
-
-          {% if section.settings.heading != blank %}
-            <h2 class="featured-products__title">
-              {{ section.settings.heading | escape }}
-            </h2>
-          {% endif %}
-
-          {% if section.settings.description != blank %}
-            <div class="featured-products__description">
-              {{ section.settings.description }}
-            </div>
-          {% endif %}
-        </div>
-      </div>
+      {% render 'product-showcase-heading',
+        showcase_settings: section.settings
+      %}
 
       {% if show_related %}
         {% assign carousel_track_id = 'RelatedProductsTrack-' | append: section.id %}
@@ -92,23 +69,10 @@
         >
           {% for related_product in recommendations.products %}
             {% if related_product.id != product.id %}
-              <div
-                class="featured-products__item{% if section.settings.use_card_color_scheme %} color-{{ section.settings.card_color_scheme }}{% endif %}"
-                data-carousel-item
-              >
-                {% render 'product-card',
-                  product: related_product,
-                  presentation: section.settings.card_presentation,
-                  title_lines: section.settings.title_lines,
-                  description_lines: section.settings.description_lines,
-                  image_ratio: section.settings.image_ratio,
-                  appearance: section.settings.card_appearance,
-                  glass: section.settings.glass,
-                  glass_material: section.settings.glass_material,
-                  show_vendor: section.settings.show_vendor,
-                  show_badges: section.settings.show_badges
-                %}
-              </div>
+              {% render 'product-showcase-card',
+                product: related_product,
+                showcase_settings: section.settings
+              %}
             {% endif %}
           {% endfor %}
         </div>

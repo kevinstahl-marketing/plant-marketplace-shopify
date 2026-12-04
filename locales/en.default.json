@@ -140,6 +140,11 @@
       "navigation": "Product media navigation",
       "gallery": "Product media",
       "view": "View media {{ number }}"
+    },
+    "showcase": {
+      "view_all": "View all",
+      "empty": "No products are available for this selection.",
+      "select_source": "Choose a collection or select individual products."
     }
   },
   "facets": {

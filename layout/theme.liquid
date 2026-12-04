@@ -20,6 +20,13 @@
     {{ 'drawer.css' | asset_url | stylesheet_tag }}
     {{ 'card.css' | asset_url | stylesheet_tag }}
     {{ 'article-card.css' | asset_url | stylesheet_tag }}
+    {{ 'carousel.css' | asset_url | stylesheet_tag }}
+    {{ 'product-card.css' | asset_url | stylesheet_tag }}
+    {{ 'featured-products.css' | asset_url | stylesheet_tag }}
+    {{ 'featured-collections.css' | asset_url | stylesheet_tag }}
+    {{ 'composition.css' | asset_url | stylesheet_tag }}
+    {{ 'storefront-listing.css' | asset_url | stylesheet_tag }}
+    {{ 'facets.css' | asset_url | stylesheet_tag }}
     {{ 'product-purchase.css' | asset_url | stylesheet_tag }}
     {{ 'cart-components.css' | asset_url | stylesheet_tag }}
     {% if settings.cart_type == 'drawer' %}
@@ -42,6 +49,9 @@
     <script src="{{ 'product-quick-view.js' | asset_url }}" defer></script>
     <script src="{{ 'cart-indicator.js' | asset_url }}" defer></script>
     <script src="{{ 'drawer.js' | asset_url }}" defer></script>
+    <script src="{{ 'carousel.js' | asset_url }}" defer></script>
+    <script src="{{ 'product-quick-add.js' | asset_url }}" defer></script>
+    <script src="{{ 'facets.js' | asset_url }}" defer></script>
     {% if settings.cart_type == 'drawer' %}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer></script>
     {% endif %}

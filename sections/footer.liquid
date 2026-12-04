@@ -100,49 +100,7 @@
                   </div>
                 {% endif %}
 
-                {% form 'customer', id: form_id, class: 'marketplace-footer__newsletter' %}
-                  <input type="hidden" name="contact[tags]" value="newsletter">
-
-                  {% if form.posted_successfully? %}
-                    <p role="status">
-                      {{ 'footer.subscribed' | t }}
-                    </p>
-                  {% else %}
-
-                    {% if form.errors %}
-                      <div role="alert">
-                        {{ form.errors | default_errors }}
-                      </div>
-                    {% endif %}
-
-                    <label
-                      class="visually-hidden"
-                      for="{{ form_id }}-email"
-                    >
-                      {{ 'footer.email' | t }}
-                    </label>
-
-                    <input
-                      id="{{ form_id }}-email"
-                      class="ui-input"
-                      type="email"
-                      name="contact[email]"
-                      value="{{ form.email | escape }}"
-                      placeholder="{{ 'footer.email_placeholder' | t | escape }}"
-                      autocomplete="email"
-                      autocapitalize="off"
-                      required
-                    >
-
-                    <button
-                      type="submit"
-                      class="ui-button ui-button--primary"
-                    >
-                      {{ 'footer.subscribe' | t }}
-                    </button>
-
-                  {% endif %}
-                {% endform %}
+                {% render 'newsletter-form', form_id: form_id %}
 
               {% when 'social' %}
                 {% if block.settings.heading != blank %}
