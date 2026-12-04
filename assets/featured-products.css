@@ -1,13 +1,9 @@
+/* Featured Products: section layout only. */
 
 .featured-products {
   width: 100%;
   max-width: none;
   min-width: 0;
-}
-
-/* Featured Products: section layout only. */
-
-.featured-products {
   padding-top: var(--products-padding-top, 80px);
   padding-bottom: var(--products-padding-bottom, 80px);
   background: var(--color-background);

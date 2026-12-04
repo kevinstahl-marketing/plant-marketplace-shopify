@@ -1,8 +1,4 @@
-{{ 'carousel.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'carousel.js' | asset_url }}" defer="defer"></script>
-{{ 'product-card.css' | asset_url | stylesheet_tag }}
-{{ 'featured-products.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'product-quick-add.js' | asset_url }}" defer="defer"></script>
+{% if request.design_mode or section.settings.collection.products_count > 0 %}
 
 <section
   id="FeaturedProducts-{{ section.id }}"
@@ -113,6 +109,8 @@
 
   </div>
 </section>
+
+{% endif %}
 
 {% schema %}
 {

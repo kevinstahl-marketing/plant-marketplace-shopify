@@ -3,12 +3,7 @@
   Reuses the shared product card and commerce infrastructure.
 {% endcomment %}
 
-{{ 'product-card.css' | asset_url | stylesheet_tag }}
 {{ 'collection-products.css' | asset_url | stylesheet_tag }}
-{{ 'storefront-listing.css' | asset_url | stylesheet_tag }}
-{{ 'facets.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'facets.js' | asset_url }}" defer></script>
-<script src="{{ 'product-quick-add.js' | asset_url }}" defer></script>
 
 <section
   class="collection-products full-width color-{{ section.settings.color_scheme }}"

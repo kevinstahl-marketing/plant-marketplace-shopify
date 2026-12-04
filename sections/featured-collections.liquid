@@ -19,9 +19,6 @@
 
 {% if source_collections != blank or request.design_mode %}
 
-{{ 'carousel.css' | asset_url | stylesheet_tag }}
-{{ 'featured-collections.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'carousel.js' | asset_url }}" defer="defer"></script>
 
 <section
   id="FeaturedCollections-{{ section.id }}"

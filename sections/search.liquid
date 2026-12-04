@@ -3,12 +3,7 @@
   Uses shared search, product card, grid and pagination components.
 {% endcomment %}
 
-{{ 'product-card.css' | asset_url | stylesheet_tag }}
 {{ 'search-page.css' | asset_url | stylesheet_tag }}
-{{ 'storefront-listing.css' | asset_url | stylesheet_tag }}
-{{ 'facets.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'facets.js' | asset_url }}" defer></script>
-<script src="{{ 'product-quick-add.js' | asset_url }}" defer></script>
 
 <section
   class="marketplace-search full-width color-{{ section.settings.color_scheme }}"
