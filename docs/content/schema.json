@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "namespace": "botanical",
+  "metaobjects": [
+    {
+      "type": "plant_species",
+      "name": "Plant species",
+      "display_name_key": "scientific_name",
+      "capabilities": {
+        "publishable": true,
+        "renderable": true,
+        "online_store": true
+      },
+      "fields": [
+        {
+          "key": "scientific_name",
+          "name": "Scientific name",
+          "type": "single_line_text_field",
+          "required": true
+        },
+        {
+          "key": "common_names",
+          "name": "Common names",
+          "type": "list.single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "genus",
+          "name": "Genus",
+          "type": "single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "family",
+          "name": "Family",
+          "type": "single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "native_region",
+          "name": "Native region",
+          "type": "single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "description",
+          "name": "Description",
+          "type": "rich_text_field",
+          "required": false
+        },
+        {
+          "key": "image",
+          "name": "Featured image",
+          "type": "file_reference",
+          "required": false
+        },
+        {
+          "key": "growth_habit",
+          "name": "Growth habit",
+          "type": "single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "light",
+          "name": "Light requirements",
+          "type": "single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "watering",
+          "name": "Watering",
+          "type": "rich_text_field",
+          "required": false
+        },
+        {
+          "key": "soil",
+          "name": "Soil requirements",
+          "type": "rich_text_field",
+          "required": false
+        },
+        {
+          "key": "humidity",
+          "name": "Humidity requirements",
+          "type": "single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "temperature",
+          "name": "Temperature requirements",
+          "type": "single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "hardiness_zones",
+          "name": "USDA hardiness zones",
+          "type": "single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "difficulty",
+          "name": "Growing difficulty",
+          "type": "single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "propagation",
+          "name": "Propagation",
+          "type": "rich_text_field",
+          "required": false
+        }
+      ]
+    },
+    {
+      "type": "grower",
+      "name": "Grower",
+      "display_name_key": "name",
+      "capabilities": {
+        "publishable": true,
+        "renderable": true,
+        "online_store": true
+      },
+      "fields": [
+        {
+          "key": "name",
+          "name": "Name",
+          "type": "single_line_text_field",
+          "required": true
+        },
+        {
+          "key": "location",
+          "name": "Location",
+          "type": "single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "description",
+          "name": "Biography",
+          "type": "rich_text_field",
+          "required": false
+        },
+        {
+          "key": "image",
+          "name": "Featured image",
+          "type": "file_reference",
+          "required": false
+        },
+        {
+          "key": "logo",
+          "name": "Logo",
+          "type": "file_reference",
+          "required": false
+        },
+        {
+          "key": "specialties",
+          "name": "Specialties",
+          "type": "list.single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "website",
+          "name": "Website",
+          "type": "url",
+          "required": false
+        },
+        {
+          "key": "instagram",
+          "name": "Instagram",
+          "type": "url",
+          "required": false
+        },
+        {
+          "key": "facebook",
+          "name": "Facebook",
+          "type": "url",
+          "required": false
+        },
+        {
+          "key": "collection",
+          "name": "Storefront collection",
+          "type": "collection_reference",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "metafields": [
+    {
+      "owner_type": "PRODUCT",
+      "namespace": "botanical",
+      "key": "species",
+      "name": "Plant species",
+      "type": "metaobject_reference",
+      "reference_definition": "plant_species"
+    },
+    {
+      "owner_type": "PRODUCT",
+      "namespace": "botanical",
+      "key": "grower",
+      "name": "Grower",
+      "type": "metaobject_reference",
+      "reference_definition": "grower"
+    },
+    {
+      "owner_type": "ARTICLE",
+      "namespace": "botanical",
+      "key": "species",
+      "name": "Related plant species",
+      "type": "list.metaobject_reference",
+      "reference_definition": "plant_species"
+    },
+    {
+      "owner_type": "ARTICLE",
+      "namespace": "botanical",
+      "key": "growers",
+      "name": "Related growers",
+      "type": "list.metaobject_reference",
+      "reference_definition": "grower"
+    }
+  ]
+}

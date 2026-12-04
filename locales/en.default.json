@@ -176,5 +176,20 @@
     "error": "Please review the following:",
     "required": "Required fields",
     "optional": "Optional"
+  },
+  "botanical": {
+    "facts": "Plant characteristics",
+    "scientific_name": "Scientific name",
+    "common_names": "Common names",
+    "genus": "Genus",
+    "family": "Family",
+    "native_region": "Native region",
+    "growth_habit": "Growth habit",
+    "light": "Light requirements",
+    "humidity": "Humidity requirements",
+    "temperature": "Temperature requirements",
+    "hardiness_zones": "USDA hardiness zones",
+    "difficulty": "Growing difficulty",
+    "no_species": "No plant species has been connected to this resource."
   }
 }
