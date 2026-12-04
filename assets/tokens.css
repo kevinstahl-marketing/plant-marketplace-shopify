@@ -39,6 +39,9 @@
   /* LAYOUT */
   --container-width: var(--page-width, 90rem);
   --content-width: 720px;
+  --reading-width-narrow: 560px;
+  --reading-width-standard: 760px;
+  --reading-width-wide: 1080px;
   --page-gutter: max(var(--page-margin, 20px), min(4vw, 64px));
   --section-spacing: clamp(4rem, 7vw, 6rem);
 

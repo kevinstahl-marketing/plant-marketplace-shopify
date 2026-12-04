@@ -3,7 +3,7 @@
    Section-specific composition remains locally owned. */
 
 .editorial-section {
-  --editorial-reading-width: 760px;
+  --editorial-reading-width: var(--reading-width-standard);
 
   background: var(--color-background);
   color: var(--color-foreground);
@@ -14,11 +14,11 @@
 }
 
 .editorial-section--narrow {
-  --editorial-reading-width: 560px;
+  --editorial-reading-width: var(--reading-width-narrow);
 }
 
 .editorial-section--wide {
-  --editorial-reading-width: 1080px;
+  --editorial-reading-width: var(--reading-width-wide);
 }
 
 .editorial-content {

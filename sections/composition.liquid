@@ -1,9 +1,11 @@
 {{ 'composition.css' | asset_url | stylesheet_tag }}
 
 <section
-  class="composition full-width color-{{ section.settings.color_scheme }}"
+  class="composition composition--{{ section.settings.content_width }} full-width color-{{ section.settings.color_scheme }}"
   style="
     --composition-spacing: {{ section.settings.spacing }}px;
+    --composition-gap: {{ section.settings.block_gap }}px;
+    --composition-alignment: {{ section.settings.block_alignment }};
   "
 >
   <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
@@ -14,7 +16,11 @@
 {% schema %}
 {
   "name": "Composition",
-  "blocks": [{"type": "@theme"}],
+  "blocks": [
+    {
+      "type": "@theme"
+    }
+  ],
   "settings": [
     {
       "type": "color_scheme",
@@ -37,10 +43,85 @@
       "step": 4,
       "unit": "px",
       "default": 64
+    },
+    {
+      "type": "select",
+      "id": "content_width",
+      "label": "Content width",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "narrow",
+          "label": "Narrow"
+        },
+        {
+          "value": "standard",
+          "label": "Reading width"
+        },
+        {
+          "value": "wide",
+          "label": "Wide"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "range",
+      "id": "block_gap",
+      "label": "Block spacing",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "block_alignment",
+      "label": "Align blocks",
+      "options": [
+        {
+          "value": "stretch",
+          "label": "Stretch"
+        },
+        {
+          "value": "flex-start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "End"
+        }
+      ],
+      "default": "stretch"
     }
   ],
   "presets": [
-    {"name": "Composition"}
+    {
+      "name": "Composition"
+    },
+    {
+      "name": "Editorial content",
+      "settings": {
+        "content_width": "standard",
+        "block_gap": 24
+      },
+      "blocks": [
+        {
+          "type": "heading"
+        },
+        {
+          "type": "text"
+        }
+      ]
+    }
   ]
 }
 {% endschema %}
