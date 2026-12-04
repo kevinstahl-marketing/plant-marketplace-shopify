@@ -48,8 +48,22 @@
         }
       }, { signal });
 
+      this.dialog.addEventListener('cancel', event => {
+        event.preventDefault();
+        this.close();
+      }, { signal });
+
       this.dialog.addEventListener('close', () => {
-        if (!this.dialog.open) this.restoreInline();
+        if (this.dialog.open) return;
+
+        this.dialog.removeAttribute('data-closing');
+        this.restoreInline();
+
+        if (this.returnFocus?.isConnected) {
+          this.returnFocus.focus({ preventScroll: true });
+        }
+
+        this.returnFocus = null;
       }, { signal });
 
       this.desktop.addEventListener(
@@ -66,23 +80,73 @@
     }
 
     syncLayout() {
-      if (this.isInline) this.close();
+      if (this.isInline) {
+        this.close({ immediate: true });
+      }
 
-      this.trigger.hidden = this.isInline;
+      this.trigger.hidden =
+        this.isInline ||
+        this.hasAttribute('data-external-trigger');
       this.inline.hidden = !this.isInline;
     }
 
-    open() {
-      if (this.isInline || this.dialog.open) return;
+    open(trigger = document.activeElement) {
+      if (!this.dialog?.showModal || this.isInline || this.dialog.open) {
+        return false;
+      }
 
+      this.returnFocus = trigger;
       this.body.append(this.content);
       this.dialog.showModal();
+
+      return true;
     }
 
-    close() {
-      if (this.dialog?.open) this.dialog.close();
+    close({ immediate = false } = {}) {
+      const dialog = this.dialog;
 
-      this.restoreInline();
+      if (!dialog?.open) {
+        this.restoreInline();
+        return;
+      }
+
+      const finish = () => {
+        if (!dialog.open) return;
+
+        dialog.close();
+        dialog.removeAttribute('data-closing');
+
+        this.restoreInline();
+      };
+
+      if (
+        immediate ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        finish();
+        return;
+      }
+
+      if (dialog.hasAttribute('data-closing')) return;
+
+      dialog.setAttribute('data-closing', '');
+
+      const animation = dialog.getAnimations?.().find(
+        item => item.animationName === 'drawer-exit'
+      );
+
+      if (!animation) {
+        finish();
+        return;
+      }
+
+      animation.finished
+        .catch(() => {})
+        .then(() => {
+          if (dialog.hasAttribute('data-closing')) {
+            finish();
+          }
+        });
     }
 
     restoreInline() {

@@ -1,0 +1,100 @@
+{% comment %}
+  Global cart drawer.
+  Shares cart components and asynchronous cart behavior.
+{% endcomment %}
+
+{% if settings.cart_type == 'drawer' %}
+  {% liquid
+    assign drawer_title = 'cart.title' | t
+    assign drawer_id = 'MarketplaceCartDrawer'
+  %}
+
+  {% capture drawer_content %}
+    <div
+      class="cart-drawer"
+      data-cart-drawer
+      data-cart-auto-open="{{ settings.cart_drawer_auto_open }}"
+      data-section-id="{{ section.id }}"
+      data-cart-url="{{ routes.cart_url }}"
+      data-cart-update-error="{{ 'cart.update_error' | t | escape }}"
+      data-cart-refresh-error="{{ 'cart.refresh_error' | t | escape }}"
+    >
+      <div class="cart-feedback" data-cart-feedback hidden>
+        <p data-cart-message role="alert"></p>
+
+        <a
+          href="{{ routes.cart_url }}"
+          class="ui-button ui-button--secondary"
+          data-cart-reload
+          hidden
+        >
+          {{ 'cart.reload' | t }}
+        </a>
+      </div>
+
+      <div data-cart-content>
+        {% if cart.item_count > 0 %}
+          <form
+            action="{{ routes.cart_url }}"
+            method="post"
+            class="cart-drawer__form"
+            data-cart-form
+          >
+            <p class="cart-drawer__count">
+              {{ 'cart.item_count' | t: count: cart.item_count }}
+            </p>
+
+            <div class="cart-drawer__items">
+              {% for item in cart.items %}
+                {% render 'cart-line-item',
+                  item: item,
+                  instance_id: drawer_id,
+                  line_index: forloop.index
+                %}
+              {% endfor %}
+            </div>
+
+            <div class="cart-drawer__summary">
+              {% render 'cart-summary' %}
+
+              <a
+                href="{{ routes.cart_url }}"
+                class="ui-button ui-button--secondary cart-drawer__view"
+              >
+                {{ 'cart.view_cart' | t }}
+              </a>
+            </div>
+          </form>
+        {% else %}
+          <div class="cart-drawer__empty">
+            {{ 'icon-cart.svg' | inline_asset_content }}
+
+            <p>{{ 'cart.empty' | t }}</p>
+
+            <a
+              href="{{ routes.all_products_collection_url }}"
+              class="ui-button ui-button--primary"
+            >
+              {{ 'cart.continue_shopping' | t }}
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% endcapture %}
+
+  {% render 'drawer',
+    id: drawer_id,
+    title: drawer_title,
+    content: drawer_content,
+    material: settings.cart_drawer_material,
+    external_trigger: true
+  %}
+{% endif %}
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}

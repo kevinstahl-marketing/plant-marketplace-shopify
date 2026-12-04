@@ -1,0 +1,112 @@
+/*
+ * Cart drawer composition.
+ * Drawer geometry belongs to drawer.css.
+ * Material rendering belongs to glass.css.
+ * Shared cart components belong to cart-components.css.
+ */
+
+/* The cart owns its internal scrolling. The shared drawer
+   continues to own the outer modal geometry. */
+
+.ui-drawer__body:has(> [data-drawer-content] > .cart-drawer) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+
+[data-drawer-content]:has(> .cart-drawer),
+.cart-drawer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.cart-drawer {
+  --cart-line-image-width: 80px;
+}
+
+.cart-drawer > [data-cart-content] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.cart-drawer__form {
+  display: grid;
+  flex: 1;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  gap: 0;
+}
+
+.cart-drawer__count {
+  margin: 0;
+  padding: var(--space-4) var(--space-6);
+  color: var(--surface-text-muted, var(--color-text-muted));
+  font-size: var(--text-sm);
+}
+
+.cart-drawer__items {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 0 var(--space-6);
+}
+
+.cart-drawer__items .cart-line:first-child {
+  padding-block-start: 0;
+}
+
+.cart-drawer__items .cart-line__title {
+  font-size: var(--text-base);
+}
+
+.cart-drawer__summary {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  padding-block-end: max(
+    var(--space-4),
+    env(safe-area-inset-bottom)
+  );
+  border-block-start: 1px solid var(--color-border);
+  max-height: 55dvh;
+  overflow-y: auto;
+}
+
+.cart-drawer__view {
+  width: 100%;
+}
+
+.cart-drawer__empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-6);
+  padding-block: var(--space-12);
+  text-align: center;
+}
+
+.cart-drawer__empty > svg {
+  width: 52px;
+  height: 52px;
+}
+
+.cart-drawer__empty p {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.cart-drawer > .cart-feedback {
+  margin: var(--space-3) var(--space-4);
+}
+
+.cart-drawer__empty {
+  overflow-y: auto;
+  padding-inline: var(--space-6);
+}

@@ -69,3 +69,82 @@
 ui-drawer[data-enhanced] [data-drawer-inline][hidden] {
   display: none;
 }
+
+/* Externally triggered drawers have a separate navigation fallback. */
+ui-drawer[data-external-trigger] > [data-drawer-inline] {
+  display: none;
+}
+
+/* Shared drawer motion.
+   All drawer consumers inherit the same entrance and exit. */
+
+.ui-drawer__dialog {
+  --drawer-travel: 100%;
+  --drawer-enter-duration: 380ms;
+  --drawer-exit-duration: 260ms;
+  --drawer-easing: cubic-bezier(.22, 1, .36, 1);
+}
+
+.ui-drawer__dialog:dir(rtl) {
+  --drawer-travel: -100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-drawer__dialog[open] {
+    animation:
+      drawer-enter
+      var(--drawer-enter-duration)
+      var(--drawer-easing)
+      both;
+  }
+
+  .ui-drawer__dialog[open]::backdrop {
+    animation: drawer-backdrop-enter 280ms ease both;
+  }
+
+  .ui-drawer__dialog[open][data-closing] {
+    animation:
+      drawer-exit
+      var(--drawer-exit-duration)
+      cubic-bezier(.4, 0, 1, 1)
+      both;
+  }
+
+  .ui-drawer__dialog[open][data-closing]::backdrop {
+    animation:
+      drawer-backdrop-exit
+      var(--drawer-exit-duration)
+      ease
+      both;
+  }
+}
+
+@keyframes drawer-enter {
+  from {
+    transform: translateX(var(--drawer-travel));
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawer-exit {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(var(--drawer-travel));
+  }
+}
+
+@keyframes drawer-backdrop-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes drawer-backdrop-exit {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}

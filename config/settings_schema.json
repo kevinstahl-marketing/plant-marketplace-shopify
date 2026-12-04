@@ -607,10 +607,115 @@
         "content": "Dropdowns"
       },
       {
+        "type": "color_scheme",
+        "id": "search_dropdown_color_scheme",
+        "label": "Search dropdown color scheme",
+        "default": "scheme-1"
+      },
+      {
+        "type": "select",
+        "id": "search_dropdown_material",
+        "label": "Search dropdown material",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "default",
+            "label": "Global glass material"
+          },
+          {
+            "value": "clear",
+            "label": "Clear glass"
+          },
+          {
+            "value": "mist",
+            "label": "Mist glass"
+          },
+          {
+            "value": "cloudlight",
+            "label": "Cloudlight glass"
+          },
+          {
+            "value": "canopy",
+            "label": "Canopy glass"
+          },
+          {
+            "value": "shelter",
+            "label": "Shelter glass"
+          }
+        ],
+        "default": "cloudlight"
+      },
+      {
         "type": "checkbox",
         "id": "enhanced_selects",
         "label": "Use enhanced dropdown appearance",
         "info": "Uses customizable native dropdowns in supported browsers.",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart experience",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Cart drawer"
+          },
+          {
+            "value": "page",
+            "label": "Full cart page"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "select",
+        "id": "cart_drawer_material",
+        "label": "Cart drawer material",
+        "options": [
+          {
+            "value": "inherit",
+            "label": "Inherit default overlay"
+          },
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "clear",
+            "label": "Clear glass"
+          },
+          {
+            "value": "mist",
+            "label": "Mist glass"
+          },
+          {
+            "value": "cloudlight",
+            "label": "Cloudlight glass"
+          },
+          {
+            "value": "canopy",
+            "label": "Canopy glass"
+          },
+          {
+            "value": "shelter",
+            "label": "Shelter glass"
+          }
+        ],
+        "default": "inherit"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_drawer_auto_open",
+        "label": "Open cart drawer after adding a product",
         "default": true
       }
     ]

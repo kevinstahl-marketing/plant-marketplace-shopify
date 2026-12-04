@@ -73,12 +73,20 @@
     },
 
     add(formData) {
-      return enqueue(() =>
-        mutate('cart/add.js', {
+      return enqueue(async () => {
+        const response = await mutate('cart/add.js', {
           method: 'POST',
           body: formData
-        })
-      );
+        });
+
+        document.dispatchEvent(
+          new CustomEvent('cart:added', {
+            detail: response
+          })
+        );
+
+        return response;
+      });
     },
 
     change(lineKey, quantity) {
