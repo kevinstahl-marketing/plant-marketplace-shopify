@@ -1,5 +1,3 @@
-{{ 'editorial.css' | asset_url | stylesheet_tag }}
-
 <section
   class="editorial-section editorial-section--{{ section.settings.content_width }} full-width color-{{ section.settings.color_scheme }}"
   style="
@@ -10,37 +8,21 @@
   <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
     <div class="editorial-content">
 
-      {% if section.settings.show_title or section.settings.eyebrow != blank or section.settings.description != blank %}
-        <header class="editorial-heading editorial-heading--{{ section.settings.heading_alignment }}">
+      {% liquid
+        assign hide_title = false
+        unless section.settings.show_title
+          assign hide_title = true
+        endunless
+      %}
 
-          {% if section.settings.eyebrow != blank %}
-            <p class="editorial-heading__eyebrow">
-              {{ section.settings.eyebrow | escape }}
-            </p>
-          {% endif %}
-
-          {% if section.settings.show_title %}
-            <h1 class="editorial-heading__title">
-              {{ page.title | escape }}
-            </h1>
-          {% else %}
-            <h1 class="visually-hidden">
-              {{ page.title | escape }}
-            </h1>
-          {% endif %}
-
-          {% if section.settings.description != blank %}
-            <div class="editorial-heading__description editorial-richtext">
-              {{ section.settings.description }}
-            </div>
-          {% endif %}
-
-        </header>
-      {% else %}
-        <h1 class="visually-hidden">
-          {{ page.title | escape }}
-        </h1>
-      {% endif %}
+      {% render 'editorial-heading',
+        title: page.title,
+        eyebrow: section.settings.eyebrow,
+        description: section.settings.description,
+        alignment: section.settings.heading_alignment,
+        heading_level: 'h1',
+        hide_title: hide_title
+      %}
 
       <div class="editorial-richtext">
         {{ page.content }}

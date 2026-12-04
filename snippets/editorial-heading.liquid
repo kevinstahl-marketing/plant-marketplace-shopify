@@ -1,0 +1,58 @@
+{% comment %}
+  Shared editorial heading.
+
+  Parameters:
+    title: Plain text heading
+    eyebrow: Optional plain text eyebrow
+    description: Optional rich text introduction
+    alignment: left, center, right
+    heading_level: h1, h2, h3
+    hide_title: Visually hide the title
+{% endcomment %}
+
+{% liquid
+  assign level = heading_level | default: 'h2'
+  unless level == 'h1' or level == 'h2' or level == 'h3'
+    assign level = 'h2'
+  endunless
+
+  assign alignment = alignment | default: 'left'
+  unless alignment == 'left' or alignment == 'center' or alignment == 'right'
+    assign alignment = 'left'
+  endunless
+
+  assign visible_heading = false
+  if eyebrow != blank or description != blank
+    assign visible_heading = true
+  elsif title != blank and hide_title != true
+    assign visible_heading = true
+  endif
+%}
+
+{% if visible_heading %}
+  <header class="editorial-heading editorial-heading--{{ alignment }}">
+
+    {% if eyebrow != blank %}
+      <p class="editorial-heading__eyebrow">
+        {{ eyebrow | escape }}
+      </p>
+    {% endif %}
+
+    {% if title != blank %}
+      <{{ level }} class="{% if hide_title %}visually-hidden{% else %}editorial-heading__title{% endif %}">
+        {{ title | escape }}
+      </{{ level }}>
+    {% endif %}
+
+    {% if description != blank %}
+      <div class="editorial-heading__description editorial-richtext">
+        {{ description }}
+      </div>
+    {% endif %}
+
+  </header>
+{% elsif title != blank %}
+  <{{ level }} class="visually-hidden">
+    {{ title | escape }}
+  </{{ level }}>
+{% endif %}

@@ -1,5 +1,3 @@
-{{ 'editorial.css' | asset_url | stylesheet_tag }}
-
 <section
   class="editorial-section editorial-section--{{ section.settings.content_width }} full-width color-{{ section.settings.color_scheme }}"
   style="
@@ -22,29 +20,27 @@
         </div>
       {% endif %}
 
-      <header class="editorial-heading editorial-heading--{{ section.settings.heading_alignment }}">
+      {% liquid
+        assign fallback_title = '404.title' | t
+        assign error_title = section.settings.heading | default: fallback_title
+        assign error_eyebrow = '404.eyebrow' | t
+      %}
 
-        <p class="editorial-heading__eyebrow">
-          {{ '404.eyebrow' | t }}
-        </p>
+      {% capture error_description %}
+        {% if section.settings.description != blank %}
+          {{ section.settings.description }}
+        {% else %}
+          <p>{{ '404.not_found' | t }}</p>
+        {% endif %}
+      {% endcapture %}
 
-        <h1 class="editorial-heading__title">
-          {% if section.settings.heading != blank %}
-            {{ section.settings.heading | escape }}
-          {% else %}
-            {{ '404.title' | t }}
-          {% endif %}
-        </h1>
-
-        <div class="editorial-heading__description editorial-richtext">
-          {% if section.settings.description != blank %}
-            {{ section.settings.description }}
-          {% else %}
-            <p>{{ '404.not_found' | t }}</p>
-          {% endif %}
-        </div>
-
-      </header>
+      {% render 'editorial-heading',
+        title: error_title,
+        eyebrow: error_eyebrow,
+        description: error_description,
+        alignment: section.settings.heading_alignment,
+        heading_level: 'h1'
+      %}
 
       <div class="editorial-actions editorial-actions--{{ section.settings.heading_alignment }}">
 
