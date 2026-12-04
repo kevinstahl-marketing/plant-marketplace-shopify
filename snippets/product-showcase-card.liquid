@@ -1,0 +1,24 @@
+{% comment %}
+  Shared showcase item adapter.
+
+  product: Native Shopify product
+  showcase_settings: Section presentation settings
+{% endcomment %}
+
+<div
+  class="featured-products__item{% if showcase_settings.use_card_color_scheme %} color-{{ showcase_settings.card_color_scheme }}{% endif %}"
+  data-carousel-item
+>
+  {% render 'product-card',
+    product: product,
+    presentation: showcase_settings.card_presentation,
+    title_lines: showcase_settings.title_lines,
+    description_lines: showcase_settings.description_lines,
+    image_ratio: showcase_settings.image_ratio,
+    appearance: showcase_settings.card_appearance,
+    glass: showcase_settings.glass,
+    glass_material: showcase_settings.glass_material,
+    show_vendor: showcase_settings.show_vendor,
+    show_badges: showcase_settings.show_badges
+  %}
+</div>
