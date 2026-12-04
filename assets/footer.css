@@ -1,0 +1,170 @@
+/* Marketplace footer.
+   Shared tokens, color schemes, controls and glass own visual primitives.
+   This stylesheet owns footer composition only. */
+
+.marketplace-footer {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  padding-block:
+    var(--footer-padding-top, 48px)
+    var(--footer-padding-bottom, 32px);
+}
+
+.marketplace-footer__surface {
+  min-width: 0;
+}
+
+.marketplace-footer__surface.glass-surface {
+  padding: clamp(20px, 3vw, 48px);
+  border-radius: var(--radius-lg);
+}
+
+.marketplace-footer__grid {
+  display: grid;
+  grid-template-columns:
+    repeat(var(--footer-columns, 4), minmax(0, 1fr));
+  gap: var(--footer-gap, var(--space-8));
+}
+
+.marketplace-footer__block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.marketplace-footer__brand {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.marketplace-footer__logo {
+  display: block;
+  width: auto;
+  max-width: min(100%, 220px);
+  height: auto;
+}
+
+.marketplace-footer__heading {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.marketplace-footer__copy {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.marketplace-footer__copy > * + * {
+  margin-block-start: var(--space-3);
+}
+
+.marketplace-footer__copy :is(ul, ol) {
+  padding-inline-start: var(--space-6);
+}
+
+.marketplace-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.marketplace-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.marketplace-footer__links,
+.marketplace-footer__policies,
+.marketplace-footer__payments {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.marketplace-footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.marketplace-footer__newsletter {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+}
+
+.marketplace-footer__newsletter .ui-input {
+  width: 100%;
+  min-width: 0;
+}
+
+.marketplace-footer__newsletter .ui-button {
+  width: 100%;
+}
+
+.marketplace-footer__bottom {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding-block-start: var(--space-6);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.marketplace-footer__grid:not(:empty)
+  + .marketplace-footer__bottom {
+  margin-block-start: var(--space-8);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.marketplace-footer__legal {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.marketplace-footer__policies,
+.marketplace-footer__payments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.marketplace-footer__payments {
+  gap: var(--space-2);
+}
+
+.marketplace-footer__payments svg {
+  display: block;
+  width: 38px;
+  height: auto;
+}
+
+@media (min-width: 750px) and (max-width: 989px) {
+  .marketplace-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 749px) {
+  .marketplace-footer__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .marketplace-footer__bottom {
+    flex-direction: column;
+  }
+}

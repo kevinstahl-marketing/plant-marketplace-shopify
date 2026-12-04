@@ -141,5 +141,15 @@
     "updated": "Products updated.",
     "title": "Filters",
     "view_products": "View products"
+  },
+  "footer": {
+    "email": "Email address",
+    "email_placeholder": "Your email address",
+    "subscribe": "Subscribe",
+    "subscribed": "Thank you for subscribing!",
+    "policies": "Store policies",
+    "navigation": "Footer navigation",
+    "payments": "Accepted payment methods",
+    "social": "Follow us"
   }
 }
