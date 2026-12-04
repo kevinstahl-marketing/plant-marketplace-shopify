@@ -21,7 +21,9 @@
     "back_to_blog": "Back to journal",
     "article_tags": "Article topics",
     "comment_success": "Thank you for your comment.",
-    "comment_moderated": "Your comment has been submitted for moderation."
+    "comment_moderated": "Your comment has been submitted for moderation.",
+    "view_all": "View all articles",
+    "select_blog": "Select a blog to display its latest articles."
   },
   "cart": {
     "checkout": "Checkout",
