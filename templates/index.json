@@ -113,6 +113,48 @@
       },
       "disabled": true
     },
+    "personality_intro": {
+      "type": "composition",
+      "disabled": true,
+      "settings": {
+        "content_width": "standard",
+        "spacing": 48,
+        "block_gap": 12,
+        "block_alignment": "center"
+      },
+      "blocks": {
+        "chapter_eyebrow": {
+          "type": "eyebrow",
+          "settings": {
+            "text": "02 / PERSONALITY",
+            "alignment": "center"
+          }
+        },
+        "chapter_heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "There's more to every leaf.",
+            "level": "h2",
+            "size": 48,
+            "weight": "500",
+            "alignment": "center"
+          }
+        },
+        "chapter_description": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Discover the stories, curiosities and adventures behind the extraordinary world of plants.</p>",
+            "size": 18,
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "chapter_eyebrow",
+        "chapter_heading",
+        "chapter_description"
+      ]
+    },
     "botanical_spotlight": {
       "type": "composition",
       "settings": {
@@ -188,7 +230,7 @@
                 "eyebrow": {
                   "type": "eyebrow",
                   "settings": {
-                    "text": "02 / PERSONALITY",
+                    "text": "BOTANICAL SPOTLIGHT",
                     "alignment": "left"
                   }
                 },
@@ -281,10 +323,52 @@
       },
       "disabled": true
     },
+    "community_intro": {
+      "type": "composition",
+      "disabled": true,
+      "settings": {
+        "content_width": "standard",
+        "spacing": 48,
+        "block_gap": 12,
+        "block_alignment": "center"
+      },
+      "blocks": {
+        "chapter_eyebrow": {
+          "type": "eyebrow",
+          "settings": {
+            "text": "03 / COMMUNITY",
+            "alignment": "center"
+          }
+        },
+        "chapter_heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Good things grow together.",
+            "level": "h2",
+            "size": 48,
+            "weight": "500",
+            "alignment": "center"
+          }
+        },
+        "chapter_description": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Meet the growers, collectors and curious people who share a love for growing.</p>",
+            "size": 18,
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "chapter_eyebrow",
+        "chapter_heading",
+        "chapter_description"
+      ]
+    },
     "collectors_corner": {
       "type": "featured-products",
       "settings": {
-        "eyebrow": "03 / COMMUNITY",
+        "eyebrow": "RARE FINDS",
         "heading": "The collector's corner.",
         "description": "<p>For the curious, the enthusiasts, and those always searching for something different.</p>",
         "product_limit": 8,
@@ -498,9 +582,11 @@
     "main",
     "featured_collections",
     "fresh_arrivals",
+    "personality_intro",
     "botanical_spotlight",
     "growing_adventures",
     "field_journal",
+    "community_intro",
     "collectors_corner",
     "grower_stories",
     "join_greenhouse"
