@@ -1,0 +1,21 @@
+{% doc %}
+  Shared article publication metadata.
+
+  @param {article} article - Native Shopify article
+  @param {boolean} [show_date] - Show publication date
+  @param {boolean} [show_author] - Show author
+{% enddoc %}
+
+{% if show_date or show_author %}
+  <div class="article-metadata">
+
+    {% if show_date %}
+      {{ article.published_at | time_tag: format: 'date' }}
+    {% endif %}
+
+    {% if show_author %}
+      <span>{{ article.author | escape }}</span>
+    {% endif %}
+
+  </div>
+{% endif %}

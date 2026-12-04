@@ -9,6 +9,9 @@
   {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
 
   :root {
+    --global-article-image-ratio: {{ settings.article_card_image_ratio | default: '1.5' }};
+    --global-article-card-radius: {{ settings.article_card_radius | default: 16, allow_false: true }}px;
+
     --font-heading--family: {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
     --font-heading--weight: {{ settings.type_heading_font.weight }};
     --body-font-size: {{ settings.body_font_size }}px;

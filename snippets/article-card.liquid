@@ -2,6 +2,7 @@
   Renders a reusable editorial article card.
 
   @param {article} article - Native Shopify article
+  @param {boolean} [use_global_settings] - Use global article card defaults
   @param {boolean} [show_image] - Show the featured image
   @param {boolean} [show_date] - Show publication date
   @param {boolean} [show_author] - Show article author
@@ -13,6 +14,16 @@
 {% enddoc %}
 
 {% liquid
+  unless use_global_settings == false
+    assign show_image = settings.article_card_show_image
+    assign show_date = settings.article_card_show_date
+    assign show_author = settings.article_card_show_author
+    assign show_excerpt = settings.article_card_show_excerpt
+    assign show_tag = settings.article_card_show_tag
+    assign glass = settings.article_card_glass
+    assign glass_material = settings.article_card_glass_material
+  endunless
+
   assign level = heading_level | default: 'h2'
 
   unless level == 'h2' or level == 'h3' or level == 'h4'
@@ -63,19 +74,11 @@
         {{ article.title | escape }}
       </{{ level }}>
 
-      {% if show_date or show_author %}
-        <div class="article-card__metadata">
-
-          {% if show_date %}
-            {{ article.published_at | time_tag: format: 'date' }}
-          {% endif %}
-
-          {% if show_author %}
-            <span>{{ article.author | escape }}</span>
-          {% endif %}
-
-        </div>
-      {% endif %}
+      {% render 'article-metadata',
+        article: article,
+        show_date: show_date,
+        show_author: show_author
+      %}
 
       {% if show_excerpt and excerpt != blank %}
         <p class="article-card__excerpt">
