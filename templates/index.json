@@ -180,10 +180,9 @@
               },
               "blocks": {
                 "eyebrow": {
-                  "type": "text",
+                  "type": "eyebrow",
                   "settings": {
-                    "text": "<p>02 / PERSONALITY</p>",
-                    "size": 14,
+                    "text": "02 / PERSONALITY",
                     "alignment": "left"
                   }
                 },
@@ -325,10 +324,9 @@
               },
               "blocks": {
                 "eyebrow": {
-                  "type": "text",
+                  "type": "eyebrow",
                   "settings": {
-                    "text": "<p>BEHIND THE LEAVES</p>",
-                    "size": 14,
+                    "text": "BEHIND THE LEAVES",
                     "alignment": "left"
                   }
                 },
@@ -426,10 +424,9 @@
           },
           "blocks": {
             "eyebrow": {
-              "type": "text",
+              "type": "eyebrow",
               "settings": {
-                "text": "<p>GROW SOMETHING TOGETHER</p>",
-                "size": 14,
+                "text": "GROW SOMETHING TOGETHER",
                 "alignment": "center"
               }
             },

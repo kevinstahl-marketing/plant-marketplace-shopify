@@ -1,0 +1,52 @@
+{% if block.settings.text != blank %}
+  <p
+    class="theme-block theme-eyebrow"
+    style="
+      --eyebrow-alignment: {{ block.settings.alignment }};
+      --block-width: 100%;
+    "
+    {{ block.shopify_attributes }}
+  >
+    {{ block.settings.text | escape }}
+  </p>
+{% endif %}
+
+{% stylesheet %}
+  .theme-eyebrow {
+    margin: 0;
+    color: var(--surface-text-muted, var(--color-text-muted));
+    font-size: var(--type-eyebrow);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-align: var(--eyebrow-alignment, left);
+    overflow-wrap: anywhere;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Eyebrow",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Discover something new"
+    },
+    {
+      "type": "text_alignment",
+      "id": "alignment",
+      "label": "Text alignment",
+      "default": "left"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Eyebrow",
+      "category": "Text"
+    }
+  ]
+}
+{% endschema %}
