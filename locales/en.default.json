@@ -89,6 +89,9 @@
     },
     "overlay": {
       "close": "Close"
+    },
+    "accessibility": {
+      "skip_to_content": "Skip to content"
     }
   },
   "products": {
