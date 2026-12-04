@@ -1,5 +1,9 @@
 {% liquid
   assign selected_blog = section.settings.blog
+
+  if section.settings.use_current_blog and article != blank
+    assign selected_blog = blog
+  endif
   assign heading = section.settings.heading
 
   if heading == blank and selected_blog != blank
@@ -7,7 +11,34 @@
   endif
 %}
 
-{% if selected_blog != blank or request.design_mode %}
+{% assign rendered_articles = 0 %}
+
+{% capture article_cards %}
+  {% if selected_blog != blank %}
+    {% for candidate in selected_blog.articles %}
+
+      {% if section.settings.exclude_current_article and article != blank %}
+        {% if candidate.id == article.id %}
+          {% continue %}
+        {% endif %}
+      {% endif %}
+
+      {% render 'article-card',
+        article: candidate,
+        heading_level: 'h3'
+      %}
+
+      {% assign rendered_articles = rendered_articles | plus: 1 %}
+
+      {% if rendered_articles >= section.settings.article_limit %}
+        {% break %}
+      {% endif %}
+
+    {% endfor %}
+  {% endif %}
+{% endcapture %}
+
+{% if rendered_articles > 0 or request.design_mode %}
   <section
     class="editorial-section full-width color-{{ section.settings.color_scheme }}"
     style="
@@ -29,18 +60,11 @@
         heading_level: 'h2'
       %}
 
-      {% if selected_blog != blank and selected_blog.articles_count > 0 %}
+      {% if rendered_articles > 0 %}
 
         <div class="layout-grid">
 
-          {% for article in selected_blog.articles limit: section.settings.article_limit %}
-
-            {% render 'article-card',
-              article: article,
-              heading_level: 'h3'
-            %}
-
-          {% endfor %}
+          {{ article_cards }}
 
         </div>
 
@@ -79,6 +103,19 @@
       "type": "blog",
       "id": "blog",
       "label": "Blog"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_current_blog",
+      "label": "Use current article's blog",
+      "info": "Automatically select the current blog on article pages.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "exclude_current_article",
+      "label": "Exclude current article",
+      "default": true
     },
     {
       "type": "text",
@@ -205,6 +242,20 @@
     {
       "name": "Featured articles",
       "category": "Blog"
+    },
+    {
+      "name": "Related reading",
+      "category": "Blog",
+      "settings": {
+        "heading": "Continue exploring",
+        "use_current_blog": true,
+        "exclude_current_article": true,
+        "article_limit": 3,
+        "columns": 3,
+        "tablet_columns": 2,
+        "mobile_columns": 1,
+        "show_view_all": true
+      }
     }
   ]
 }
