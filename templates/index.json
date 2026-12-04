@@ -103,7 +103,13 @@
         "mobile_layout": "carousel",
         "card_presentation": "shop",
         "show_vendor": true,
-        "show_view_all": true
+        "show_view_all": true,
+        "product_source": "collection",
+        "mobile_visible": "2",
+        "card_appearance": "editorial",
+        "image_ratio": "portrait",
+        "title_lines": "2",
+        "gap": 20
       },
       "disabled": true
     },
@@ -245,7 +251,11 @@
         "image_ratio": "1.4",
         "show_count": false,
         "button_label": "Explore collections",
-        "button_link": "/collections"
+        "button_link": "/collections",
+        "mobile_visible": "1",
+        "card_radius": 20,
+        "overlay_darkness": 65,
+        "card_vignette": "soft"
       },
       "disabled": true
     },
@@ -259,7 +269,15 @@
         "columns": 3,
         "tablet_columns": 2,
         "mobile_columns": 1,
-        "show_view_all": true
+        "show_view_all": true,
+        "use_global_card_settings": false,
+        "show_image": true,
+        "show_date": false,
+        "show_author": false,
+        "show_excerpt": true,
+        "show_tag": true,
+        "glass": false,
+        "image_ratio": "1.5"
       },
       "disabled": true
     },
@@ -276,7 +294,14 @@
         "mobile_layout": "carousel",
         "card_presentation": "discover",
         "show_vendor": true,
-        "show_view_all": true
+        "show_view_all": true,
+        "product_source": "manual",
+        "mobile_visible": "1",
+        "card_appearance": "editorial",
+        "description_lines": "3",
+        "title_lines": "2",
+        "image_ratio": "portrait",
+        "gap": 24
       },
       "disabled": true
     },

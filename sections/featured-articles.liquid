@@ -25,7 +25,15 @@
 
       {% render 'article-card',
         article: candidate,
-        heading_level: 'h3'
+        heading_level: 'h3',
+        use_global_settings: section.settings.use_global_card_settings,
+        show_image: section.settings.show_image,
+        show_date: section.settings.show_date,
+        show_author: section.settings.show_author,
+        show_excerpt: section.settings.show_excerpt,
+        show_tag: section.settings.show_tag,
+        glass: section.settings.glass,
+        glass_material: section.settings.glass_material
       %}
 
       {% assign rendered_articles = rendered_articles | plus: 1 %}
@@ -48,6 +56,14 @@
       --grid-tablet-columns: {{ section.settings.tablet_columns }};
       --grid-mobile-columns: {{ section.settings.mobile_columns }};
       --grid-gap: {{ section.settings.gap }}px;
+      {% unless section.settings.use_global_card_settings %}
+        {% unless section.settings.image_ratio == 'global' %}
+          --article-image-ratio: {{ section.settings.image_ratio }};
+        {% endunless %}
+        {% if section.settings.custom_card_radius %}
+          --article-card-radius: {{ section.settings.card_radius }}px;
+        {% endif %}
+      {% endunless %}
     "
   >
     <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
@@ -236,6 +252,138 @@
       "id": "show_view_all",
       "label": "Show view all link",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "Article cards"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_global_card_settings",
+      "label": "Use global article card settings",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show featured image",
+      "default": true,
+      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show publication date",
+      "default": false,
+      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": false,
+      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show excerpt",
+      "default": true,
+      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tag",
+      "label": "Show first article tag",
+      "default": true,
+      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "glass",
+      "label": "Use glass cards",
+      "default": false,
+      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
+    },
+    {
+      "type": "select",
+      "id": "glass_material",
+      "label": "Glass material",
+      "options": [
+        {
+          "value": "default",
+          "label": "Global preset"
+        },
+        {
+          "value": "clear",
+          "label": "Clear"
+        },
+        {
+          "value": "mist",
+          "label": "Mist"
+        },
+        {
+          "value": "cloudlight",
+          "label": "Cloudlight"
+        },
+        {
+          "value": "canopy",
+          "label": "Canopy"
+        },
+        {
+          "value": "shelter",
+          "label": "Shelter"
+        }
+      ],
+      "default": "default",
+      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image aspect ratio",
+      "options": [
+        {
+          "value": "global",
+          "label": "Global setting"
+        },
+        {
+          "value": "1.5",
+          "label": "Landscape"
+        },
+        {
+          "value": "1",
+          "label": "Square"
+        },
+        {
+          "value": "0.8",
+          "label": "Portrait"
+        },
+        {
+          "value": "1.777",
+          "label": "Wide"
+        }
+      ],
+      "default": "global",
+      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_card_radius",
+      "label": "Override card corner radius",
+      "default": false,
+      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 16,
+      "unit": "px",
+      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
     }
   ],
   "presets": [
@@ -255,6 +403,27 @@
         "tablet_columns": 2,
         "mobile_columns": 1,
         "show_view_all": true
+      }
+    },
+    {
+      "name": "Field journal",
+      "category": "Editorial",
+      "settings": {
+        "eyebrow": "THE FIELD JOURNAL",
+        "heading": "A little deeper into the green.",
+        "description": "<p>Growing guides, botanical discoveries, and stories worth sharing.</p>",
+        "columns": 3,
+        "tablet_columns": 2,
+        "mobile_columns": 1,
+        "article_limit": 3,
+        "use_global_card_settings": false,
+        "show_image": true,
+        "show_date": false,
+        "show_author": false,
+        "show_excerpt": true,
+        "show_tag": true,
+        "glass": false,
+        "image_ratio": "1.5"
       }
     }
   ]
