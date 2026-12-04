@@ -1,0 +1,95 @@
+{% liquid
+  assign show_image = settings.article_show_image
+
+  unless block.settings.use_global_settings
+    assign show_image = block.settings.show_image
+  endunless
+%}
+
+{% if show_image and article.image != blank %}
+  <div
+    class="theme-block article-featured-image"
+    style="
+      --article-featured-ratio: {{ block.settings.image_ratio }};
+      --article-featured-radius: {{ block.settings.radius }}px;
+    "
+    {{ block.shopify_attributes }}
+  >
+    {{
+      article.image
+      | image_url: width: 2000
+      | image_tag:
+        class: 'article-featured-image__media',
+        widths: '480, 640, 760, 1080, 1440, 2000',
+        sizes: '(min-width: 1100px) 1080px, 95vw'
+    }}
+  </div>
+{% elsif request.design_mode %}
+  <div
+    class="theme-block article-featured-image"
+    {{ block.shopify_attributes }}
+  >
+    {{ 'image' | placeholder_svg_tag }}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Article image",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "use_global_settings",
+      "label": "Use global settings",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show image",
+      "default": true,
+      "visible_if": "{{ block.settings.use_global_settings == false }}"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Original"
+        },
+        {
+          "value": "1",
+          "label": "Square"
+        },
+        {
+          "value": "1.5",
+          "label": "Landscape"
+        },
+        {
+          "value": "1.7778",
+          "label": "Wide"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Article image",
+      "category": "Article"
+    }
+  ]
+}
+{% endschema %}

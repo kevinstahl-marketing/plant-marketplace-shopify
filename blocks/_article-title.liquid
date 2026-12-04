@@ -1,0 +1,44 @@
+<div
+  class="theme-block article-heading"
+  {{ block.shopify_attributes }}
+>
+  {% render 'editorial-heading',
+    title: article.title,
+    alignment: block.settings.alignment,
+    heading_level: 'h1'
+  %}
+</div>
+
+{% schema %}
+{
+  "name": "Article title",
+  "settings": [
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Article title",
+      "category": "Article"
+    }
+  ]
+}
+{% endschema %}

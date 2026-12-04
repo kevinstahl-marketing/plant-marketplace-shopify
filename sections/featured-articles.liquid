@@ -1,0 +1,262 @@
+{% liquid
+  assign selected_blog = section.settings.blog
+
+  if section.settings.use_current_blog and article != blank
+    assign selected_blog = blog
+  endif
+  assign heading = section.settings.heading
+
+  if heading == blank and selected_blog != blank
+    assign heading = selected_blog.title
+  endif
+%}
+
+{% assign rendered_articles = 0 %}
+
+{% capture article_cards %}
+  {% if selected_blog != blank %}
+    {% for candidate in selected_blog.articles %}
+
+      {% if section.settings.exclude_current_article and article != blank %}
+        {% if candidate.id == article.id %}
+          {% continue %}
+        {% endif %}
+      {% endif %}
+
+      {% render 'article-card',
+        article: candidate,
+        heading_level: 'h3'
+      %}
+
+      {% assign rendered_articles = rendered_articles | plus: 1 %}
+
+      {% if rendered_articles >= section.settings.article_limit %}
+        {% break %}
+      {% endif %}
+
+    {% endfor %}
+  {% endif %}
+{% endcapture %}
+
+{% if rendered_articles > 0 or request.design_mode %}
+  <section
+    class="editorial-section full-width color-{{ section.settings.color_scheme }}"
+    style="
+      --editorial-padding-top: {{ section.settings.padding_top }}px;
+      --editorial-padding-bottom: {{ section.settings.padding_bottom }}px;
+      --grid-columns: {{ section.settings.columns }};
+      --grid-tablet-columns: {{ section.settings.tablet_columns }};
+      --grid-mobile-columns: {{ section.settings.mobile_columns }};
+      --grid-gap: {{ section.settings.gap }}px;
+    "
+  >
+    <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
+
+      {% render 'editorial-heading',
+        title: heading,
+        eyebrow: section.settings.eyebrow,
+        description: section.settings.description,
+        alignment: section.settings.heading_alignment,
+        heading_level: 'h2'
+      %}
+
+      {% if rendered_articles > 0 %}
+
+        <div class="layout-grid">
+
+          {{ article_cards }}
+
+        </div>
+
+        {% if section.settings.show_view_all %}
+          <div class="editorial-actions editorial-actions--{{ section.settings.heading_alignment }}">
+            <a
+              href="{{ selected_blog.url }}"
+              class="ui-button ui-button--secondary"
+            >
+              {{ 'blog.view_all' | t }}
+            </a>
+          </div>
+        {% endif %}
+
+      {% elsif request.design_mode %}
+
+        <div class="editorial-content editorial-richtext">
+          {% if selected_blog == blank %}
+            <p>{{ 'blog.select_blog' | t }}</p>
+          {% else %}
+            <p>{{ 'blog.empty' | t }}</p>
+          {% endif %}
+        </div>
+
+      {% endif %}
+
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Featured articles",
+  "settings": [
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_current_blog",
+      "label": "Use current article's blog",
+      "info": "Automatically select the current blog on article pages.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "exclude_current_article",
+      "label": "Exclude current article",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "From the journal"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Introduction"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Desktop columns",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "tablet_columns",
+      "label": "Tablet columns",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "mobile_columns",
+      "label": "Mobile columns",
+      "min": 1,
+      "max": 2,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Card spacing",
+      "min": 8,
+      "max": 64,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "article_limit",
+      "label": "Maximum articles",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show view all link",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured articles",
+      "category": "Blog"
+    },
+    {
+      "name": "Related reading",
+      "category": "Blog",
+      "settings": {
+        "heading": "Continue exploring",
+        "use_current_blog": true,
+        "exclude_current_article": true,
+        "article_limit": 3,
+        "columns": 3,
+        "tablet_columns": 2,
+        "mobile_columns": 1,
+        "show_view_all": true
+      }
+    }
+  ]
+}
+{% endschema %}

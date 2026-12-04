@@ -13,7 +13,17 @@
     "comment_form_email": "Email",
     "comment_form_name": "Name",
     "comment_form_submit": "Post",
-    "comment_form_title": "Add a comment"
+    "comment_form_title": "Add a comment",
+    "all_articles": "All articles",
+    "categories": "Article categories",
+    "read_article": "Read article",
+    "empty": "There are no articles here yet.",
+    "back_to_blog": "Back to journal",
+    "article_tags": "Article topics",
+    "comment_success": "Thank you for your comment.",
+    "comment_moderated": "Your comment has been submitted for moderation.",
+    "view_all": "View all articles",
+    "select_blog": "Select a blog to display its latest articles."
   },
   "cart": {
     "checkout": "Checkout",

@@ -719,5 +719,145 @@
         "default": true
       }
     ]
+  },
+  {
+    "name": "Editorial content",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Article cards"
+      },
+      {
+        "type": "select",
+        "id": "article_card_image_ratio",
+        "label": "Default image ratio",
+        "options": [
+          {
+            "value": "0.8",
+            "label": "Portrait"
+          },
+          {
+            "value": "1",
+            "label": "Square"
+          },
+          {
+            "value": "1.5",
+            "label": "Landscape"
+          },
+          {
+            "value": "1.7778",
+            "label": "Wide"
+          }
+        ],
+        "default": "1.5"
+      },
+      {
+        "type": "range",
+        "id": "article_card_radius",
+        "label": "Card corner radius",
+        "min": 0,
+        "max": 48,
+        "step": 2,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "checkbox",
+        "id": "article_card_show_image",
+        "label": "Show image",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "article_card_show_date",
+        "label": "Show date",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "article_card_show_author",
+        "label": "Show author",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "article_card_show_excerpt",
+        "label": "Show excerpt",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "article_card_show_tag",
+        "label": "Show tag",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "article_card_glass",
+        "label": "Use glass surface",
+        "default": false
+      },
+      {
+        "type": "select",
+        "id": "article_card_glass_material",
+        "label": "Glass material",
+        "options": [
+          {
+            "value": "default",
+            "label": "Global glass"
+          },
+          {
+            "value": "clear",
+            "label": "Clear"
+          },
+          {
+            "value": "mist",
+            "label": "Mist"
+          },
+          {
+            "value": "cloudlight",
+            "label": "Cloudlight"
+          },
+          {
+            "value": "canopy",
+            "label": "Canopy"
+          },
+          {
+            "value": "shelter",
+            "label": "Shelter"
+          }
+        ],
+        "default": "default",
+        "visible_if": "{{ settings.article_card_glass }}"
+      },
+      {
+        "type": "header",
+        "content": "Article pages"
+      },
+      {
+        "type": "checkbox",
+        "id": "article_show_date",
+        "label": "Show publication date",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "article_show_author",
+        "label": "Show author",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "article_show_tags",
+        "label": "Show article tags",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "article_show_image",
+        "label": "Show featured image",
+        "default": true
+      }
+    ]
   }
 ]

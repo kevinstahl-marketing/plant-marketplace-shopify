@@ -1,0 +1,19 @@
+<div
+  class="theme-block editorial-richtext article-body"
+  {{ block.shopify_attributes }}
+>
+  {{ article.content }}
+</div>
+
+{% schema %}
+{
+  "name": "Article content",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Article content",
+      "category": "Article"
+    }
+  ]
+}
+{% endschema %}

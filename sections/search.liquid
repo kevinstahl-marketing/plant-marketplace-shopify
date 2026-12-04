@@ -112,6 +112,11 @@
                     product: result,
                     listing_settings: section.settings
                   %}
+                {% elsif result.object_type == 'article' %}
+                  {% render 'article-card',
+                    article: result,
+                    heading_level: 'h3'
+                  %}
                 {% else %}
                   <article class="marketplace-search__content-card">
                     <a href="{{ result.url | escape }}">

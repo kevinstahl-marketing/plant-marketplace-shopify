@@ -11,10 +11,63 @@
   "sections": {
     "main": {
       "type": "article",
+      "settings": {},
+      "blocks": {
+        "navigation": {
+          "type": "_article-navigation",
+          "settings": {}
+        },
+        "title": {
+          "type": "_article-title",
+          "settings": {}
+        },
+        "metadata": {
+          "type": "_article-metadata",
+          "settings": {}
+        },
+        "image": {
+          "type": "_article-image",
+          "settings": {}
+        },
+        "content": {
+          "type": "_article-content",
+          "settings": {}
+        },
+        "tags": {
+          "type": "_article-tags",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "navigation",
+        "title",
+        "metadata",
+        "image",
+        "content",
+        "tags"
+      ]
+    },
+    "comments": {
+      "type": "article-comments",
       "settings": {}
+    },
+    "related_reading": {
+      "type": "featured-articles",
+      "settings": {
+        "heading": "Continue exploring",
+        "use_current_blog": true,
+        "exclude_current_article": true,
+        "article_limit": 3,
+        "columns": 3,
+        "tablet_columns": 2,
+        "mobile_columns": 1,
+        "show_view_all": true
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "comments",
+    "related_reading"
   ]
 }

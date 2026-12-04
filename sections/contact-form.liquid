@@ -24,11 +24,11 @@
 
       <div class="marketplace-contact{% if section.settings.glass %} glass-surface glass-surface--{{ section.settings.glass_material }}{% endif %}">
 
-        {% form 'contact', id: form_id, class: 'marketplace-contact__form' %}
+        {% form 'contact', id: form_id, class: 'editorial-form' %}
 
           {% if form.posted_successfully? %}
             <div
-              class="marketplace-contact__feedback"
+              class="editorial-form__feedback"
               role="status"
             >
               {{ 'contact.success' | t }}
@@ -37,7 +37,7 @@
 
           {% if form.errors %}
             <div
-              class="marketplace-contact__feedback marketplace-contact__feedback--error"
+              class="editorial-form__feedback editorial-form__feedback--error"
               role="alert"
             >
               <p>{{ 'contact.error' | t }}</p>
@@ -45,13 +45,13 @@
             </div>
           {% endif %}
 
-          <p class="marketplace-contact__required">
+          <p class="editorial-form__required">
             * {{ 'contact.required' | t }}
           </p>
 
-          <div class="marketplace-contact__row">
+          <div class="editorial-form__row">
 
-            <div class="marketplace-contact__field">
+            <div class="editorial-form__field">
               <label for="{{ form_id }}-name">
                 {{ 'contact.name' | t }} *
               </label>
@@ -67,7 +67,7 @@
               >
             </div>
 
-            <div class="marketplace-contact__field">
+            <div class="editorial-form__field">
               <label for="{{ form_id }}-email">
                 {{ 'contact.email' | t }} *
               </label>
@@ -89,7 +89,7 @@
           </div>
 
           {% if section.settings.show_phone %}
-            <div class="marketplace-contact__field">
+            <div class="editorial-form__field">
               <label for="{{ form_id }}-phone">
                 {{ 'contact.phone' | t }}
                 ({{ 'contact.optional' | t }})
@@ -114,7 +114,7 @@
             >
           {% endif %}
 
-          <div class="marketplace-contact__field">
+          <div class="editorial-form__field">
             <label for="{{ form_id }}-message">
               {{ 'contact.message' | t }} *
             </label>

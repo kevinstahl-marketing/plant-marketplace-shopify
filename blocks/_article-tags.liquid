@@ -1,0 +1,57 @@
+{% liquid
+  assign show_tags = settings.article_show_tags
+
+  unless block.settings.use_global_settings
+    assign show_tags = block.settings.show_tags
+  endunless
+%}
+
+{% if show_tags and article.tags.size > 0 %}
+  <nav
+    class="theme-block article-topics"
+    aria-label="{{ 'blog.article_tags' | t | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    <ul class="article-topics__list" role="list">
+      {% for tag in article.tags %}
+        <li>
+          <a
+            href="{{ blog.url }}/tagged/{{ tag | handleize }}"
+            class="ui-button ui-button--secondary"
+          >
+            {{ tag | escape }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% elsif request.design_mode %}
+  <div {{ block.shopify_attributes }}></div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Article tags",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "use_global_settings",
+      "label": "Use global settings",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "Show tags",
+      "default": true,
+      "visible_if": "{{ block.settings.use_global_settings == false }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Article tags",
+      "category": "Article"
+    }
+  ]
+}
+{% endschema %}
