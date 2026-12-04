@@ -1,0 +1,124 @@
+/* Reusable editorial article cards.
+   Section layouts own columns and spacing.
+   Global design tokens own visual primitives. */
+
+.article-card {
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--article-card-radius, var(--radius-lg));
+  background: var(--color-surface);
+  color: var(--color-foreground);
+}
+
+.article-card__link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.article-card__link:hover {
+  color: inherit;
+}
+
+.article-card__link:focus-visible {
+  outline-offset: -3px;
+}
+
+.article-card__media {
+  aspect-ratio: var(--article-image-ratio, 1.5);
+  overflow: hidden;
+  background: var(--color-surface-muted);
+}
+
+.article-card__image,
+.article-card__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.article-card__image {
+  transition: transform var(--transition-slow);
+}
+
+.article-card__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--space-3);
+  padding: clamp(16px, 2.5vw, 28px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.article-card__category {
+  color: var(--color-text-muted);
+  font-size: var(--type-eyebrow);
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.article-card__title {
+  margin: 0;
+  font-size: var(--type-card-heading);
+  line-height: 1.3;
+}
+
+.article-card__metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.article-card__excerpt {
+  color: var(--color-text-muted);
+  font-size: var(--type-card-description);
+}
+
+.article-card__action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-block-start: auto;
+  padding-block-start: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.article-card.glass-surface {
+  color: var(--material-ink, var(--color-foreground));
+}
+
+.article-card.glass-surface :is(
+  .article-card__category,
+  .article-card__metadata,
+  .article-card__excerpt
+) {
+  color: inherit;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .article-card__link:hover .article-card__image {
+    transform: scale(1.04);
+  }
+
+  .article-card__link:hover .article-card__title {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-card__image {
+    transition: none;
+  }
+}

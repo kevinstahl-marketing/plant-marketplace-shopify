@@ -1,35 +1,380 @@
 {% comment %}
-  This section is used in the blog template to render the blog page listing all
-  articles within a blog.
+  Native Shopify journal listing.
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/blog
+  Uses shared editorial headings, article cards,
+  responsive grid and native pagination.
 {% endcomment %}
 
-<h1>{{ blog.title }}</h1>
+<section
+  class="editorial-section full-width color-{{ section.settings.color_scheme }}"
+  style="
+    --editorial-padding-top: {{ section.settings.padding_top }}px;
+    --editorial-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --grid-columns: {{ section.settings.columns }};
+    --grid-tablet-columns: {{ section.settings.tablet_columns }};
+    --grid-mobile-columns: {{ section.settings.mobile_columns }};
+    --grid-gap: {{ section.settings.gap }}px;
+    --article-image-ratio: {{ section.settings.image_ratio }};
+    --article-card-radius: {{ section.settings.card_radius }}px;
+  "
+>
+  <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
 
-{% paginate blog.articles by 5 %}
-  {% for article in blog.articles %}
-    <div>
-      {% if article.image %}
-        {{ article.image | image_url: width: 1000 | image_tag }}
+    {% render 'editorial-heading',
+      title: blog.title,
+      eyebrow: section.settings.eyebrow,
+      description: section.settings.description,
+      alignment: section.settings.heading_alignment,
+      heading_level: 'h1'
+    %}
+
+    {% if section.settings.show_tags and blog.all_tags.size > 0 %}
+
+      <nav
+        class="journal-tags"
+        aria-label="{{ 'blog.categories' | t | escape }}"
+      >
+
+        <ul class="journal-tags__list" role="list">
+
+          <li>
+            <a
+              href="{{ blog.url }}"
+              class="ui-button {% if current_tags == blank %}ui-button--primary{% else %}ui-button--secondary{% endif %}"
+              {% if current_tags == blank %}
+                aria-current="page"
+              {% endif %}
+            >
+              {{ 'blog.all_articles' | t }}
+            </a>
+          </li>
+
+          {% for tag in blog.all_tags %}
+            {% assign tag_handle = tag | handleize %}
+
+            <li>
+              <a
+                href="{{ blog.url }}/tagged/{{ tag_handle }}"
+                class="ui-button {% if current_tags contains tag %}ui-button--primary{% else %}ui-button--secondary{% endif %}"
+                {% if current_tags.size == 1 and current_tags contains tag %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{ tag | escape }}
+              </a>
+            </li>
+
+          {% endfor %}
+
+        </ul>
+
+      </nav>
+
+    {% endif %}
+
+    {% paginate blog.articles by section.settings.articles_per_page %}
+
+      {% if blog.articles.size > 0 %}
+
+        <div class="layout-grid">
+
+          {% for article in blog.articles %}
+
+            {% render 'article-card',
+              article: article,
+              show_image: section.settings.show_image,
+              show_date: section.settings.show_date,
+              show_author: section.settings.show_author,
+              show_excerpt: section.settings.show_excerpt,
+              show_tag: section.settings.show_card_tag,
+              glass: section.settings.glass,
+              glass_material: section.settings.glass_material,
+              heading_level: 'h2'
+            %}
+
+          {% endfor %}
+
+        </div>
+
+        {% if paginate.pages > 1 %}
+          <div class="journal-pagination">
+            {% render 'pagination', paginate: paginate %}
+          </div>
+        {% endif %}
+
+      {% else %}
+
+        <div class="editorial-content editorial-richtext text-center">
+
+          <p>{{ 'blog.empty' | t }}</p>
+
+          {% if current_tags != blank %}
+            <div class="editorial-actions editorial-actions--center">
+              <a
+                href="{{ blog.url }}"
+                class="ui-button ui-button--secondary"
+              >
+                {{ 'blog.all_articles' | t }}
+              </a>
+            </div>
+          {% endif %}
+
+        </div>
+
       {% endif %}
-      <h2>
-        {{ article.title | link_to: article.url }}
-      </h2>
-      {% assign date = article.published_at | time_tag: format: 'date' %}
-      <p>{{ 'blog.article_metadata_html' | t: date: date, author: article.author }}</p>
-      <p>{{ article.excerpt }}</p>
-    </div>
-  {% endfor %}
 
-  {%- if paginate.pages > 1 -%}
-    {{- paginate | default_pagination -}}
-  {%- endif -%}
-{% endpaginate %}
+    {% endpaginate %}
+
+  </div>
+</section>
+
+{% stylesheet %}
+  .journal-tags {
+    margin-block-end: var(--space-8);
+  }
+
+  .journal-tags__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .journal-pagination {
+    margin-block-start: var(--space-8);
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
-  "name": "t:general.blog",
-  "settings": []
+  "name": "Journal listing",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Introduction"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Desktop columns",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "tablet_columns",
+      "label": "Tablet columns",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "mobile_columns",
+      "label": "Mobile columns",
+      "min": 1,
+      "max": 2,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Card spacing",
+      "min": 8,
+      "max": 64,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "articles_per_page",
+      "label": "Articles per page",
+      "min": 6,
+      "max": 48,
+      "step": 6,
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Article cards"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        {
+          "value": "0.8",
+          "label": "Portrait"
+        },
+        {
+          "value": "1",
+          "label": "Square"
+        },
+        {
+          "value": "1.5",
+          "label": "Landscape"
+        },
+        {
+          "value": "1.7778",
+          "label": "Wide"
+        }
+      ],
+      "default": "1.5"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show publication date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show excerpt",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_card_tag",
+      "label": "Show article tag",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "Show category navigation",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "glass",
+      "label": "Use glass card surface",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "glass_material",
+      "label": "Glass material",
+      "options": [
+        {
+          "value": "default",
+          "label": "Global glass"
+        },
+        {
+          "value": "clear",
+          "label": "Clear"
+        },
+        {
+          "value": "mist",
+          "label": "Mist"
+        },
+        {
+          "value": "cloudlight",
+          "label": "Cloudlight"
+        },
+        {
+          "value": "canopy",
+          "label": "Canopy"
+        },
+        {
+          "value": "shelter",
+          "label": "Shelter"
+        }
+      ],
+      "default": "default"
+    }
+  ]
 }
 {% endschema %}

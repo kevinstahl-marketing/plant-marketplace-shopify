@@ -1,0 +1,94 @@
+{% doc %}
+  Renders a reusable editorial article card.
+
+  @param {article} article - Native Shopify article
+  @param {boolean} [show_image] - Show the featured image
+  @param {boolean} [show_date] - Show publication date
+  @param {boolean} [show_author] - Show article author
+  @param {boolean} [show_excerpt] - Show article excerpt
+  @param {boolean} [show_tag] - Show the first article tag
+  @param {boolean} [glass] - Enable shared glass material
+  @param {string} [glass_material] - Shared material name
+  @param {string} [heading_level] - Semantic heading level
+{% enddoc %}
+
+{% liquid
+  assign level = heading_level | default: 'h2'
+
+  unless level == 'h2' or level == 'h3' or level == 'h4'
+    assign level = 'h2'
+  endunless
+
+  assign material = glass_material | default: 'default'
+
+  assign excerpt = article.excerpt_or_content | strip_html | truncatewords: 28
+%}
+
+<article class="article-card{% if glass %} glass-surface glass-surface--{{ material }}{% endif %}">
+
+  <a
+    class="article-card__link"
+    href="{{ article.url }}"
+  >
+
+    {% if show_image %}
+      <div class="article-card__media">
+
+        {% if article.image != blank %}
+          {{
+            article.image
+            | image_url: width: 1200
+            | image_tag:
+              class: 'article-card__image',
+              loading: 'lazy',
+              widths: '320, 480, 640, 800, 1200',
+              sizes: '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw'
+          }}
+        {% else %}
+          {{ 'image' | placeholder_svg_tag: 'article-card__placeholder' }}
+        {% endif %}
+
+      </div>
+    {% endif %}
+
+    <div class="article-card__content">
+
+      {% if show_tag and article.tags.size > 0 %}
+        <p class="article-card__category">
+          {{ article.tags.first | escape }}
+        </p>
+      {% endif %}
+
+      <{{ level }} class="article-card__title">
+        {{ article.title | escape }}
+      </{{ level }}>
+
+      {% if show_date or show_author %}
+        <div class="article-card__metadata">
+
+          {% if show_date %}
+            {{ article.published_at | time_tag: format: 'date' }}
+          {% endif %}
+
+          {% if show_author %}
+            <span>{{ article.author | escape }}</span>
+          {% endif %}
+
+        </div>
+      {% endif %}
+
+      {% if show_excerpt and excerpt != blank %}
+        <p class="article-card__excerpt">
+          {{ excerpt | escape }}
+        </p>
+      {% endif %}
+
+      <span class="article-card__action" aria-hidden="true">
+        {{ 'blog.read_article' | t }}
+        <span>&rarr;</span>
+      </span>
+
+    </div>
+
+  </a>
+</article>
