@@ -153,5 +153,16 @@
     "navigation": "Footer navigation",
     "payments": "Accepted payment methods",
     "social": "Follow us"
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email address",
+    "phone": "Phone number",
+    "message": "Message",
+    "submit": "Send message",
+    "success": "Thank you for reaching out. We'll be in touch.",
+    "error": "Please review the following:",
+    "required": "Required fields",
+    "optional": "Optional"
   }
 }
