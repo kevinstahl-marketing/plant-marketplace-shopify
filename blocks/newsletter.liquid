@@ -1,0 +1,63 @@
+{% liquid
+  assign form_id = 'Newsletter-' | append: section.id | append: '-' | append: block.id
+%}
+
+<div
+  class="theme-block"
+  style="
+    --block-width: 100%;
+    --block-position: {{ block.settings.alignment }};
+    max-width: {{ block.settings.max_width }}px;
+  "
+  {{ block.shopify_attributes }}
+>
+  {% render 'newsletter-form', form_id: form_id %}
+</div>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum width",
+      "min": 280,
+      "max": 1000,
+      "step": 20,
+      "default": 480,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Block alignment",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Use parent"
+        },
+        {
+          "value": "flex-start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "End"
+        }
+      ],
+      "default": "auto"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter",
+      "category": "Forms"
+    }
+  ]
+}
+{% endschema %}

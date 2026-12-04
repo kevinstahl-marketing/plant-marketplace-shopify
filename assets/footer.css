@@ -95,22 +95,6 @@
   font-size: var(--text-sm);
 }
 
-.marketplace-footer__newsletter {
-  display: grid;
-  gap: var(--space-2);
-  width: 100%;
-  min-width: 0;
-}
-
-.marketplace-footer__newsletter .ui-input {
-  width: 100%;
-  min-width: 0;
-}
-
-.marketplace-footer__newsletter .ui-button {
-  width: 100%;
-}
-
 .marketplace-footer__bottom {
   display: flex;
   align-items: flex-start;
