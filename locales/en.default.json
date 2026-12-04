@@ -18,7 +18,10 @@
     "categories": "Article categories",
     "read_article": "Read article",
     "empty": "There are no articles here yet.",
-    "back_to_blog": "Back to journal"
+    "back_to_blog": "Back to journal",
+    "article_tags": "Article topics",
+    "comment_success": "Thank you for your comment.",
+    "comment_moderated": "Your comment has been submitted for moderation."
   },
   "cart": {
     "checkout": "Checkout",

@@ -11,10 +11,49 @@
   "sections": {
     "main": {
       "type": "article",
+      "settings": {},
+      "blocks": {
+        "navigation": {
+          "type": "_article-navigation",
+          "settings": {}
+        },
+        "title": {
+          "type": "_article-title",
+          "settings": {}
+        },
+        "metadata": {
+          "type": "_article-metadata",
+          "settings": {}
+        },
+        "image": {
+          "type": "_article-image",
+          "settings": {}
+        },
+        "content": {
+          "type": "_article-content",
+          "settings": {}
+        },
+        "tags": {
+          "type": "_article-tags",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "navigation",
+        "title",
+        "metadata",
+        "image",
+        "content",
+        "tags"
+      ]
+    },
+    "comments": {
+      "type": "article-comments",
       "settings": {}
     }
   },
   "order": [
-    "main"
+    "main",
+    "comments"
   ]
 }

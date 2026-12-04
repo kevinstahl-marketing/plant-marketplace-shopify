@@ -1,0 +1,215 @@
+{% if blog.comments_enabled? %}
+  <section
+    class="editorial-section editorial-section--{{ section.settings.content_width }} full-width color-{{ section.settings.color_scheme }}"
+    style="
+      --editorial-padding-top: {{ section.settings.padding_top }}px;
+      --editorial-padding-bottom: {{ section.settings.padding_bottom }}px;
+    "
+  >
+    <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
+      <div class="editorial-content">
+
+        {% assign comments_title = 'blog.article_comments' | t %}
+
+        {% render 'editorial-heading',
+          title: comments_title,
+          heading_level: 'h2'
+        %}
+
+        <div id="comments" class="article-comments">
+
+          {% paginate article.comments by section.settings.comments_per_page %}
+
+            {% for comment in article.comments %}
+              <article class="article-comments__item">
+
+                <header class="article-comments__metadata">
+                  <strong>{{ comment.author | escape }}</strong>
+                  {{ comment.created_at | time_tag: format: 'date' }}
+                </header>
+
+                <div class="editorial-richtext">
+                  {{ comment.content }}
+                </div>
+
+              </article>
+            {% endfor %}
+
+            {% if paginate.pages > 1 %}
+              {% render 'pagination', paginate: paginate %}
+            {% endif %}
+
+          {% endpaginate %}
+
+        </div>
+
+        {% assign form_id = 'ArticleComment-' | append: section.id %}
+        {% assign form_title = 'blog.comment_form_title' | t %}
+
+        <div class="article-comment-form">
+
+          {% render 'editorial-heading',
+            title: form_title,
+            heading_level: 'h3'
+          %}
+
+          {% form 'new_comment', article, id: form_id, class: 'editorial-form' %}
+
+            {% if form.posted_successfully? %}
+              <div class="editorial-form__feedback" role="status">
+                {% if blog.moderated? %}
+                  {{ 'blog.comment_moderated' | t }}
+                {% else %}
+                  {{ 'blog.comment_success' | t }}
+                {% endif %}
+              </div>
+            {% endif %}
+
+            {% if form.errors %}
+              <div class="editorial-form__feedback" role="alert">
+                {{ form.errors | default_errors }}
+              </div>
+            {% endif %}
+
+            <div class="editorial-form__row">
+
+              <div class="editorial-form__field">
+                <label for="{{ form_id }}-author">
+                  {{ 'blog.comment_form_name' | t }}
+                </label>
+                <input
+                  type="text"
+                  class="ui-input"
+                  id="{{ form_id }}-author"
+                  name="comment[author]"
+                  value="{{ form.author | escape }}"
+                  autocomplete="name"
+                  required
+                >
+              </div>
+
+              <div class="editorial-form__field">
+                <label for="{{ form_id }}-email">
+                  {{ 'blog.comment_form_email' | t }}
+                </label>
+                <input
+                  type="email"
+                  class="ui-input"
+                  id="{{ form_id }}-email"
+                  name="comment[email]"
+                  value="{{ form.email | escape }}"
+                  autocomplete="email"
+                  required
+                >
+              </div>
+
+            </div>
+
+            <div class="editorial-form__field">
+              <label for="{{ form_id }}-body">
+                {{ 'blog.comment_form_body' | t }}
+              </label>
+              <textarea
+                class="ui-input"
+                id="{{ form_id }}-body"
+                name="comment[body]"
+                rows="6"
+                required
+              >{{ form.body | escape }}</textarea>
+            </div>
+
+            <div class="editorial-actions">
+              <button
+                type="submit"
+                class="ui-button ui-button--primary"
+              >
+                {{ 'blog.comment_form_submit' | t }}
+              </button>
+            </div>
+
+          {% endform %}
+
+        </div>
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Article comments",
+  "enabled_on": {
+    "templates": [
+      "article"
+    ]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "content_width",
+      "label": "Content width",
+      "default": "standard",
+      "options": [
+        {
+          "value": "narrow",
+          "label": "Narrow"
+        },
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "wide",
+          "label": "Wide"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "comments_per_page",
+      "label": "Comments per page",
+      "min": 5,
+      "max": 30,
+      "step": 5,
+      "default": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "Article comments"
+    }
+  ]
+}
+{% endschema %}

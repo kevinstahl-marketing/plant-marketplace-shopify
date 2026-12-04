@@ -226,3 +226,140 @@
   color: var(--color-text-muted);
   font-size: var(--text-xs);
 }
+
+/* Shared editorial forms. */
+
+.editorial-form {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.editorial-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.editorial-form__field {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.editorial-form__field label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.editorial-form__field .ui-input {
+  width: 100%;
+  min-width: 0;
+}
+
+.editorial-form__field textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.editorial-form__required {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.editorial-form__feedback {
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.editorial-form__feedback--error {
+  border-inline-start: 3px solid currentColor;
+}
+
+.editorial-form__feedback ul {
+  padding-inline-start: var(--space-6);
+}
+
+.editorial-form .editorial-actions {
+  margin-block-start: 0;
+}
+
+@media (max-width: 749px) {
+  .editorial-form__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Native article reading composition. */
+
+.article-reading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--article-block-gap, var(--space-6));
+}
+
+.article-heading > .editorial-heading {
+  margin-block-end: 0;
+}
+
+.article-publication--center .article-metadata {
+  justify-content: center;
+}
+
+.article-publication--right .article-metadata {
+  justify-content: flex-end;
+}
+
+.article-featured-image {
+  overflow: hidden;
+  border-radius:
+    var(--article-featured-radius, var(--radius-lg));
+}
+
+.article-featured-image__media {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--article-featured-ratio, auto);
+  object-fit: cover;
+}
+
+.article-topics__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.article-comments {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.article-comments__item {
+  border-block-end: 1px solid var(--color-border);
+  padding-block: var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.article-comments__metadata {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-end: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.article-comments__metadata time {
+  color: var(--color-text-muted);
+}
+
+.article-comment-form {
+  margin-block-start: var(--space-8);
+}

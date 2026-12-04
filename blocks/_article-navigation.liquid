@@ -1,0 +1,22 @@
+<div
+  class="theme-block article-navigation"
+  {{ block.shopify_attributes }}
+>
+  <a href="{{ blog.url }}" class="ui-button ui-button--secondary">
+    <span aria-hidden="true">&larr;</span>
+    {{ 'blog.back_to_blog' | t }}
+  </a>
+</div>
+
+{% schema %}
+{
+  "name": "Back to journal",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Back to journal",
+      "category": "Article"
+    }
+  ]
+}
+{% endschema %}

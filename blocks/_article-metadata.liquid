@@ -1,0 +1,76 @@
+{% liquid
+  assign show_date = settings.article_show_date
+  assign show_author = settings.article_show_author
+
+  unless block.settings.use_global_settings
+    assign show_date = block.settings.show_date
+    assign show_author = block.settings.show_author
+  endunless
+%}
+
+{% if show_date or show_author or request.design_mode %}
+  <div
+    class="theme-block article-publication article-publication--{{ block.settings.alignment }}"
+    {{ block.shopify_attributes }}
+  >
+    {% render 'article-metadata',
+      article: article,
+      show_date: show_date,
+      show_author: show_author
+    %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Article metadata",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "use_global_settings",
+      "label": "Use global settings",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show date",
+      "default": true,
+      "visible_if": "{{ block.settings.use_global_settings == false }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": true,
+      "visible_if": "{{ block.settings.use_global_settings == false }}"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Article metadata",
+      "category": "Article"
+    }
+  ]
+}
+{% endschema %}
