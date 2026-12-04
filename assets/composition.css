@@ -1,11 +1,41 @@
+/* Native theme-block composition.
+   Blocks retain ownership of their individual sizing.
+   This section owns width, spacing and distribution. */
+
 .composition {
   padding-block: var(--composition-spacing);
   background: var(--color-background);
   color: var(--color-foreground);
 }
+
 .composition > .container,
 .composition > .container-fluid {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  align-items: var(--composition-alignment, stretch);
+  gap: var(--composition-gap, var(--space-4));
+  min-width: 0;
+}
+
+.composition--narrow {
+  --composition-content-width: var(--reading-width-narrow);
+}
+
+.composition--standard {
+  --composition-content-width: var(--reading-width-standard);
+}
+
+.composition--wide {
+  --composition-content-width: var(--reading-width-wide);
+}
+
+.composition:not(.composition--default) > .container {
+  max-width: var(--composition-content-width);
+}
+
+.composition:not(.composition--default) > .container-fluid {
+  max-width: calc(
+    var(--composition-content-width) + 2 * var(--page-gutter)
+  );
+  margin-inline: auto;
 }

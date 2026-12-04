@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "settings": {
+        "heading_alignment": "center",
+        "padding_bottom": 16
+      }
+    },
+    "contact": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "",
+        "padding_top": 16,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "main",
+    "contact"
+  ]
+}

@@ -11,6 +11,7 @@
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {{ 'controls.css' | asset_url | stylesheet_tag }}
     {{ 'global.css' | asset_url | stylesheet_tag }}
+    {{ 'editorial.css' | asset_url | stylesheet_tag }}
     {{ 'grid.css' | asset_url | stylesheet_tag }}
     {{ 'block-layout.css' | asset_url | stylesheet_tag }}
     {{ 'greenhouse.css' | asset_url | stylesheet_tag }}
@@ -53,9 +54,15 @@
       data-enhanced-selects
     {% endif %}
   >
+    <a class="skip-link" href="#MainContent">
+      {{ 'general.accessibility.skip_to_content' | t }}
+    </a>
+
     {% sections 'header-group' %}
 
-    {{ content_for_layout }}
+    <main id="MainContent" class="site-main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
 
     {% sections 'footer-group' %}
 

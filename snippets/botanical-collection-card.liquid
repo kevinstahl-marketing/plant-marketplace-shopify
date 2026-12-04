@@ -4,13 +4,18 @@
     assign card_title = collection.title
   endif
   if card_title == blank
-    assign card_title = 'Choose a collection'
+    assign card_title = 'collections.choose_collection' | t
   endif
 
   assign card_url = blank
   if collection != blank
     assign card_url = collection.url
   endif
+
+  assign card_heading = heading_level | default: 'h3'
+  unless card_heading == 'h2' or card_heading == 'h3' or card_heading == 'h4'
+    assign card_heading = 'h3'
+  endunless
 
   assign position = image_position | default: 'center'
   assign appearance = appearance | default: 'editorial'
@@ -60,9 +65,9 @@
 
   <div class="botanical-collection-card__content{% if appearance == 'glass' %} glass-surface glass-surface--{{ material }}{% endif %}">
     <div class="botanical-collection-card__copy">
-      <h3 class="botanical-collection-card__title">
+      <{{ card_heading }} class="botanical-collection-card__title">
         {{ card_title | escape }}
-      </h3>
+      </{{ card_heading }}>
 
       {% if subtitle != blank %}
         <p class="botanical-collection-card__subtitle">
@@ -72,12 +77,7 @@
 
       {% if show_count and collection != blank %}
         <p class="botanical-collection-card__count">
-          {{ collection.all_products_count }}
-          {% if collection.all_products_count == 1 %}
-            product
-          {% else %}
-            products
-          {% endif %}
+          {{ 'collections.product_count' | t: count: collection.all_products_count }}
         </p>
       {% endif %}
     </div>

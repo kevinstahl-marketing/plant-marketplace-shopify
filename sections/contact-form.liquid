@@ -1,0 +1,284 @@
+{{ 'contact-form.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign form_id = 'ContactForm-' | append: section.id
+%}
+
+<section
+  class="editorial-section editorial-section--{{ section.settings.content_width }} full-width color-{{ section.settings.color_scheme }}"
+  style="
+    --editorial-padding-top: {{ section.settings.padding_top }}px;
+    --editorial-padding-bottom: {{ section.settings.padding_bottom }}px;
+  "
+>
+  <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
+    <div class="editorial-content">
+
+      {% render 'editorial-heading',
+        title: section.settings.heading,
+        eyebrow: section.settings.eyebrow,
+        description: section.settings.description,
+        alignment: section.settings.heading_alignment,
+        heading_level: 'h2'
+      %}
+
+      <div class="marketplace-contact{% if section.settings.glass %} glass-surface glass-surface--{{ section.settings.glass_material }}{% endif %}">
+
+        {% form 'contact', id: form_id, class: 'marketplace-contact__form' %}
+
+          {% if form.posted_successfully? %}
+            <div
+              class="marketplace-contact__feedback"
+              role="status"
+            >
+              {{ 'contact.success' | t }}
+            </div>
+          {% endif %}
+
+          {% if form.errors %}
+            <div
+              class="marketplace-contact__feedback marketplace-contact__feedback--error"
+              role="alert"
+            >
+              <p>{{ 'contact.error' | t }}</p>
+              {{ form.errors | default_errors }}
+            </div>
+          {% endif %}
+
+          <p class="marketplace-contact__required">
+            * {{ 'contact.required' | t }}
+          </p>
+
+          <div class="marketplace-contact__row">
+
+            <div class="marketplace-contact__field">
+              <label for="{{ form_id }}-name">
+                {{ 'contact.name' | t }} *
+              </label>
+
+              <input
+                class="ui-input"
+                type="text"
+                id="{{ form_id }}-name"
+                name="contact[name]"
+                autocomplete="name"
+                value="{{ form.name | default: customer.name | escape }}"
+                required
+              >
+            </div>
+
+            <div class="marketplace-contact__field">
+              <label for="{{ form_id }}-email">
+                {{ 'contact.email' | t }} *
+              </label>
+
+              <input
+                class="ui-input"
+                type="email"
+                id="{{ form_id }}-email"
+                name="contact[email]"
+                autocomplete="email"
+                value="{{ form.email | default: customer.email | escape }}"
+                {% if form.errors contains 'email' %}
+                  aria-invalid="true"
+                {% endif %}
+                required
+              >
+            </div>
+
+          </div>
+
+          {% if section.settings.show_phone %}
+            <div class="marketplace-contact__field">
+              <label for="{{ form_id }}-phone">
+                {{ 'contact.phone' | t }}
+                ({{ 'contact.optional' | t }})
+              </label>
+
+              <input
+                class="ui-input"
+                type="tel"
+                id="{{ form_id }}-phone"
+                name="contact[phone]"
+                autocomplete="tel"
+                value="{{ form.phone | default: customer.phone | escape }}"
+              >
+            </div>
+          {% endif %}
+
+          {% if section.settings.inquiry_type != blank %}
+            <input
+              type="hidden"
+              name="contact[Inquiry type]"
+              value="{{ section.settings.inquiry_type | escape }}"
+            >
+          {% endif %}
+
+          <div class="marketplace-contact__field">
+            <label for="{{ form_id }}-message">
+              {{ 'contact.message' | t }} *
+            </label>
+
+            <textarea
+              class="ui-input"
+              id="{{ form_id }}-message"
+              name="contact[body]"
+              rows="7"
+              required
+            >{{ form.body | escape }}</textarea>
+          </div>
+
+          <div class="editorial-actions editorial-actions--{{ section.settings.heading_alignment }}">
+            <button
+              type="submit"
+              class="ui-button ui-button--primary"
+            >
+              {{ 'contact.submit' | t }}
+            </button>
+          </div>
+
+        {% endform %}
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Get in touch"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Introduction"
+    },
+    {
+      "type": "text",
+      "id": "inquiry_type",
+      "label": "Inquiry type",
+      "info": "Optional identifier included with submitted messages."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone",
+      "label": "Show phone field",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "content_width",
+      "label": "Content width",
+      "default": "standard",
+      "options": [
+        {
+          "value": "narrow",
+          "label": "Narrow"
+        },
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "wide",
+          "label": "Wide"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "glass",
+      "label": "Use glass surface",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "glass_material",
+      "label": "Glass material",
+      "default": "mist",
+      "options": [
+        {
+          "value": "clear",
+          "label": "Clear"
+        },
+        {
+          "value": "mist",
+          "label": "Mist"
+        },
+        {
+          "value": "cloudlight",
+          "label": "Cloudlight"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact form"
+    }
+  ]
+}
+{% endschema %}

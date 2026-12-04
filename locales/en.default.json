@@ -2,7 +2,9 @@
   "404": {
     "title": "404",
     "not_found": "Page not found.",
-    "back_to_shopping": "Back to shopping"
+    "back_to_shopping": "Back to shopping",
+    "eyebrow": "A little off the beaten path",
+    "back_home": "Return home"
   },
   "blog": {
     "article_comments": "Comments",
@@ -48,7 +50,9 @@
       "one": "{{ count }} product",
       "other": "{{ count }} products"
     },
-    "empty": "No products found."
+    "empty": "No products found.",
+    "directory_empty": "There are no collections to explore yet.",
+    "choose_collection": "Choose a collection"
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
@@ -89,6 +93,9 @@
     },
     "overlay": {
       "close": "Close"
+    },
+    "accessibility": {
+      "skip_to_content": "Skip to content"
     }
   },
   "products": {
@@ -138,5 +145,26 @@
     "updated": "Products updated.",
     "title": "Filters",
     "view_products": "View products"
+  },
+  "footer": {
+    "email": "Email address",
+    "email_placeholder": "Your email address",
+    "subscribe": "Subscribe",
+    "subscribed": "Thank you for subscribing!",
+    "policies": "Store policies",
+    "navigation": "Footer navigation",
+    "payments": "Accepted payment methods",
+    "social": "Follow us"
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email address",
+    "phone": "Phone number",
+    "message": "Message",
+    "submit": "Send message",
+    "success": "Thank you for reaching out. We'll be in touch.",
+    "error": "Please review the following:",
+    "required": "Required fields",
+    "optional": "Optional"
   }
 }

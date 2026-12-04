@@ -16,7 +16,21 @@
       "settings": {
         "menu": "",
         "show_payment_icons": true
-      }
+      },
+      "blocks": {
+        "brand": {
+          "type": "brand",
+          "settings": {}
+        },
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "brand",
+        "newsletter"
+      ]
     }
   },
   "order": [

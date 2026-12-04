@@ -105,15 +105,28 @@
    GLOBAL PAGE SHELL
 ======================================== */
 
-.site-wrapper {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
 .site-main {
   flex: 1;
+  width: 100%;
   min-width: 0;
+  scroll-margin-top: var(--marketplace-sticky-stack-height, 0px);
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: var(--space-4);
+  inset-inline-start: var(--space-4);
+  z-index: calc(var(--z-modal) + 1);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-background);
+  color: var(--color-foreground);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transform: translateY(calc(-100% - var(--space-4)));
+}
+
+.skip-link:focus {
+  transform: none;
 }
 
 
