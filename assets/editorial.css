@@ -1,0 +1,218 @@
+/* Shared editorial content system.
+   Scope rich text styling to explicitly opted-in content.
+   Section-specific composition remains locally owned. */
+
+.editorial-section {
+  --editorial-reading-width: 760px;
+
+  background: var(--color-background);
+  color: var(--color-foreground);
+
+  padding-block:
+    var(--editorial-padding-top, 64px)
+    var(--editorial-padding-bottom, 64px);
+}
+
+.editorial-section--narrow {
+  --editorial-reading-width: 560px;
+}
+
+.editorial-section--wide {
+  --editorial-reading-width: 1080px;
+}
+
+.editorial-content {
+  width: 100%;
+  max-width: var(--editorial-reading-width);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.editorial-heading {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-end: var(--space-8);
+}
+
+.editorial-heading--left {
+  text-align: left;
+}
+
+.editorial-heading--center {
+  text-align: center;
+}
+
+.editorial-heading--right {
+  text-align: right;
+}
+
+.editorial-heading__eyebrow {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--type-eyebrow);
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.editorial-heading__title {
+  margin: 0;
+  font-size: var(--type-section-heading);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.editorial-heading__description {
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}
+
+.editorial-richtext {
+  min-width: 0;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  display: flow-root;
+}
+
+.editorial-richtext > * + * {
+  margin-block-start: var(--space-4);
+}
+
+.editorial-richtext :is(h1, h2, h3, h4, h5, h6) {
+  line-height: 1.25;
+  margin-block-end: var(--space-3);
+}
+
+.editorial-richtext h2 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.editorial-richtext h3 {
+  font-size: var(--text-xl);
+}
+
+.editorial-richtext h4 {
+  font-size: var(--text-lg);
+}
+
+.editorial-richtext > :is(h2, h3, h4) {
+  margin-block-start: var(--space-8);
+}
+
+.editorial-richtext > :first-child {
+  margin-block-start: 0;
+}
+
+.editorial-richtext :is(ul, ol) {
+  padding-inline-start: var(--space-6);
+}
+
+.editorial-richtext li + li {
+  margin-block-start: var(--space-2);
+}
+
+.editorial-richtext blockquote {
+  border-inline-start: 3px solid var(--color-primary);
+  padding: var(--space-4) var(--space-6);
+  background: var(--color-surface);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+}
+
+.editorial-richtext img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.editorial-richtext :is(video, iframe) {
+  max-width: 100%;
+}
+
+.editorial-richtext iframe {
+  border: 0;
+}
+
+.editorial-richtext table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.editorial-richtext :is(th, td) {
+  border: 1px solid var(--color-border);
+  padding: var(--space-3);
+  text-align: start;
+}
+
+.editorial-richtext th {
+  background: var(--color-surface);
+}
+
+.editorial-richtext pre {
+  overflow-x: auto;
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+}
+
+.editorial-richtext hr {
+  border: 0;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.editorial-richtext figure {
+  max-width: 100%;
+}
+
+.editorial-richtext figcaption {
+  margin-block-start: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.editorial-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-6);
+}
+
+.editorial-actions--center {
+  justify-content: center;
+}
+
+.editorial-actions--right {
+  justify-content: flex-end;
+}
+
+.editorial-error__image {
+  width: min(100%, 420px);
+  margin-inline: auto;
+  margin-block-end: var(--space-8);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.editorial-error__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 749px) {
+  .editorial-section {
+    padding-block:
+      min(var(--editorial-padding-top, 64px), 48px)
+      min(var(--editorial-padding-bottom, 64px), 48px);
+  }
+
+  .editorial-heading {
+    margin-block-end: var(--space-6);
+  }
+
+  .editorial-actions > .ui-button {
+    flex-grow: 1;
+  }
+}
