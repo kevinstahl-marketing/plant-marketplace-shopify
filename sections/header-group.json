@@ -11,19 +11,102 @@
   "type": "header",
   "name": "t:general.header",
   "sections": {
+    "marketplace_utility_bar": {
+      "type": "utility-bar",
+      "blocks": {
+        "announcement_cKRbiX": {
+          "type": "announcement",
+          "settings": {
+            "text": "Rooted in Curiosity",
+            "link": "",
+            "position": "left",
+            "weight": "700",
+            "show_mobile": true
+          }
+        },
+        "announcement_UR9f4L": {
+          "type": "announcement",
+          "settings": {
+            "text": "Sell with us",
+            "link": "",
+            "position": "right",
+            "weight": "500",
+            "show_mobile": true
+          }
+        },
+        "announcement_iBffBc": {
+          "type": "announcement",
+          "settings": {
+            "text": "Our Story",
+            "link": "",
+            "position": "right",
+            "weight": "500",
+            "show_mobile": true
+          }
+        },
+        "announcement_P6MdmB": {
+          "type": "announcement",
+          "settings": {
+            "text": "Help & Support",
+            "link": "",
+            "position": "right",
+            "weight": "500",
+            "show_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "announcement_cKRbiX",
+        "announcement_UR9f4L",
+        "announcement_iBffBc",
+        "announcement_P6MdmB"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "bar_height": 32,
+        "font_size": 13,
+        "content_width": "page",
+        "item_gap": 24,
+        "mobile_layout": "first"
+      }
+    },
     "header": {
       "type": "header",
       "settings": {
-        "show_search": true
+        "color_scheme": "scheme-1",
+        "logo": "shopify://shop_images/Rare_and_Rooted_Botanical_Logo.png",
+        "logo_width": 130,
+        "show_search": true,
+        "glass": true,
+        "glass_material": "mist",
+        "header_height": 78,
+        "content_width": "page",
+        "horizontal_padding": 24,
+        "custom_glass": false,
+        "glass_opacity": 85,
+        "glass_blur": 16,
+        "show_border": false,
+        "shadow": "soft",
+        "scroll_behavior": "reveal"
       }
-    },
-    "marketplace_utility_bar": {
-      "type": "utility-bar",
-      "settings": {}
     },
     "category_navigation": {
       "type": "category-navigation",
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-1",
+        "menu": "main-menu",
+        "show_images": true,
+        "glass": true,
+        "glass_material": "default",
+        "content_width": "page",
+        "nav_height": 48,
+        "item_gap": 28,
+        "dropdown_material": "shelter",
+        "drawer_color_scheme": "scheme-1",
+        "drawer_material": "shelter",
+        "show_thumbnails": true,
+        "thumbnail_size": 28
+      }
     }
   },
   "order": [
