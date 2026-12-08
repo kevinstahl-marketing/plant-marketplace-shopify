@@ -1,0 +1,42 @@
+[
+  {"title":"New Arrivals","handle":"new-arrivals","tag":"new-arrival","sort":"CREATED_DESC"},
+  {"title":"Rare & Collectible","handle":"rare-collectible","tag":"rare"},
+  {"title":"Variegated Plants","handle":"variegated-plants","tag":"variegated"},
+  {"title":"Collector Plants","handle":"collector-plants","tag":"collector"},
+
+  {"title":"Tropical Plants","handle":"tropical-plants","tag":"tropical"},
+  {"title":"Rare Aroids","handle":"rare-aroids","tags":["rare","aroid"]},
+  {"title":"Anthurium","handle":"anthurium","tag":"anthurium"},
+  {"title":"Philodendron","handle":"philodendron","tag":"philodendron"},
+  {"title":"Monstera","handle":"monstera","tag":"monstera"},
+  {"title":"Hoya","handle":"hoya","tag":"hoya"},
+  {"title":"Alocasia","handle":"alocasia","tag":"alocasia"},
+  {"title":"Orchids","handle":"orchids","tag":"orchid"},
+  {"title":"Bromeliads","handle":"bromeliads","tag":"bromeliad"},
+  {"title":"Ferns","handle":"ferns","tag":"fern"},
+
+  {"title":"Edible Plants","handle":"edible-plants","tag":"edible"},
+  {"title":"Fruit Trees","handle":"fruit-trees","tag":"fruit-tree"},
+  {"title":"Tropical Fruits","handle":"tropical-fruits","tag":"tropical-fruit"},
+  {"title":"Citrus","handle":"citrus","tag":"citrus"},
+  {"title":"Figs","handle":"figs","tag":"fig"},
+  {"title":"Herbs","handle":"herbs","tag":"herb"},
+  {"title":"Vegetables","handle":"vegetables","tag":"vegetable"},
+
+  {"title":"Native Plants","handle":"native-plants","tag":"native"},
+  {"title":"Texas Natives","handle":"texas-natives","tag":"texas-native"},
+  {"title":"Flowering Plants","handle":"flowering-plants","tag":"flowering"},
+  {"title":"Pollinator Plants","handle":"pollinator-plants","tag":"pollinator"},
+  {"title":"Succulents","handle":"succulents","tag":"succulent"},
+  {"title":"Cacti","handle":"cacti","tag":"cactus"},
+  {"title":"Palms","handle":"palms","tag":"palm"},
+
+  {"title":"Seeds & Cuttings","handle":"seeds-cuttings","tags":["seed","cutting","rooted-cutting"],"any":true},
+  {"title":"Seeds","handle":"seeds","tag":"seed"},
+  {"title":"Cuttings","handle":"cuttings","tag":"cutting"},
+  {"title":"Rooted Cuttings","handle":"rooted-cuttings","tag":"rooted-cutting"},
+
+  {"title":"Plant Care & Supplies","handle":"plant-care-supplies","tag":"supply"},
+  {"title":"Soil & Growing Media","handle":"soil-growing-media","tag":"growing-media"},
+  {"title":"Pots & Planters","handle":"pots-planters","tag":"planter"}
+]
