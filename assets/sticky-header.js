@@ -1,35 +1,63 @@
+/**
+ * Marketplace header stack.
+ *
+ * CSS owns sticky positioning and transitions.
+ * This controller owns measurement and scroll visibility.
+ */
 (() => {
   const root = document.documentElement;
-  let frame = 0;
+  const threshold = 12;
 
-  const observer = new ResizeObserver(schedule);
+  let header;
+  let navigation;
+  let frame = 0;
+  let headerHeight = 0;
+  let stackHeight = 0;
+  let lastY = getScrollY();
+  let movement = 0;
+  let direction = 0;
+  let measurementPending = true;
+
+  const observer = new ResizeObserver(() => schedule(true));
+
+  function getScrollY() {
+    const max = Math.max(
+      0,
+      root.scrollHeight - window.innerHeight
+    );
+
+    return Math.min(max, Math.max(0, window.scrollY));
+  }
+
+  function getMode() {
+    return header?.querySelector('.site-header')
+      ?.dataset.scrollBehavior || 'none';
+  }
 
   function stickyHeight(element) {
     if (!element) return 0;
 
-    const style = getComputedStyle(element);
+    const position = getComputedStyle(element).position;
 
-    if (
-      style.position !== 'sticky' &&
-      style.position !== 'fixed'
-    ) {
+    if (position !== 'sticky' && position !== 'fixed') {
       return 0;
     }
 
     return Math.ceil(element.getBoundingClientRect().height);
   }
 
+  function publishVisibleHeight() {
+    const hidden = root.hasAttribute('data-header-hidden');
+
+    root.style.setProperty(
+      '--marketplace-visible-sticky-height',
+      `${hidden ? 0 : stackHeight}px`
+    );
+  }
+
   function measure() {
-    const header = document.querySelector(
-      '.shopify-section:has(> .site-header)'
-    );
-
-    const navigation = document.querySelector(
-      '.shopify-section:has(> category-navigation)'
-    );
-
-    const headerHeight = stickyHeight(header);
-    const navigationHeight = stickyHeight(navigation);
+    headerHeight = stickyHeight(header);
+    stackHeight = headerHeight + stickyHeight(navigation);
 
     root.style.setProperty(
       '--marketplace-sticky-header-height',
@@ -38,32 +66,119 @@
 
     root.style.setProperty(
       '--marketplace-sticky-stack-height',
-      `${headerHeight + navigationHeight}px`
+      `${stackHeight}px`
+    );
+
+    publishVisibleHeight();
+
+    document.dispatchEvent(
+      new Event('marketplace:sticky-measured')
     );
   }
 
-  function schedule() {
+  function setHidden(hidden) {
+    root.toggleAttribute('data-header-hidden', hidden);
+    publishVisibleHeight();
+  }
+
+  function interactionActive() {
+    return Boolean(
+      header?.contains(document.activeElement) ||
+      navigation?.contains(document.activeElement) ||
+      header?.querySelector('[aria-expanded="true"]') ||
+      navigation?.querySelector('details[open]') ||
+      document.querySelector('.category-navigation__drawer.is-open')
+    );
+  }
+
+  function update() {
+    const y = getScrollY();
+    const delta = y - lastY;
+
+    lastY = y;
+
+    if (
+      getMode() !== 'reveal' ||
+      y <= stackHeight ||
+      interactionActive()
+    ) {
+      movement = 0;
+      direction = 0;
+      setHidden(false);
+      return;
+    }
+
+    const nextDirection = Math.sign(delta);
+
+    if (!nextDirection) return;
+
+    if (nextDirection !== direction) {
+      direction = nextDirection;
+      movement = 0;
+    }
+
+    movement += Math.abs(delta);
+
+    if (movement >= threshold) {
+      setHidden(direction > 0);
+      movement = 0;
+    }
+  }
+
+  function schedule(shouldMeasure = false) {
+    measurementPending ||= shouldMeasure;
+
     if (frame) return;
 
     frame = requestAnimationFrame(() => {
       frame = 0;
-      measure();
+
+      if (measurementPending) {
+        measurementPending = false;
+        measure();
+      }
+
+      update();
     });
   }
 
   function observe() {
     observer.disconnect();
 
-    document.querySelectorAll(
-      '.shopify-section:has(> .site-header), ' +
-      '.shopify-section:has(> category-navigation)'
-    ).forEach(element => observer.observe(element));
+    header = document.querySelector(
+      '.shopify-section:has(> .site-header)'
+    );
 
-    schedule();
+    navigation = document.querySelector(
+      '.shopify-section:has(> category-navigation)'
+    );
+
+    [header, navigation]
+      .filter(Boolean)
+      .forEach(element => observer.observe(element));
+
+    lastY = getScrollY();
+    movement = 0;
+    direction = 0;
+
+    setHidden(false);
+    schedule(true);
   }
 
-  window.addEventListener('resize', schedule, {
-    passive: true
+  window.addEventListener(
+    'scroll',
+    () => schedule(),
+    { passive: true }
+  );
+
+  window.addEventListener(
+    'resize',
+    () => schedule(true),
+    { passive: true }
+  );
+
+  document.addEventListener('focusin', () => {
+    if (interactionActive()) setHidden(false);
   });
 
   [

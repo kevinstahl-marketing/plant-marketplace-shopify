@@ -1,9 +1,35 @@
 /* Category navigation — desktop rail, mega menu, mobile drawer */
 
 .shopify-section:has(> category-navigation) {
-  position: sticky;
-  top: var(--marketplace-sticky-header-height, 0px);
+  position: relative;
   z-index: calc(var(--z-header) - 1);
+}
+
+@media (min-width: 750px) {
+  body:has(.site-header[data-scroll-behavior="always"])
+    .shopify-section:has(> category-navigation),
+  body:has(.site-header[data-scroll-behavior="reveal"])
+    .shopify-section:has(> category-navigation) {
+    position: sticky;
+    top: var(--marketplace-sticky-header-height, 0px);
+  }
+
+  body:has(.site-header[data-scroll-behavior="reveal"])
+    .shopify-section:has(> category-navigation) {
+    transition: transform var(--transition-base);
+  }
+
+  html[data-header-hidden]
+    .shopify-section:has(> category-navigation) {
+    transform: translateY(calc(-1 * var(--marketplace-sticky-stack-height, 0px)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.site-header[data-scroll-behavior="reveal"])
+    .shopify-section:has(> category-navigation) {
+    transition: none;
+  }
 }
 
 .category-navigation {

@@ -126,7 +126,10 @@
 
   .cart-page__summary--sticky {
     --cart-sticky-top: calc(
-      var(--marketplace-sticky-stack-height, 0px)
+      var(
+        --marketplace-visible-sticky-height,
+        var(--marketplace-sticky-stack-height, 0px)
+      )
       + var(--space-4)
     );
 

@@ -32,7 +32,12 @@
 
 .product-page__gallery-frame--sticky {
   position: sticky;
-  top: var(--product-sticky-top, 16px);
+  top: calc(
+    var(
+      --marketplace-visible-sticky-height,
+      var(--marketplace-sticky-stack-height, 0px)
+    ) + var(--space-4)
+  );
 }
 
 .product-page__gallery-frame--sticky[data-sticky-disabled="true"] {

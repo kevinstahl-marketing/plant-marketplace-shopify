@@ -2,7 +2,7 @@
 
 <header
   class="site-header full-width color-{{ section.settings.color_scheme }}{% if section.settings.glass %} site-header--glass glass-surface glass-surface--{{ section.settings.glass_material | default: 'default' }}{% endif %} site-header--width-{{ section.settings.content_width }}{% if section.settings.show_border %} site-header--border{% endif %} site-header--shadow-{{ section.settings.shadow }}"
-  data-sticky="{{ section.settings.sticky }}"
+  data-scroll-behavior="{{ section.settings.scroll_behavior }}"
   style="
     --header-height: {{ section.settings.header_height }}px;
     --brand-logo-width: {{ section.settings.logo_width }}px;
@@ -52,14 +52,16 @@
   {% endif %}
 
   <div class="header__actions">
-    <a class="header__mobile-search" href="{{ routes.search_url }}"
-       aria-label="Search marketplace">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="1.7" aria-hidden="true">
-        <circle cx="10.5" cy="10.5" r="7"/>
-        <path d="m16 16 5 5"/>
-      </svg>
-    </a>
+    {% if section.settings.show_search %}
+      <a class="header__mobile-search" href="{{ routes.search_url }}"
+         aria-label="Search marketplace">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.7" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="7"/>
+          <path d="m16 16 5 5"/>
+        </svg>
+      </a>
+    {% endif %}
 
     {% if shop.customer_accounts_enabled %}
       <a href="{{ routes.account_url }}" aria-label="My account">
@@ -99,7 +101,8 @@
       "max": 260,
       "step": 10,
       "unit": "px",
-      "default": 160
+      "default": 160,
+      "visible_if": "{{ section.settings.logo != blank }}"
     },
     {
       "type": "checkbox",
@@ -139,7 +142,8 @@
           "label": "Canopy"
         }
       ],
-      "default": "default"
+      "default": "default",
+      "visible_if": "{{ section.settings.glass }}"
     },
     {
       "type": "range",
@@ -189,7 +193,8 @@
       "type": "checkbox",
       "id": "custom_glass",
       "label": "Use custom glass opacity and blur",
-      "default": false
+      "default": false,
+      "visible_if": "{{ section.settings.glass }}"
     },
     {
       "type": "range",
@@ -199,7 +204,8 @@
       "max": 100,
       "step": 5,
       "unit": "%",
-      "default": 85
+      "default": 85,
+      "visible_if": "{{ section.settings.glass and section.settings.custom_glass }}"
     },
     {
       "type": "range",
@@ -209,7 +215,8 @@
       "max": 30,
       "step": 2,
       "unit": "px",
-      "default": 16
+      "default": 16,
+      "visible_if": "{{ section.settings.glass and section.settings.custom_glass }}"
     },
     {
       "type": "checkbox",
@@ -242,10 +249,25 @@
       "content": "Scroll behavior"
     },
     {
-      "type": "checkbox",
-      "id": "sticky",
-      "label": "Sticky header",
-      "default": true
+      "type": "select",
+      "id": "scroll_behavior",
+      "label": "Header scroll behavior",
+      "options": [
+        {
+          "value": "always",
+          "label": "Always sticky"
+        },
+        {
+          "value": "reveal",
+          "label": "Reveal on scroll up"
+        },
+        {
+          "value": "none",
+          "label": "Normal scrolling"
+        }
+      ],
+      "default": "reveal",
+      "info": "Controls the main header and category navigation together."
     }
   ]
 }
