@@ -3,6 +3,7 @@
 
   Accepts:
     material: Optional component material or inherit
+    color_scheme: Optional component color scheme
 
   Returns:
     Overlay color scheme and material classes.
@@ -10,10 +11,11 @@
 
 {%- liquid
   assign resolved_material = material | default: 'inherit'
+  assign resolved_scheme = color_scheme.id | default: color_scheme | default: settings.overlay_color_scheme.id | default: 'scheme-1'
 
   if resolved_material == 'inherit'
     assign resolved_material = settings.overlay_material | default: 'shelter'
   endif
 -%}
 
-ui-overlay color-{{ settings.overlay_color_scheme.id | default: 'scheme-1' }}{% unless resolved_material == 'solid' %} glass-surface glass-surface--{{ resolved_material }}{% endunless %}
+ui-overlay color-{{ resolved_scheme }}{% unless resolved_material == 'solid' %} glass-surface glass-surface--{{ resolved_material }}{% endunless %}

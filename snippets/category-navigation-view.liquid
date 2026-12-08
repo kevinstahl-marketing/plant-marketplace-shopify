@@ -28,6 +28,8 @@
       endif
       if feature_image != blank
         assign feature_url = child.url
+        assign feature_title = child.title
+        assign feature_description = child.object.description | strip_html | truncate: 150
         break
       endif
 
@@ -40,6 +42,8 @@
         endif
         if feature_image != blank
           assign feature_url = grandchild.url
+          assign feature_title = grandchild.title
+          assign feature_description = grandchild.object.description | strip_html | truncate: 150
           break
         endif
       endfor

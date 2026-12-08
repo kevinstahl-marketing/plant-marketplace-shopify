@@ -22,7 +22,11 @@
         !this.body
       ) return;
 
-      this.desktop = window.matchMedia('(min-width: 990px)');
+      this.desktop = window.matchMedia(
+        this.hasAttribute('data-mobile-only')
+          ? '(min-width: 750px)'
+          : '(min-width: 990px)'
+      );
 
       this.trigger.addEventListener(
         'click', () => this.open(), { signal }
@@ -60,7 +64,13 @@
         this.restoreInline();
 
         if (this.returnFocus?.isConnected) {
-          this.returnFocus.focus({ preventScroll: true });
+          if (this.returnFocus.hasAttribute('aria-expanded')) {
+            this.returnFocus.setAttribute('aria-expanded', 'false');
+          }
+
+          if (this.returnFocus.getClientRects().length) {
+            this.returnFocus.focus({ preventScroll: true });
+          }
         }
 
         this.returnFocus = null;
@@ -79,25 +89,46 @@
         this.desktop.matches;
     }
 
+    get isUnavailable() {
+      return this.hasAttribute('data-mobile-only') &&
+        this.desktop.matches;
+    }
+
     syncLayout() {
-      if (this.isInline) {
+      if (this.isInline || this.isUnavailable) {
         this.close({ immediate: true });
       }
 
       this.trigger.hidden =
         this.isInline ||
+        this.isUnavailable ||
         this.hasAttribute('data-external-trigger');
       this.inline.hidden = !this.isInline;
     }
 
     open(trigger = document.activeElement) {
-      if (!this.dialog?.showModal || this.isInline || this.dialog.open) {
+      if (
+        !this.dialog?.showModal ||
+        this.isInline ||
+        this.isUnavailable ||
+        this.dialog.open
+      ) {
         return false;
       }
 
       this.returnFocus = trigger;
       this.body.append(this.content);
-      this.dialog.showModal();
+      try {
+        this.dialog.showModal();
+      } catch (error) {
+        this.restoreInline();
+        this.returnFocus = null;
+        throw error;
+      }
+
+      if (trigger?.hasAttribute?.('aria-expanded')) {
+        trigger.setAttribute('aria-expanded', 'true');
+      }
 
       return true;
     }
@@ -150,7 +181,11 @@
     }
 
     restoreInline() {
-      if (this.content && this.inline) {
+      if (
+        this.content &&
+        this.inline &&
+        this.content.parentElement !== this.inline
+      ) {
         this.inline.append(this.content);
       }
 
@@ -160,10 +195,18 @@
     }
 
     disconnectedCallback() {
+      this.lifecycle?.abort();
+
       if (this.dialog?.open) this.dialog.close();
 
+      this.dialog?.removeAttribute('data-closing');
+
+      if (this.returnFocus?.hasAttribute?.('aria-expanded')) {
+        this.returnFocus.setAttribute('aria-expanded', 'false');
+      }
+
+      this.returnFocus = null;
       this.restoreInline();
-      this.lifecycle?.abort();
     }
   }
 

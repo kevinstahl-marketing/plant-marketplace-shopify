@@ -9,12 +9,16 @@
     material: Optional material selection or inherit
     close_label: Optional footer dismissal label
     external_trigger: Drawer uses an external opening control
+    side: start or end (default: end)
+    color_scheme: Optional component color scheme
+    mobile_only: Available below the mobile breakpoint
 {% endcomment %}
 
 
 <ui-drawer
   class="ui-drawer"
   {% if responsive %}data-responsive{% endif %}
+  {% if mobile_only %}data-mobile-only{% endif %}
   {% if external_trigger %}data-external-trigger{% endif %}
 >
   <button
@@ -36,7 +40,7 @@
 
   <dialog
     id="{{ id | escape }}"
-    class="ui-drawer__dialog {% render 'overlay-appearance', material: material %}"
+    class="ui-drawer__dialog ui-drawer__dialog--{{ side | default: 'end' }} {% render 'overlay-appearance', material: material, color_scheme: color_scheme %}"
     aria-labelledby="{{ id | escape }}-Title"
     scroll-lock
   >

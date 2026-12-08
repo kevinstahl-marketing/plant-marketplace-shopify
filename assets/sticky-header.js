@@ -87,7 +87,7 @@
       navigation?.contains(document.activeElement) ||
       header?.querySelector('[aria-expanded="true"]') ||
       navigation?.querySelector('details[open]') ||
-      document.querySelector('.category-navigation__drawer.is-open')
+      document.querySelector('#category-mobile-drawer[open]')
     );
   }
 

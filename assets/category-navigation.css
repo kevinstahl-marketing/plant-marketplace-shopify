@@ -42,6 +42,10 @@
   border-bottom: 1px solid var(--color-border);
 }
 
+.category-navigation.glass-surface {
+  border-radius: 0;
+}
+
 .category-navigation:not(.glass-surface) {
   background: var(--nav-surface);
   color: var(--color-text);
@@ -51,10 +55,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: nowrap;
-  gap: clamp(20px, 2.4vw, var(--category-nav-gap, 28px));
+  flex-wrap: wrap;
+  column-gap: var(--category-nav-gap, 28px);
+  row-gap: 0;
   min-height: var(--category-nav-height, 48px);
-  padding: 0 var(--page-gutter, 24px);
+  padding-inline: var(--page-gutter);
   max-width: var(--page-width);
   margin: 0 auto;
 }
@@ -65,7 +70,9 @@
 
 .category-navigation__item {
   position: static;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .category-navigation__trigger,
@@ -76,12 +83,15 @@
   gap: 8px;
   min-height: var(--category-nav-height, 48px);
   color: inherit;
-  font-size: .8rem;
+  font-size: var(--text-sm);
   font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
   letter-spacing: .025em;
   text-decoration: none;
   cursor: pointer;
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .category-navigation__trigger {
@@ -187,12 +197,20 @@
 
 .category-navigation__panel-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(240px, .45fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
   gap: var(--space-12);
   max-width: var(--container-width);
   margin-inline: auto;
   padding-block: var(--space-6);
+}
+
+.category-navigation__panel-inner:has(
+  > .category-navigation__feature
+) {
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(200px, .45fr);
 }
 
 .category-navigation__eyebrow,
@@ -239,6 +257,8 @@
 }
 
 .category-navigation__group-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
   color: inherit;
   font-size: var(--text-base);
   font-weight: 500;
@@ -322,19 +342,14 @@
   line-height: 1.5;
 }
 
-/* Mobile elements must NEVER appear on desktop. */
-.category-navigation__overlay,
-.category-navigation__drawer {
-  display: none;
-}
-
 @media (max-width: 749px) {
   .shopify-section:has(> category-navigation) {
     position: static;
     z-index: auto;
   }
 
-  .category-navigation {
+  .category-navigation,
+  .category-navigation.glass-surface {
     min-height: 0;
     border: 0;
     background: transparent;
@@ -344,71 +359,6 @@
 
   .category-navigation__rail {
     display: none;
-  }
-
-  body > .category-navigation__overlay:not([hidden]) {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: var(--z-overlay);
-    background: color-mix(in srgb, var(--color-foreground) 48%, transparent);
-  }
-
-  body > .category-navigation__drawer {
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: min(88vw, 380px);
-    height: 100dvh;
-    z-index: var(--z-modal);
-    box-shadow: var(--shadow-lg);
-    transform: translateX(-105%);
-    visibility: hidden;
-    pointer-events: none;
-    transition: transform var(--transition-base), visibility var(--transition-base);
-  }
-
-  body > .category-navigation__drawer.is-open {
-    transform: translateX(0);
-    visibility: visible;
-    pointer-events: auto;
-  }
-
-  .category-navigation__drawer-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: var(--space-4) var(--space-6);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .category-navigation__drawer-label {
-    font-family: var(--font-heading);
-    font-size: var(--text-xl);
-    font-weight: 500;
-  }
-
-  .category-navigation__close {
-    display: grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border: 1px solid var(--color-border);
-    border-radius: 50%;
-    background: transparent;
-    color: inherit;
-    font-size: 1.5rem;
-    cursor: pointer;
-  }
-
-  .category-navigation__drawer-body {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding: var(--space-6);
   }
 
   .category-navigation__view[hidden] {
@@ -479,7 +429,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .category-navigation__drawer,
   .category-navigation__chevron {
     transition: none;
   }
@@ -487,8 +436,7 @@
 
 
 /* Architectural glass surfaces: flush edges, not floating cards. */
-.category-navigation__panel.glass-surface,
-body > .category-navigation__drawer.glass-surface {
+.category-navigation__panel.glass-surface {
   border-radius: 0;
 }
 
@@ -496,11 +444,4 @@ body > .category-navigation__drawer.glass-surface {
 .category-navigation__panel.glass-surface {
   border-left: 0;
   border-right: 0;
-}
-
-/* The mobile door meets the viewport edges cleanly. */
-body > .category-navigation__drawer.glass-surface {
-  border-top: 0;
-  border-bottom: 0;
-  border-left: 0;
 }

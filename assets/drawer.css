@@ -15,6 +15,8 @@
   max-width: 100%;
   height: 100dvh;
   max-height: 100dvh;
+  --glass-radius-override: 0px;
+  --overlay-radius: 0px;
   margin: 0;
   padding: 0;
   overflow: hidden;
@@ -87,6 +89,16 @@ ui-drawer[data-external-trigger] > [data-drawer-inline] {
 
 .ui-drawer__dialog:dir(rtl) {
   --drawer-travel: -100%;
+}
+
+.ui-drawer__dialog--start {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  --drawer-travel: -100%;
+}
+
+.ui-drawer__dialog--start:dir(rtl) {
+  --drawer-travel: 100%;
 }
 
 @media (prefers-reduced-motion: no-preference) {

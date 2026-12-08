@@ -53,26 +53,8 @@
     {% endfor %}
   </nav>
 
-  <div class="category-navigation__overlay" data-category-overlay hidden></div>
-
-  <div
-    class="category-navigation__drawer color-{{ section.settings.color_scheme }} glass-surface glass-surface--{{ section.settings.drawer_material | default: 'shelter' }}"
-    id="category-mobile-drawer"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Browse categories"
-    aria-hidden="true"
-    inert
-    tabindex="-1"
-  >
-    <div class="category-navigation__drawer-head">
-      <span class="category-navigation__drawer-label">Explore</span>
-      <button type="button" class="category-navigation__close"
-              data-category-close aria-label="Close navigation">
-        <span aria-hidden="true">×</span>
-      </button>
-    </div>
-
+  {% capture mobile_navigation_content %}
+    <div class="category-navigation__mobile-content">
     <div class="category-navigation__drawer-body">
       <div class="category-navigation__view is-active" data-nav-view="root">
 
@@ -147,7 +129,19 @@
         <a href="{{ routes.account_url }}">My account</a>
       {% endif %}
     </div>
-  </div>
+    </div>
+  {% endcapture %}
+
+  {% render 'drawer',
+    id: 'category-mobile-drawer',
+    title: 'Explore',
+    content: mobile_navigation_content,
+    material: section.settings.drawer_material,
+    color_scheme: section.settings.drawer_color_scheme,
+    side: 'start',
+    external_trigger: true,
+    mobile_only: true
+  %}
 </category-navigation>
 
 {% schema %}
@@ -168,7 +162,7 @@
     {
       "type": "checkbox",
       "id": "show_images",
-      "label": "Show collection images",
+      "label": "Show mega menu collection images",
       "default": true
     },
     {
@@ -207,7 +201,8 @@
           "label": "Shelter"
         }
       ],
-      "default": "default"
+      "default": "default",
+      "visible_if": "{{ section.settings.glass }}"
     },
     {
       "type": "header",
@@ -232,7 +227,7 @@
     {
       "type": "range",
       "id": "nav_height",
-      "label": "Navigation height",
+      "label": "Minimum navigation height",
       "min": 36,
       "max": 80,
       "step": 2,
@@ -247,7 +242,8 @@
       "max": 60,
       "step": 4,
       "unit": "px",
-      "default": 28
+      "default": 28,
+      "info": "Horizontal spacing between desktop categories."
     },
     {
       "type": "select",
@@ -280,6 +276,12 @@
         }
       ],
       "default": "shelter"
+    },
+    {
+      "type": "color_scheme",
+      "id": "drawer_color_scheme",
+      "label": "Mobile drawer color scheme",
+      "default": "scheme-1"
     },
     {
       "type": "select",
