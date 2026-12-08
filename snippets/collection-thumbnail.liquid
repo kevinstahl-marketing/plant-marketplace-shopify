@@ -1,0 +1,34 @@
+{% comment %}
+  Decorative thumbnail for a collection navigation link.
+
+  Accepts:
+    link: Shopify navigation link
+    collection_resource: Optional explicit collection object
+{% endcomment %}
+
+{%- liquid
+  assign thumbnail_collection = collection_resource
+
+  if link.type == 'collection_link'
+    assign thumbnail_collection = link.object
+  endif
+
+  assign thumbnail = thumbnail_collection.image
+
+  if thumbnail == blank
+    assign thumbnail = thumbnail_collection.featured_image
+  endif
+-%}
+
+{%- if thumbnail != blank -%}
+  {{
+    thumbnail
+    | image_url: width: 120
+    | image_tag:
+      class: 'collection-thumbnail',
+      widths: '40, 80, 120',
+      sizes: '40px',
+      loading: 'lazy',
+      alt: ''
+  }}
+{%- endif -%}

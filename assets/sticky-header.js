@@ -86,7 +86,7 @@
       header?.contains(document.activeElement) ||
       navigation?.contains(document.activeElement) ||
       header?.querySelector('[aria-expanded="true"]') ||
-      navigation?.querySelector('details[open]') ||
+      navigation?.querySelector('[data-category-panel][aria-expanded="true"]') ||
       document.querySelector('#category-mobile-drawer[open]')
     );
   }

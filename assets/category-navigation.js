@@ -11,7 +11,14 @@ if (!customElements.get('category-navigation')) {
       const { signal } = this.lifecycle;
 
       this.drawer = this.querySelector('ui-drawer');
-      this.items = [...this.querySelectorAll('.category-navigation__item')];
+      this.triggers = [...this.querySelectorAll('[data-category-panel]')];
+      this.panels = [...this.querySelectorAll('[data-category-panel-content]')];
+
+      this.rail = this.querySelector('[data-category-rail]');
+      this.prev = this.querySelector('[data-category-prev]');
+      this.next = this.querySelector('[data-category-next]');
+
+      this.initializeRail(signal);
 
       document.addEventListener('click', event => {
         const trigger = event.target.closest('[data-category-open]');
@@ -29,6 +36,13 @@ if (!customElements.get('category-navigation')) {
       }, { signal });
 
       this.addEventListener('click', event => {
+        const trigger = event.target.closest('[data-category-panel]');
+
+        if (trigger) {
+          this.toggleDesktopPanel(trigger);
+          return;
+        }
+
         const desktop = event.target.closest('[data-desktop-next]');
 
         if (desktop) {
@@ -59,22 +73,92 @@ if (!customElements.get('category-navigation')) {
         }
       }, { signal });
 
-      this.items.forEach(item => {
-        item.addEventListener('toggle', () => {
-          if (!item.open) {
-            this.resetDesktopView(item);
-            return;
-          }
+      const desktop = window.matchMedia('(min-width: 750px)');
 
-          this.items.forEach(other => {
-            if (other !== item) other.open = false;
-          });
-        }, { signal });
-      });
+      desktop.addEventListener('change', () => {
+        this.closeDesktopMenus();
+        this.updateRail?.();
+      }, { signal });
     }
 
     disconnectedCallback() {
       this.lifecycle?.abort();
+      this.railObserver?.disconnect();
+    }
+
+    initializeRail(signal) {
+      if (!this.rail || !this.prev || !this.next) return;
+
+      const update = () => {
+        const shell = this.rail.parentElement;
+
+        // Measure overflow against available shell space,
+        // excluding any currently visible arrow controls.
+        const style = getComputedStyle(shell);
+        const available = shell.clientWidth
+          - parseFloat(style.paddingLeft)
+          - parseFloat(style.paddingRight);
+
+        const overflow = this.rail.scrollWidth > available + 2;
+
+        this.prev.hidden = !overflow;
+        this.next.hidden = !overflow;
+
+        const actualMax = Math.max(
+          0,
+          this.rail.scrollWidth - this.rail.clientWidth
+        );
+
+        const position = Math.abs(this.rail.scrollLeft);
+
+        this.prev.disabled = position <= 2;
+        this.next.disabled = position >= actualMax - 2;
+      };
+
+      const move = direction => {
+        const rtl = getComputedStyle(this.rail).direction === 'rtl';
+
+        this.rail.scrollBy({
+          left: direction * (rtl ? -1 : 1) * this.rail.clientWidth * .65,
+          behavior: window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+          ).matches ? 'auto' : 'smooth'
+        });
+      };
+
+      this.prev.addEventListener('click', () => move(-1), { signal });
+      this.next.addEventListener('click', () => move(1), { signal });
+
+      this.rail.addEventListener('scroll', update, {
+        passive: true,
+        signal
+      });
+
+      this.railObserver?.disconnect();
+      this.railObserver = new ResizeObserver(update);
+      this.railObserver.observe(this.rail);
+      this.railObserver.observe(this.rail.parentElement);
+
+      this.updateRail = update;
+      update();
+    }
+
+    toggleDesktopPanel(trigger) {
+      const wasOpen = trigger.getAttribute('aria-expanded') === 'true';
+      const name = trigger.dataset.categoryPanel;
+
+      this.closeDesktopMenus();
+
+      if (wasOpen) return;
+
+      const panel = this.panels.find(
+        item => item.dataset.categoryPanelContent === name
+      );
+
+      if (!panel) return;
+
+      trigger.setAttribute('aria-expanded', 'true');
+      panel.hidden = false;
     }
 
     showDesktopView(panel, name) {
@@ -122,8 +206,8 @@ if (!customElements.get('category-navigation')) {
       });
     }
 
-    resetDesktopView(item) {
-      const views = [...item.querySelectorAll('[data-desktop-view]')];
+    resetDesktopView(panel) {
+      const views = [...panel.querySelectorAll('[data-desktop-view]')];
 
       views.forEach((view, index) => {
         view.getAnimations({ subtree: true }).forEach(animation => {
@@ -137,9 +221,13 @@ if (!customElements.get('category-navigation')) {
     }
 
     closeDesktopMenus() {
-      this.items?.forEach(item => {
-        item.open = false;
-        this.resetDesktopView(item);
+      this.triggers?.forEach(trigger => {
+        trigger.setAttribute('aria-expanded', 'false');
+      });
+
+      this.panels?.forEach(panel => {
+        panel.hidden = true;
+        this.resetDesktopView(panel);
       });
     }
 

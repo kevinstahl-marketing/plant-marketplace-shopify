@@ -6,52 +6,108 @@
   style="
     --category-nav-height: {{ section.settings.nav_height }}px;
     --category-nav-gap: {{ section.settings.item_gap }}px;
+    --collection-thumbnail-size: {{ section.settings.thumbnail_size }}px;
   "
 >
-  <nav class="category-navigation__rail" aria-label="Shop categories">
+  {% if section.settings.menu.links.size > 0 %}
+    <div class="category-navigation__rail-shell">
+      <button
+        type="button"
+        class="category-navigation__scroll"
+        data-category-prev
+        aria-label="Previous categories"
+        hidden
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="m15 6-6 6 6 6"/>
+        </svg>
+      </button>
+
+      <nav class="category-navigation__rail"
+           data-category-rail
+           aria-label="Shop categories">
+        {% for link in section.settings.menu.links %}
+          {% capture category_label %}
+            {% if section.settings.show_thumbnails %}
+              {% render 'collection-thumbnail', link: link %}
+            {% endif %}
+            <span>{{ link.title | escape }}</span>
+          {% endcapture %}
+
+          {% if link.links.size > 0 %}
+            <button
+              type="button"
+              class="category-navigation__trigger"
+              data-category-panel="category-{{ forloop.index }}"
+              aria-expanded="false"
+              aria-controls="{{ section.id }}-category-{{ forloop.index }}"
+            >
+              {{ category_label }}
+              <span class="category-navigation__chevron"
+                    aria-hidden="true"></span>
+            </button>
+          {% else %}
+            <a class="category-navigation__link"
+               href="{{ link.url }}"
+               {% if link.current %}aria-current="page"{% endif %}>
+              {{ category_label }}
+            </a>
+          {% endif %}
+        {% endfor %}
+      </nav>
+
+      <button
+        type="button"
+        class="category-navigation__scroll"
+        data-category-next
+        aria-label="Next categories"
+        hidden
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="m9 6 6 6-6 6"/>
+        </svg>
+      </button>
+    </div>
+
     {% for link in section.settings.menu.links %}
       {% if link.links.size > 0 %}
-        <details class="category-navigation__item">
-          <summary class="category-navigation__trigger">
-            <span>{{ link.title | escape }}</span>
-            <span class="category-navigation__chevron" aria-hidden="true">⌄</span>
-          </summary>
+        {% assign root_id = 'category-' | append: forloop.index %}
 
-          <div class="category-navigation__panel glass-surface glass-surface--{{ section.settings.dropdown_material | default: 'shelter' }}">
-            {% assign root_id = 'category-' | append: forloop.index %}
+        <div
+          id="{{ section.id }}-{{ root_id }}"
+          class="category-navigation__panel glass-surface glass-surface--{{ section.settings.dropdown_material | default: 'shelter' }}"
+          data-category-panel-content="{{ root_id }}"
+          hidden
+        >
+          {% render 'category-navigation-view',
+            item: link,
+            view_id: root_id,
+            level: 0,
+            active: true,
+            show_images: section.settings.show_images
+          %}
 
-            {% render 'category-navigation-view',
-              item: link,
-              view_id: root_id,
-              level: 0,
-              active: true,
-              show_images: section.settings.show_images
-            %}
+          {% for child in link.links %}
+            {% if child.links.size > 0 %}
+              {% assign child_id = root_id | append: '-' | append: forloop.index %}
 
-            {% for child in link.links %}
-              {% if child.links.size > 0 %}
-                {% assign child_id = root_id | append: '-' | append: forloop.index %}
-
-                {% render 'category-navigation-view',
-                  item: child,
-                  view_id: child_id,
-                  level: 1,
-                  active: false,
-                  parent_id: root_id,
-                  parent_title: link.title,
-                  show_images: section.settings.show_images
-                %}
-              {% endif %}
-            {% endfor %}
-          </div>
-        </details>
-      {% else %}
-        <a class="category-navigation__link" href="{{ link.url }}">
-          {{ link.title | escape }}
-        </a>
+              {% render 'category-navigation-view',
+                item: child,
+                view_id: child_id,
+                level: 1,
+                active: false,
+                parent_id: root_id,
+                parent_title: link.title,
+                show_images: section.settings.show_images
+              %}
+            {% endif %}
+          {% endfor %}
+        </div>
       {% endif %}
     {% endfor %}
-  </nav>
+  {% endif %}
 
   {% capture mobile_navigation_content %}
     <div class="category-navigation__mobile-content">
@@ -314,6 +370,23 @@
         }
       ],
       "default": "shelter"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_thumbnails",
+      "label": "Show category thumbnails",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_size",
+      "label": "Category thumbnail size",
+      "min": 20,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 28,
+      "visible_if": "{{ section.settings.show_thumbnails }}"
     }
   ]
 }
