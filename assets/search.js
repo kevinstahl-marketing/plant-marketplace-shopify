@@ -27,6 +27,19 @@ if (!customElements.get('site-search')) {
 
       const options = { signal: this.listeners.signal };
 
+      if (this.input.dataset.mobilePlaceholder) {
+        const mobile = window.matchMedia('(max-width: 749px)');
+
+        const syncPlaceholder = () => {
+          this.input.placeholder = mobile.matches
+            ? this.input.dataset.mobilePlaceholder
+            : this.input.dataset.desktopPlaceholder;
+        };
+
+        syncPlaceholder();
+        mobile.addEventListener('change', syncPlaceholder, options);
+      }
+
       this.input.addEventListener('input', () => this.onInput(), options);
       this.input.addEventListener('keydown', event => this.onKeydown(event), options);
 

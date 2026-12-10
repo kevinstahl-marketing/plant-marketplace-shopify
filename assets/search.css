@@ -57,7 +57,7 @@
   outline: 0;
   background: transparent;
   color: inherit;
-  font-size: .92rem;
+  font-size: var(--search-input-size, .92rem);
   line-height: 1.4;
 }
 
@@ -221,4 +221,41 @@
   .site-search * {
     transition: none !important;
   }
+}
+
+/* Responsive reusable search blocks. */
+@media (max-width: 749px) {
+  .site-search--block {
+    --search-input-size: var(--search-mobile-input-size, 16px);
+  }
+
+  .site-search--block .site-search__field {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  .site-search--block .site-search__submit {
+    padding-inline: 10px;
+  }
+}
+
+/* Predictive search participates in the global dropdown layer.
+   Elevate containing layout contexts only while results are open. */
+
+.theme-search:has(.site-search__input[aria-expanded="true"]),
+.theme-group:has(.site-search__input[aria-expanded="true"]) {
+  position: relative;
+  z-index: var(--z-dropdown);
+}
+
+.site-main .shopify-section:has(
+  .site-search__input[aria-expanded="true"]
+) {
+  position: relative;
+  z-index: calc(var(--z-header) - 1);
+}
+
+.discovery-hero:has(.site-search__input[aria-expanded="true"]) {
+  position: relative;
+  z-index: 1;
 }

@@ -70,6 +70,10 @@
         type="search"
         name="q"
         placeholder="{{ search_placeholder | escape }}"
+        {% if mobile_placeholder != blank %}
+          data-desktop-placeholder="{{ search_placeholder | escape }}"
+          data-mobile-placeholder="{{ mobile_placeholder | escape }}"
+        {% endif %}
         autocomplete="off"
         spellcheck="false"
         role="combobox"

@@ -2,6 +2,8 @@
   class="theme-search theme-block"
   style="
       --theme-search-width: {{ block.settings.width }}px;
+    --search-input-size: {{ block.settings.font_size | default: 16 }}px;
+    --search-mobile-input-size: {{ block.settings.mobile_font_size | default: 16 }}px;
 
     --block-width: {{ block.settings.block_width | default: '100%' }};
     --block-position: {{ block.settings.block_position | default: 'auto' }};
@@ -14,6 +16,7 @@
     context: 'block',
     instance_id: block.id,
     placeholder: block.settings.placeholder,
+    mobile_placeholder: block.settings.mobile_placeholder,
     show_button: block.settings.show_button,
     glass: block.settings.glass
   %}
@@ -36,6 +39,32 @@
       "id": "placeholder",
       "label": "Placeholder",
       "default": "Search plants, seeds, cultivars..."
+    },
+    {
+      "type": "text",
+      "id": "mobile_placeholder",
+      "label": "Mobile placeholder",
+      "default": "Find your next plant..."
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Desktop input font size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_font_size",
+      "label": "Mobile input font size",
+      "min": 16,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
     },
     {
       "type": "checkbox",
