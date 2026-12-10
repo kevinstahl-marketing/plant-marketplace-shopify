@@ -9,7 +9,9 @@
  */
 {
   "current": {
+    "overlay_material": "mist",
     "search_dropdown_material": "shelter",
+    "cart_drawer_material": "inherit",
     "sections": {
       "cart-drawer": {
         "type": "cart-drawer",

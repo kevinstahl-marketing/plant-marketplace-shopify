@@ -11,584 +11,320 @@
   "sections": {
     "main": {
       "type": "discovery-hero",
-      "settings": {},
       "blocks": {
         "hero_group": {
           "type": "group",
           "settings": {
             "direction": "column",
             "alignment": "stretch",
-            "justify": "flex-start",
-            "width": 100,
-            "gap": 20,
-            "radius": 24,
-            "material": "cloudlight",
+            "justify": "center",
             "wrap": "nowrap",
-            "max_width": 1200,
+            "gap": 20,
+            "width_mode": "fill",
+            "width": 100,
+            "max_width": 740,
             "min_height": 0,
-            "padding_x": 48,
-            "padding_y": 48,
+            "padding_x": 40,
+            "padding_y": 40,
+            "mobile_direction": "column",
+            "mobile_alignment": "stretch",
+            "mobile_wrap": "wrap",
+            "mobile_width": 100,
+            "mobile_width_mode": "fill",
+            "mobile_justify": "flex-start",
             "mobile_gap": 16,
             "mobile_padding_x": 20,
-            "mobile_padding_y": 24
+            "mobile_padding_y": 24,
+            "radius": 24,
+            "material": "mist",
+            "custom_glass": false,
+            "opacity": 85,
+            "blur": 16
           },
           "blocks": {
+            "category_chip_QdfnzX": {
+              "type": "category-chip",
+              "name": "Category Chip",
+              "settings": {
+                "collection": "",
+                "label": "",
+                "link": "",
+                "style": "image",
+                "image_size": 36,
+                "radius": 48,
+                "show_arrow": false
+              },
+              "blocks": {}
+            },
+            "category_chip_TARF6P": {
+              "type": "category-chip",
+              "name": "Category Chip",
+              "settings": {
+                "collection": "",
+                "label": "",
+                "link": "",
+                "style": "image",
+                "image_size": 36,
+                "radius": 48,
+                "show_arrow": false
+              },
+              "blocks": {}
+            },
+            "eyebrow_aRkHcE": {
+              "type": "eyebrow",
+              "name": "Eyebrow",
+              "settings": {
+                "text": "For the Curious Grower",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
             "hero_heading": {
               "type": "heading",
               "settings": {
                 "heading": "Find your next obsession.",
                 "level": "h1",
-                "size": 80,
+                "size": 50,
                 "weight": "500",
-                "alignment": "left"
-              }
+                "alignment": "left",
+                "block_width": "100%",
+                "block_position": "auto",
+                "mobile_block_width": "100%",
+                "mobile_block_position": "auto",
+                "max_width": 1200
+              },
+              "blocks": {}
             },
             "hero_text": {
               "type": "text",
               "settings": {
-                "text": "<p>Discover extraordinary plants, tropical fruit trees, rare seeds, and everything you need to grow something remarkable.</p>",
+                "text": "<p>Discover rare plants, tropical fruit trees, extraordinary seeds, and everything worth growing.</p>",
                 "size": 18,
-                "alignment": "left"
-              }
+                "alignment": "left",
+                "block_width": "100%",
+                "block_position": "auto",
+                "mobile_block_width": "100%",
+                "mobile_block_position": "auto",
+                "max_width": 1200
+              },
+              "blocks": {}
             },
             "hero_search": {
               "type": "search",
               "settings": {
                 "placeholder": "Search plants, seeds, cultivars...",
-                "show_button": true,
+                "show_button": false,
                 "width": 600,
-                "glass": "default"
-              }
+                "glass": "default",
+                "block_width": "100%",
+                "block_position": "auto",
+                "mobile_block_width": "100%",
+                "mobile_block_position": "auto"
+              },
+              "blocks": {}
             },
             "hero_button": {
               "type": "button",
               "settings": {
-                "label": "Shop all plants & seeds",
-                "style": "link"
-              }
+                "label": "Explore the marketplace",
+                "link": "shopify://collections",
+                "style": "primary",
+                "block_width": "fit-content",
+                "block_position": "center",
+                "mobile_block_width": "100%",
+                "mobile_block_position": "auto"
+              },
+              "blocks": {}
+            },
+            "group_HjJt4k": {
+              "type": "group",
+              "name": "Group",
+              "settings": {
+                "direction": "row",
+                "alignment": "flex-start",
+                "justify": "flex-start",
+                "wrap": "wrap",
+                "gap": 0,
+                "width_mode": "fill",
+                "width": 100,
+                "max_width": 1500,
+                "min_height": 0,
+                "padding_x": 0,
+                "padding_y": 0,
+                "mobile_direction": "row",
+                "mobile_alignment": "center",
+                "mobile_wrap": "wrap",
+                "mobile_width": 100,
+                "mobile_width_mode": "fit",
+                "mobile_justify": "flex-start",
+                "mobile_gap": 0,
+                "mobile_padding_x": 0,
+                "mobile_padding_y": 12,
+                "radius": 12,
+                "material": "none",
+                "custom_glass": false,
+                "opacity": 85,
+                "blur": 16
+              },
+              "blocks": {
+                "category_chip_MnwM4d": {
+                  "type": "category-chip",
+                  "name": "Category Chip",
+                  "settings": {
+                    "collection": "edible-plants",
+                    "label": "Edible",
+                    "link": "",
+                    "style": "image",
+                    "image_size": 36,
+                    "radius": 48,
+                    "show_arrow": true
+                  },
+                  "blocks": {}
+                },
+                "category_chip_QdVYTp": {
+                  "type": "category-chip",
+                  "name": "Category Chip",
+                  "settings": {
+                    "collection": "native-plants",
+                    "label": "Native",
+                    "link": "",
+                    "style": "image",
+                    "image_size": 36,
+                    "radius": 48,
+                    "show_arrow": true
+                  },
+                  "blocks": {}
+                },
+                "category_chip_3TAf3J": {
+                  "type": "category-chip",
+                  "name": "Category Chip",
+                  "settings": {
+                    "collection": "native-plants",
+                    "label": "Native",
+                    "link": "",
+                    "style": "image",
+                    "image_size": 36,
+                    "radius": 48,
+                    "show_arrow": true
+                  },
+                  "blocks": {}
+                },
+                "category_chip_zMcYLm": {
+                  "type": "category-chip",
+                  "name": "Category Chip",
+                  "settings": {
+                    "collection": "plant-care-supplies",
+                    "label": "Supplies",
+                    "link": "",
+                    "style": "image",
+                    "image_size": 36,
+                    "radius": 48,
+                    "show_arrow": true
+                  },
+                  "blocks": {}
+                },
+                "category_chip_PVg9qE": {
+                  "type": "category-chip",
+                  "name": "Category Chip",
+                  "settings": {
+                    "collection": "seeds-cuttings",
+                    "label": "Seeds/Cuttings",
+                    "link": "",
+                    "style": "image",
+                    "image_size": 36,
+                    "radius": 48,
+                    "show_arrow": true
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "category_chip_MnwM4d",
+                "category_chip_QdVYTp",
+                "category_chip_3TAf3J",
+                "category_chip_zMcYLm",
+                "category_chip_PVg9qE"
+              ]
             }
           },
           "block_order": [
+            "category_chip_QdfnzX",
+            "category_chip_TARF6P",
+            "eyebrow_aRkHcE",
             "hero_heading",
             "hero_text",
             "hero_search",
-            "hero_button"
+            "hero_button",
+            "group_HjJt4k"
           ]
         }
       },
       "block_order": [
         "hero_group"
-      ]
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "image": "shopify://shop_images/BrownSugarSapodilla_1.png",
+        "image_caption": "A WORLD WORTH GROWING",
+        "image_position": "center",
+        "hero_height": 680,
+        "hero_layout": "immersive",
+        "hero_overlay": 0,
+        "content_alignment": "center",
+        "content_width": 740,
+        "mobile_height": 600,
+        "mobile_image_position": "center",
+        "show_image_caption": true,
+        "mobile_content_alignment": "center"
+      }
     },
     "featured_collections": {
       "type": "featured-collections",
       "settings": {
-        "eyebrow": "01 / DISCOVERY",
+        "color_scheme": "",
+        "use_heading_color_scheme": false,
+        "heading_color_scheme": "",
+        "use_card_color_scheme": false,
+        "card_color_scheme": "",
+        "heading_alignment": "left",
+        "eyebrow": "EXPLORE THE GREENHOUSE",
         "heading": "Find your kind of green.",
-        "description": "<p>Explore the world of growing, one collection at a time.</p>",
-        "button_label": "Explore all collections",
-        "button_link": "/collections"
-      }
-    },
-    "fresh_arrivals": {
-      "type": "featured-products",
-      "settings": {
-        "eyebrow": "FRESH FROM THE GREENHOUSE",
-        "heading": "Something new to grow.",
-        "description": "<p>Explore our latest plants and growing essentials.</p>",
-        "product_limit": 8,
-        "columns": 4,
-        "mobile_columns": "2",
+        "description": "<p>From rare tropicals to the seeds of your next adventure.</p>",
+        "button_label": "Explore all",
+        "button_link": "",
         "desktop_layout": "grid",
         "mobile_layout": "carousel",
-        "card_presentation": "shop",
-        "show_vendor": true,
-        "show_view_all": true,
-        "product_source": "collection",
-        "mobile_visible": "2",
-        "card_appearance": "editorial",
-        "image_ratio": "portrait",
-        "title_lines": "2",
-        "gap": 20
-      },
-      "disabled": true
-    },
-    "personality_intro": {
-      "type": "composition",
-      "disabled": true,
-      "settings": {
-        "content_width": "standard",
-        "spacing": 48,
-        "block_gap": 12,
-        "block_alignment": "center"
-      },
-      "blocks": {
-        "chapter_eyebrow": {
-          "type": "eyebrow",
-          "settings": {
-            "text": "02 / PERSONALITY",
-            "alignment": "center"
-          }
-        },
-        "chapter_heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "There's more to every leaf.",
-            "level": "h2",
-            "size": 48,
-            "weight": "500",
-            "alignment": "center"
-          }
-        },
-        "chapter_description": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Discover the stories, curiosities and adventures behind the extraordinary world of plants.</p>",
-            "size": 18,
-            "alignment": "center"
-          }
-        }
-      },
-      "block_order": [
-        "chapter_eyebrow",
-        "chapter_heading",
-        "chapter_description"
-      ]
-    },
-    "botanical_spotlight": {
-      "type": "composition",
-      "settings": {
-        "content_width": "default",
-        "spacing": 80,
-        "block_gap": 24,
-        "block_alignment": "stretch"
-      },
-      "blocks": {
-        "spotlight_layout": {
-          "type": "group",
-          "settings": {
-            "direction": "row",
-            "alignment": "center",
-            "justify": "flex-start",
-            "gap": 32,
-            "padding_x": 0,
-            "padding_y": 0,
-            "mobile_direction": "column",
-            "mobile_padding_x": 0,
-            "mobile_padding_y": 0,
-            "mobile_gap": 16,
-            "material": "none",
-            "max_width": 1500
-          },
-          "blocks": {
-            "spotlight_media": {
-              "type": "group",
-              "settings": {
-                "direction": "column",
-                "alignment": "stretch",
-                "justify": "flex-start",
-                "gap": 16,
-                "padding_x": 0,
-                "padding_y": 0,
-                "mobile_direction": "column",
-                "mobile_padding_x": 0,
-                "mobile_padding_y": 0,
-                "mobile_gap": 16,
-                "material": "none",
-                "width": 50
-              },
-              "blocks": {
-                "image": {
-                  "type": "image",
-                  "settings": {
-                    "ratio": "0.8",
-                    "radius": 16
-                  }
-                }
-              },
-              "block_order": [
-                "image"
-              ]
-            },
-            "spotlight_copy": {
-              "type": "group",
-              "settings": {
-                "direction": "column",
-                "alignment": "stretch",
-                "justify": "center",
-                "gap": 20,
-                "padding_x": 0,
-                "padding_y": 0,
-                "mobile_direction": "column",
-                "mobile_padding_x": 0,
-                "mobile_padding_y": 0,
-                "mobile_gap": 16,
-                "material": "none",
-                "width": 50
-              },
-              "blocks": {
-                "eyebrow": {
-                  "type": "eyebrow",
-                  "settings": {
-                    "text": "BOTANICAL SPOTLIGHT",
-                    "alignment": "left"
-                  }
-                },
-                "heading": {
-                  "type": "heading",
-                  "settings": {
-                    "heading": "Every plant has a story.",
-                    "level": "h2",
-                    "size": 48,
-                    "weight": "500",
-                    "alignment": "left"
-                  }
-                },
-                "description": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Explore the extraordinary diversity of plants, from tropical foliage to unusual fruit trees and remarkable cultivars.</p>",
-                    "size": 17,
-                    "alignment": "left"
-                  }
-                },
-                "action": {
-                  "type": "button",
-                  "settings": {
-                    "label": "Explore the collection",
-                    "style": "secondary",
-                    "link": "/collections/all"
-                  }
-                }
-              },
-              "block_order": [
-                "eyebrow",
-                "heading",
-                "description",
-                "action"
-              ]
-            }
-          },
-          "block_order": [
-            "spotlight_media",
-            "spotlight_copy"
-          ]
-        }
-      },
-      "block_order": [
-        "spotlight_layout"
-      ],
-      "disabled": true
-    },
-    "growing_adventures": {
-      "type": "featured-collections",
-      "settings": {
-        "eyebrow": "GROW YOUR OWN WAY",
-        "heading": "What inspires you to grow?",
-        "description": "<p>Find collections that match your curiosity, your space, and your growing ambitions.</p>",
-        "columns": 3,
-        "desktop_layout": "grid",
-        "mobile_layout": "carousel",
-        "card_appearance": "cinematic",
-        "image_ratio": "1.4",
-        "show_count": false,
-        "button_label": "Explore collections",
-        "button_link": "/collections",
+        "mobile_columns": "1",
         "mobile_visible": "1",
-        "card_radius": 20,
-        "overlay_darkness": 65,
-        "card_vignette": "soft"
-      },
-      "disabled": true
-    },
-    "field_journal": {
-      "type": "featured-articles",
-      "settings": {
-        "eyebrow": "THE FIELD JOURNAL",
-        "heading": "A little deeper into the green.",
-        "description": "<p>Growing guides, botanical discoveries, and stories worth sharing.</p>",
-        "article_limit": 3,
+        "desktop_peek": 40,
+        "mobile_peek": 50,
+        "show_arrows": true,
+        "arrow_style": "outline",
+        "arrow_shape": "circle",
+        "arrow_size": "medium",
+        "arrow_placement": "above",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "full_width": false,
         "columns": 3,
-        "tablet_columns": 2,
-        "mobile_columns": 1,
-        "show_view_all": true,
-        "use_global_card_settings": false,
-        "show_image": true,
-        "show_date": false,
-        "show_author": false,
-        "show_excerpt": true,
-        "show_tag": true,
+        "gap": 24,
+        "image_ratio": "0.8",
+        "collection_source": "manual",
+        "collections": [],
+        "show_count": true,
         "glass": false,
-        "image_ratio": "1.5"
-      },
-      "disabled": true
-    },
-    "community_intro": {
-      "type": "composition",
-      "disabled": true,
-      "settings": {
-        "content_width": "standard",
-        "spacing": 48,
-        "block_gap": 12,
-        "block_alignment": "center"
-      },
-      "blocks": {
-        "chapter_eyebrow": {
-          "type": "eyebrow",
-          "settings": {
-            "text": "03 / COMMUNITY",
-            "alignment": "center"
-          }
-        },
-        "chapter_heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Good things grow together.",
-            "level": "h2",
-            "size": 48,
-            "weight": "500",
-            "alignment": "center"
-          }
-        },
-        "chapter_description": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Meet the growers, collectors and curious people who share a love for growing.</p>",
-            "size": 18,
-            "alignment": "center"
-          }
-        }
-      },
-      "block_order": [
-        "chapter_eyebrow",
-        "chapter_heading",
-        "chapter_description"
-      ]
-    },
-    "collectors_corner": {
-      "type": "featured-products",
-      "settings": {
-        "eyebrow": "RARE FINDS",
-        "heading": "The collector's corner.",
-        "description": "<p>For the curious, the enthusiasts, and those always searching for something different.</p>",
-        "product_limit": 8,
-        "columns": 4,
-        "mobile_columns": "2",
-        "desktop_layout": "carousel",
-        "mobile_layout": "carousel",
-        "card_presentation": "discover",
-        "show_vendor": true,
-        "show_view_all": true,
-        "product_source": "manual",
-        "mobile_visible": "1",
+        "glass_material": "default",
         "card_appearance": "editorial",
-        "description_lines": "3",
-        "title_lines": "2",
-        "image_ratio": "portrait",
-        "gap": 24
-      },
-      "disabled": true
-    },
-    "grower_stories": {
-      "type": "composition",
-      "settings": {
-        "content_width": "default",
-        "spacing": 80,
-        "block_gap": 24,
-        "block_alignment": "stretch"
-      },
-      "blocks": {
-        "grower_layout": {
-          "type": "group",
-          "settings": {
-            "direction": "row",
-            "alignment": "center",
-            "justify": "flex-start",
-            "gap": 32,
-            "padding_x": 0,
-            "padding_y": 0,
-            "mobile_direction": "column",
-            "mobile_padding_x": 0,
-            "mobile_padding_y": 0,
-            "mobile_gap": 16,
-            "material": "none",
-            "max_width": 1500
-          },
-          "blocks": {
-            "grower_copy": {
-              "type": "group",
-              "settings": {
-                "direction": "column",
-                "alignment": "stretch",
-                "justify": "center",
-                "gap": 20,
-                "padding_x": 0,
-                "padding_y": 0,
-                "mobile_direction": "column",
-                "mobile_padding_x": 0,
-                "mobile_padding_y": 0,
-                "mobile_gap": 16,
-                "material": "none",
-                "width": 50
-              },
-              "blocks": {
-                "eyebrow": {
-                  "type": "eyebrow",
-                  "settings": {
-                    "text": "BEHIND THE LEAVES",
-                    "alignment": "left"
-                  }
-                },
-                "heading": {
-                  "type": "heading",
-                  "settings": {
-                    "heading": "Meet the people who grow.",
-                    "level": "h2",
-                    "size": 48,
-                    "weight": "500",
-                    "alignment": "left"
-                  }
-                },
-                "description": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>A marketplace for people who love plants, the stories behind them, and the joy of growing.</p>",
-                    "size": 17,
-                    "alignment": "left"
-                  }
-                }
-              },
-              "block_order": [
-                "eyebrow",
-                "heading",
-                "description"
-              ]
-            },
-            "grower_media": {
-              "type": "group",
-              "settings": {
-                "direction": "column",
-                "alignment": "stretch",
-                "justify": "flex-start",
-                "gap": 16,
-                "padding_x": 0,
-                "padding_y": 0,
-                "mobile_direction": "column",
-                "mobile_padding_x": 0,
-                "mobile_padding_y": 0,
-                "mobile_gap": 16,
-                "material": "none",
-                "width": 50
-              },
-              "blocks": {
-                "image": {
-                  "type": "image",
-                  "settings": {
-                    "ratio": "1.5",
-                    "radius": 16
-                  }
-                }
-              },
-              "block_order": [
-                "image"
-              ]
-            }
-          },
-          "block_order": [
-            "grower_copy",
-            "grower_media"
-          ]
-        }
-      },
-      "block_order": [
-        "grower_layout"
-      ],
-      "disabled": true
-    },
-    "join_greenhouse": {
-      "type": "composition",
-      "settings": {
-        "content_width": "wide",
-        "spacing": 80,
-        "block_gap": 24,
-        "block_alignment": "center"
-      },
-      "blocks": {
-        "community_group": {
-          "type": "group",
-          "settings": {
-            "direction": "column",
-            "alignment": "center",
-            "justify": "flex-start",
-            "gap": 20,
-            "padding_x": 32,
-            "padding_y": 48,
-            "mobile_direction": "column",
-            "mobile_padding_x": 20,
-            "mobile_padding_y": 32,
-            "mobile_gap": 16,
-            "material": "cloudlight",
-            "max_width": 1200,
-            "radius": 24
-          },
-          "blocks": {
-            "eyebrow": {
-              "type": "eyebrow",
-              "settings": {
-                "text": "GROW SOMETHING TOGETHER",
-                "alignment": "center"
-              }
-            },
-            "heading": {
-              "type": "heading",
-              "settings": {
-                "heading": "Stay rooted.",
-                "level": "h2",
-                "size": 48,
-                "weight": "500",
-                "alignment": "center"
-              }
-            },
-            "description": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Discover new plants, fresh arrivals, growing inspiration, and stories from our community.</p>",
-                "size": 18,
-                "alignment": "center"
-              }
-            },
-            "newsletter": {
-              "type": "newsletter",
-              "settings": {
-                "alignment": "center",
-                "max_width": 480
-              }
-            }
-          },
-          "block_order": [
-            "eyebrow",
-            "heading",
-            "description",
-            "newsletter"
-          ]
-        }
-      },
-      "block_order": [
-        "community_group"
-      ]
+        "overlay_darkness": 65,
+        "overlay_alignment": "left",
+        "card_radius": 16,
+        "card_vignette": "soft",
+        "image_zoom": true
+      }
     }
   },
   "order": [
     "main",
-    "featured_collections",
-    "fresh_arrivals",
-    "personality_intro",
-    "botanical_spotlight",
-    "growing_adventures",
-    "field_journal",
-    "community_intro",
-    "collectors_corner",
-    "grower_stories",
-    "join_greenhouse"
+    "featured_collections"
   ]
 }
