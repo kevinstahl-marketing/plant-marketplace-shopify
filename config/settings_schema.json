@@ -262,11 +262,11 @@
         "options": [
           {
             "value": "clear",
-            "label": "Clear canopy"
+            "label": "Clear"
           },
           {
             "value": "mist",
-            "label": "Morning mist"
+            "label": "Mist"
           },
           {
             "value": "cloudlight",
@@ -274,7 +274,11 @@
           },
           {
             "value": "canopy",
-            "label": "Deep canopy"
+            "label": "Canopy"
+          },
+          {
+            "value": "shelter",
+            "label": "Shelter"
           }
         ],
         "default": "mist"
@@ -289,12 +293,12 @@
       },
       {
         "type": "header",
-        "content": "Clear canopy"
+        "content": "Clear"
       },
       {
         "type": "range",
         "id": "glass_clear_opacity",
-        "label": "Clear canopy opacity",
+        "label": "Clear opacity",
         "min": 0,
         "max": 100,
         "step": 1,
@@ -304,7 +308,7 @@
       {
         "type": "range",
         "id": "glass_clear_blur",
-        "label": "Clear canopy blur",
+        "label": "Clear blur",
         "min": 0,
         "max": 40,
         "step": 1,
@@ -314,7 +318,7 @@
       {
         "type": "range",
         "id": "glass_clear_border",
-        "label": "Clear canopy border strength",
+        "label": "Clear border strength",
         "min": 0,
         "max": 40,
         "step": 1,
@@ -323,12 +327,12 @@
       },
       {
         "type": "header",
-        "content": "Morning mist"
+        "content": "Mist"
       },
       {
         "type": "range",
         "id": "glass_mist_opacity",
-        "label": "Morning mist opacity",
+        "label": "Mist opacity",
         "min": 0,
         "max": 100,
         "step": 1,
@@ -338,7 +342,7 @@
       {
         "type": "range",
         "id": "glass_mist_blur",
-        "label": "Morning mist blur",
+        "label": "Mist blur",
         "min": 0,
         "max": 40,
         "step": 1,
@@ -348,7 +352,7 @@
       {
         "type": "range",
         "id": "glass_mist_border",
-        "label": "Morning mist border strength",
+        "label": "Mist border strength",
         "min": 0,
         "max": 40,
         "step": 1,
@@ -391,12 +395,12 @@
       },
       {
         "type": "header",
-        "content": "Deep canopy"
+        "content": "Canopy"
       },
       {
         "type": "range",
         "id": "glass_canopy_opacity",
-        "label": "Deep canopy opacity",
+        "label": "Canopy opacity",
         "min": 0,
         "max": 100,
         "step": 1,
@@ -406,7 +410,7 @@
       {
         "type": "range",
         "id": "glass_canopy_blur",
-        "label": "Deep canopy blur",
+        "label": "Canopy blur",
         "min": 0,
         "max": 40,
         "step": 1,
@@ -416,7 +420,7 @@
       {
         "type": "range",
         "id": "glass_canopy_border",
-        "label": "Deep canopy border strength",
+        "label": "Canopy border strength",
         "min": 0,
         "max": 40,
         "step": 1,
@@ -425,7 +429,7 @@
       },
       {
         "type": "header",
-        "content": "Shelter glass"
+        "content": "Shelter"
       },
       {
         "type": "range",
@@ -479,23 +483,23 @@
           },
           {
             "value": "clear",
-            "label": "Clear glass"
+            "label": "Clear"
           },
           {
             "value": "mist",
-            "label": "Mist glass"
+            "label": "Mist"
           },
           {
             "value": "cloudlight",
-            "label": "Cloudlight glass"
+            "label": "Cloudlight"
           },
           {
             "value": "canopy",
-            "label": "Canopy glass"
+            "label": "Canopy"
           },
           {
             "value": "shelter",
-            "label": "Shelter glass"
+            "label": "Shelter"
           }
         ],
         "default": "shelter"
@@ -507,7 +511,7 @@
         "options": [
           {
             "value": "inherit",
-            "label": "Inherit default overlay"
+            "label": "Inherit global overlay"
           },
           {
             "value": "solid",
@@ -515,23 +519,23 @@
           },
           {
             "value": "clear",
-            "label": "Clear glass"
+            "label": "Clear"
           },
           {
             "value": "mist",
-            "label": "Mist glass"
+            "label": "Mist"
           },
           {
             "value": "cloudlight",
-            "label": "Cloudlight glass"
+            "label": "Cloudlight"
           },
           {
             "value": "canopy",
-            "label": "Canopy glass"
+            "label": "Canopy"
           },
           {
             "value": "shelter",
-            "label": "Shelter glass"
+            "label": "Shelter"
           }
         ],
         "default": "inherit"
@@ -543,7 +547,7 @@
         "options": [
           {
             "value": "inherit",
-            "label": "Inherit default overlay"
+            "label": "Inherit global overlay"
           },
           {
             "value": "solid",
@@ -551,23 +555,23 @@
           },
           {
             "value": "clear",
-            "label": "Clear glass"
+            "label": "Clear"
           },
           {
             "value": "mist",
-            "label": "Mist glass"
+            "label": "Mist"
           },
           {
             "value": "cloudlight",
-            "label": "Cloudlight glass"
+            "label": "Cloudlight"
           },
           {
             "value": "canopy",
-            "label": "Canopy glass"
+            "label": "Canopy"
           },
           {
             "value": "shelter",
-            "label": "Shelter glass"
+            "label": "Shelter"
           }
         ],
         "default": "inherit"
@@ -623,27 +627,27 @@
           },
           {
             "value": "default",
-            "label": "Global glass material"
+            "label": "Global glass"
           },
           {
             "value": "clear",
-            "label": "Clear glass"
+            "label": "Clear"
           },
           {
             "value": "mist",
-            "label": "Mist glass"
+            "label": "Mist"
           },
           {
             "value": "cloudlight",
-            "label": "Cloudlight glass"
+            "label": "Cloudlight"
           },
           {
             "value": "canopy",
-            "label": "Canopy glass"
+            "label": "Canopy"
           },
           {
             "value": "shelter",
-            "label": "Shelter glass"
+            "label": "Shelter"
           }
         ],
         "default": "cloudlight"
@@ -683,7 +687,7 @@
         "options": [
           {
             "value": "inherit",
-            "label": "Inherit default overlay"
+            "label": "Inherit global overlay"
           },
           {
             "value": "solid",
@@ -691,23 +695,23 @@
           },
           {
             "value": "clear",
-            "label": "Clear glass"
+            "label": "Clear"
           },
           {
             "value": "mist",
-            "label": "Mist glass"
+            "label": "Mist"
           },
           {
             "value": "cloudlight",
-            "label": "Cloudlight glass"
+            "label": "Cloudlight"
           },
           {
             "value": "canopy",
-            "label": "Canopy glass"
+            "label": "Canopy"
           },
           {
             "value": "shelter",
-            "label": "Shelter glass"
+            "label": "Shelter"
           }
         ],
         "default": "inherit"

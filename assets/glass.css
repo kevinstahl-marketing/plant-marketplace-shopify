@@ -58,7 +58,8 @@ body[data-glass="canopy"] .glass-surface--default {
   --material-ink: var(--color-background);
 }
 
-.glass-surface--shelter {
+.glass-surface--shelter,
+body[data-glass="shelter"] .glass-surface--default {
   --material-opacity: var(--glass-shelter-opacity);
   --material-blur: var(--glass-shelter-blur);
   --material-border: var(--glass-shelter-border);

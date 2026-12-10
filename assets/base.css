@@ -51,3 +51,24 @@ button, input, textarea, select {
   background: var(--color-accent);
   color: var(--color-text);
 }
+
+/* Global scrollbar appearance.
+   Inherits the active Shopify color scheme.
+   Components may hide scrollbars when appropriate. */
+
+:where(*) {
+  scrollbar-width: thin;
+  scrollbar-color:
+    color-mix(
+      in srgb,
+      var(--color-foreground, currentColor) 40%,
+      transparent
+    )
+    transparent;
+}
+
+@media (forced-colors: active) {
+  :where(*) {
+    scrollbar-color: auto;
+  }
+}
