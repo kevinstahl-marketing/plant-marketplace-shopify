@@ -188,12 +188,19 @@
     </div>
   {% endcapture %}
 
+  {% liquid
+    assign mobile_drawer_scheme = nil
+    if section.settings.override_drawer_color_scheme
+      assign mobile_drawer_scheme = section.settings.drawer_color_scheme
+    endif
+  %}
+
   {% render 'drawer',
     id: 'category-mobile-drawer',
     title: 'Explore',
     content: mobile_navigation_content,
     material: section.settings.drawer_material,
-    color_scheme: section.settings.drawer_color_scheme,
+    color_scheme: mobile_drawer_scheme,
     side: 'start',
     external_trigger: true,
     mobile_only: true
@@ -334,16 +341,31 @@
       "default": "shelter"
     },
     {
+      "type": "checkbox",
+      "id": "override_drawer_color_scheme",
+      "label": "Override global overlay color scheme",
+      "default": false
+    },
+    {
       "type": "color_scheme",
       "id": "drawer_color_scheme",
       "label": "Mobile drawer color scheme",
-      "default": "scheme-1"
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.override_drawer_color_scheme }}"
     },
     {
       "type": "select",
       "id": "drawer_material",
       "label": "Mobile drawer material",
       "options": [
+        {
+          "value": "inherit",
+          "label": "Inherit global overlay"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
         {
           "value": "default",
           "label": "Global glass"
@@ -369,7 +391,7 @@
           "label": "Shelter"
         }
       ],
-      "default": "shelter"
+      "default": "inherit"
     },
     {
       "type": "checkbox",

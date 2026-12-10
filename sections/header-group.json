@@ -103,9 +103,10 @@
         "item_gap": 28,
         "dropdown_material": "shelter",
         "drawer_color_scheme": "scheme-1",
-        "drawer_material": "shelter",
+        "drawer_material": "inherit",
         "show_thumbnails": true,
-        "thumbnail_size": 28
+        "thumbnail_size": 28,
+        "override_drawer_color_scheme": false
       }
     }
   },
