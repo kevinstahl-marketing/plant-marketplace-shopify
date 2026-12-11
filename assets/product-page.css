@@ -1,7 +1,13 @@
 .product-page {
   padding-block:
-    var(--product-page-padding-top, 48px)
-    var(--product-page-padding-bottom, 80px);
+    calc(
+      var(--product-page-padding-top, var(--global-section-spacing))
+      * var(--responsive-spacing-scale)
+    )
+    calc(
+      var(--product-page-padding-bottom, var(--global-section-spacing))
+      * var(--responsive-spacing-scale)
+    );
   background: var(--color-background);
   color: var(--color-foreground);
 }

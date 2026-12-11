@@ -110,6 +110,7 @@
   inline-size: var(--control-arrow-size, var(--control-button-height));
   block-size: var(--control-arrow-size, var(--control-button-height));
   padding: 0;
+  --glass-radius-override: var(--control-arrow-radius, var(--radius-full));
   border-radius: var(--control-arrow-radius, var(--radius-full));
   font: inherit;
   color: inherit;
