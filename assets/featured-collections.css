@@ -1,8 +1,14 @@
 /* Featured botanical collections */
 
 .featured-collections {
-  padding-top: var(--featured-padding-top, 80px);
-  padding-bottom: var(--featured-padding-bottom, 80px);
+  padding-top: calc(
+    var(--featured-padding-top, var(--global-section-spacing))
+    * var(--responsive-spacing-scale)
+  );
+  padding-bottom: calc(
+    var(--featured-padding-bottom, var(--global-section-spacing))
+    * var(--responsive-spacing-scale)
+  );
   background: var(--color-background);
   color: var(--color-foreground);
 }

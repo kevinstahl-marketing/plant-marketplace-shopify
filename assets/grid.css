@@ -5,7 +5,7 @@
   display: grid;
   grid-template-columns:
     repeat(var(--grid-columns, 3), minmax(0, 1fr));
-  gap: var(--grid-gap, var(--space-6));
+  gap: var(--grid-gap, var(--layout-gap));
   align-items: stretch;
   min-width: 0;
 }
@@ -26,7 +26,13 @@
   .layout-grid {
     grid-template-columns:
       repeat(var(--grid-mobile-columns, 1), minmax(0, 1fr));
-    gap: var(--grid-mobile-gap, var(--grid-gap, var(--space-4)));
+    gap: var(
+      --grid-mobile-gap,
+      calc(
+        var(--grid-gap, var(--global-grid-spacing))
+        * var(--responsive-spacing-scale)
+      )
+    );
   }
 }
 

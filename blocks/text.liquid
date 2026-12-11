@@ -1,7 +1,7 @@
 <div
   class="theme-text theme-block"
   style="
-    --text-size: {{ block.settings.size }}px;
+    --text-size: {{ block.settings.size | divided_by: 16.0 }}rem;
     --text-block-max-width: {{ block.settings.max_width | default: 1200 }}px;
     --block-width: {{ block.settings.block_width | default: '100%' }};
     --block-position: {{ block.settings.block_position | default: 'auto' }};
@@ -18,7 +18,11 @@
 {% stylesheet %}
 .theme-text {
   font-family: var(--font-body);
-  font-size: var(--text-size);
+  font-size: calc(
+    var(--text-size) * var(--body-type-scale)
+  );
+  overflow-wrap: break-word;
+  word-break: normal;
   line-height: 1.65;
   text-align: var(--text-align);
   color: inherit;

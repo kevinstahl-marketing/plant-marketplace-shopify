@@ -19,10 +19,6 @@
     width: var(--block-mobile-width, var(--block-width, 100%));
     align-self: var(--block-mobile-position, var(--block-position, auto));
   }
-
-  .theme-heading {
-    overflow-wrap: anywhere;
-  }
 }
 
 

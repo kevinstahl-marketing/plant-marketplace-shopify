@@ -1,7 +1,7 @@
 <{{ block.settings.level }}
   class="theme-heading theme-block"
   style="
-    --heading-size: {{ block.settings.size }}px;
+    --heading-size: {{ block.settings.size | divided_by: 16.0 }}rem;
     --text-block-max-width: {{ block.settings.max_width | default: 1200 }}px;
     --block-width: {{ block.settings.block_width | default: '100%' }};
     --block-position: {{ block.settings.block_position | default: 'auto' }};
@@ -20,7 +20,13 @@
 .theme-heading {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: var(--heading-size);
+  font-size: calc(
+    var(--heading-size)
+    * var(--heading-scale)
+    * var(--responsive-heading-scale)
+  );
+  overflow-wrap: break-word;
+  word-break: normal;
   font-weight: var(--heading-weight);
   line-height: 1.1;
   text-align: var(--heading-align);

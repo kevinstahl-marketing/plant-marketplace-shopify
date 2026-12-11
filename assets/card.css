@@ -221,8 +221,11 @@
     display: none;
   }
 
+  .botanical-collection-card
   .botanical-collection-card__title {
-    font-size: var(--text-base);
+    font-size: calc(
+      var(--text-base) * var(--heading-scale)
+    );
     letter-spacing: normal;
     text-wrap: wrap;
   }
