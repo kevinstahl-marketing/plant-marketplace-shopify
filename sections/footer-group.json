@@ -13,24 +13,68 @@
   "sections": {
     "footer": {
       "type": "footer",
-      "settings": {
-        "menu": "",
-        "show_payment_icons": true
-      },
       "blocks": {
         "brand": {
           "type": "brand",
-          "settings": {}
+          "settings": {
+            "logo": "shopify://shop_images/Rare_and_Rooted_Botanical_Logo.png",
+            "description": ""
+          }
+        },
+        "menu_npz6pd": {
+          "type": "menu",
+          "settings": {
+            "heading": "Explore",
+            "menu": "footer-explore"
+          }
+        },
+        "text_6DWbkH": {
+          "type": "text",
+          "settings": {
+            "heading": "For the love of growing.",
+            "content": "<p>A gathering place for extraordinary plants and the people who grow them.</p>"
+          }
         },
         "newsletter": {
           "type": "newsletter",
-          "settings": {}
+          "settings": {
+            "heading": "Stay rooted",
+            "description": "<p>Discover new plants, growing guides, and stories from our community.</p>"
+          }
+        },
+        "social_qm8ebG": {
+          "type": "social",
+          "settings": {
+            "heading": "Find us elsewhere",
+            "instagram": "",
+            "facebook": "",
+            "tiktok": "",
+            "youtube": "",
+            "pinterest": ""
+          }
         }
       },
       "block_order": [
         "brand",
-        "newsletter"
-      ]
+        "menu_npz6pd",
+        "text_6DWbkH",
+        "newsletter",
+        "social_qm8ebG"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "full_width": false,
+        "columns": 4,
+        "gap": 32,
+        "padding_top": 64,
+        "padding_bottom": 32,
+        "glass": false,
+        "glass_material": "mist",
+        "menu": "",
+        "show_policies": true,
+        "show_payment_icons": true,
+        "show_powered_by": true
+      }
     }
   },
   "order": [
