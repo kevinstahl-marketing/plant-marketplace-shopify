@@ -1,15 +1,16 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "product",
-      "settings": {
-        "show_dynamic_checkout": true,
-        "gallery_width": 50,
-        "gallery_max_width": 720,
-        "gallery_position": "left",
-        "info_max_width": 560,
-        "mobile_order": "media"
-      },
       "blocks": {
         "vendor": {
           "type": "product-vendor",
@@ -25,11 +26,18 @@
         },
         "description": {
           "type": "product-description",
-          "settings": {}
+          "settings": {
+            "collapsible": true,
+            "heading": "Description",
+            "open_by_default": false
+          }
         },
         "variants": {
           "type": "product-variants",
-          "settings": {}
+          "settings": {
+            "label": "Choose an option",
+            "picker_style": "pills"
+          }
         },
         "quantity": {
           "type": "product-quantity",
@@ -53,11 +61,77 @@
         "quantity",
         "inventory",
         "buy"
-      ]
+      ],
+      "settings": {
+        "gallery_position": "left",
+        "gallery_width": 50,
+        "info_max_width": 560,
+        "column_gap": 48,
+        "block_gap": 18,
+        "editorial_top_gap": 32,
+        "editorial_gap": 20,
+        "sticky_info": true,
+        "mobile_order": "media",
+        "gallery_ratio": "square",
+        "gallery_fit": "contain",
+        "gallery_max_width": 720,
+        "gallery_max_height": 500,
+        "gallery_show_arrows": true,
+        "gallery_arrow_visibility": "hover",
+        "gallery_arrow_size": 32,
+        "gallery_show_dots": true,
+        "gallery_dot_size": 5,
+        "gallery_dot_gap": 8,
+        "gallery_dot_style": "pill",
+        "thumbnail_position": "bottom",
+        "thumbnail_size": 72,
+        "gallery_radius": 12,
+        "color_scheme": "",
+        "padding_top": 48,
+        "padding_bottom": 80,
+        "show_dynamic_checkout": true
+      }
     },
     "related_products": {
       "type": "related-products",
-      "settings": {}
+      "settings": {
+        "color_scheme": "",
+        "use_heading_color_scheme": false,
+        "heading_color_scheme": "",
+        "use_card_color_scheme": false,
+        "card_color_scheme": "",
+        "heading_alignment": "left",
+        "eyebrow": "KEEP EXPLORING",
+        "heading": "You might also love",
+        "description": "",
+        "product_limit": 6,
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "mobile_visible": "2",
+        "desktop_peek": 40,
+        "mobile_peek": 40,
+        "show_arrows": true,
+        "arrow_style": "outline",
+        "arrow_shape": "circle",
+        "arrow_size": "medium",
+        "arrow_placement": "above",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "full_width": false,
+        "columns": 4,
+        "mobile_columns": "2",
+        "gap": 24,
+        "card_presentation": "shop",
+        "title_lines": "2",
+        "description_lines": "3",
+        "glass": false,
+        "glass_material": "default",
+        "card_appearance": "editorial",
+        "card_radius": 16,
+        "image_ratio": "portrait",
+        "show_vendor": false,
+        "show_badges": true
+      }
     }
   },
   "order": [

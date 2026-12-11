@@ -97,16 +97,16 @@
         "menu": "main-menu",
         "show_images": true,
         "glass": true,
-        "glass_material": "default",
+        "glass_material": "mist",
         "content_width": "page",
         "nav_height": 48,
         "item_gap": 28,
         "dropdown_material": "shelter",
+        "override_drawer_color_scheme": false,
         "drawer_color_scheme": "scheme-1",
         "drawer_material": "inherit",
         "show_thumbnails": true,
-        "thumbnail_size": 28,
-        "override_drawer_color_scheme": false
+        "thumbnail_size": 28
       }
     }
   },

@@ -302,7 +302,7 @@
         "desktop_peek": 40,
         "mobile_peek": 50,
         "show_arrows": true,
-        "arrow_style": "glass",
+        "arrow_style": "filled",
         "arrow_shape": "circle",
         "arrow_size": "medium",
         "arrow_placement": "above",
@@ -334,10 +334,69 @@
         "card_vignette": "none",
         "image_zoom": true
       }
+    },
+    "featured_products_Ap6HUQ": {
+      "type": "featured-products",
+      "name": "Featured products",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "use_heading_color_scheme": false,
+        "heading_color_scheme": "",
+        "use_card_color_scheme": false,
+        "card_color_scheme": "",
+        "heading_alignment": "left",
+        "eyebrow": "STRAIGHT FROM THE GROWERS",
+        "heading": "Fresh arrivals.",
+        "description": "<p>Something new is always growing.</p>",
+        "product_source": "collection",
+        "collection": "edible-plants",
+        "products": [
+          "grow-your-own-jungle-houseplant-seed-collection",
+          "1-live-pawpaw-tree-asimina-triloba-1-2-ft-bareroot-rare-native-fruit-tree-exotic-tropical-taste-ready-to-plant",
+          "1-musa-ice-cream-blue-java-banana-tree-small-live-rooted-starter-plant-tropical-blue-bananas-unique-fruit-home-garden-or-containers",
+          "1-starter-plant-avocado-long-neck-persea-americana-tropical-big-fruit-tree-2-3",
+          "10-banana-passionfruit-seeds-passiflora-mollissima-rare-tropical-vine-fast-growing-sweet-fruits",
+          "10-seeds-lychee-tropical-fruit-heirloom-non-gmo-litchi-chinensis-sweet-juicy-exotic-fruit-tree-easy-to-grow-in-warm-climates",
+          "25-kamiya-papaya-seeds-for-gardening-tropical-fruit-seeds-carica-papaya-fast-shipping-usa",
+          "african-baobab-seeds-adansonia-digitata-drought-tolerant-tree-seeds-unique-ornamental-plant-seeds",
+          "african-baobab-seeds-10-count-adansonia-digitata-drought-tolerant-tree-unique-landscape-plant",
+          "annona-muricata-10-seeds-soursop-graviola-guyabano-sirsak-non-gmo-fruit-seeds-tasty-tropical",
+          "annona-squamosa-tropical-fruit-tree-25-seeds-sugar-apple-sweetsop"
+        ],
+        "product_limit": 8,
+        "show_view_all": true,
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "mobile_visible": "2",
+        "desktop_peek": 70,
+        "mobile_peek": 70,
+        "show_arrows": true,
+        "arrow_style": "inherit",
+        "arrow_shape": "inherit",
+        "arrow_size": "small",
+        "arrow_placement": "above",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "full_width": true,
+        "columns": 4,
+        "mobile_columns": "2",
+        "gap": 16,
+        "card_presentation": "shop",
+        "title_lines": "2",
+        "description_lines": "3",
+        "glass": false,
+        "glass_material": "default",
+        "card_appearance": "editorial",
+        "card_radius": 16,
+        "image_ratio": "portrait",
+        "show_vendor": true,
+        "show_badges": true
+      }
     }
   },
   "order": [
     "main",
-    "featured_collections"
+    "featured_collections",
+    "featured_products_Ap6HUQ"
   ]
 }
