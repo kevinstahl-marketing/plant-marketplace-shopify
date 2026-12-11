@@ -148,40 +148,9 @@
   transform: translateY(2px) rotate(225deg);
 }
 
+/* Category rail owns placement, not arrow appearance. */
 .category-navigation__scroll {
-  display: grid;
-  place-items: center;
-  flex: 0 0 32px;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-}
-
-.category-navigation__scroll svg {
-  width: 18px;
-  height: 18px;
-}
-
-.category-navigation__scroll:hover {
-  background: color-mix(
-    in srgb,
-    currentColor 6%,
-    transparent
-  );
-}
-
-.category-navigation__scroll:disabled {
-  opacity: .25;
-  cursor: default;
-}
-
-.category-navigation__scroll[hidden] {
-  display: none;
+  flex-shrink: 0;
 }
 
 .category-navigation__panel {

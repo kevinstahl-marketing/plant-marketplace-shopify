@@ -3,6 +3,7 @@
    Global design tokens own visual primitives. */
 
 .article-card {
+  container: article-card / inline-size;
   min-width: 0;
   height: 100%;
   overflow: hidden;
@@ -50,10 +51,11 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: var(--space-3);
-  padding: clamp(16px, 2.5vw, 28px);
+  gap: var(--card-gap);
+  padding: var(--card-padding);
   min-width: 0;
-  overflow-wrap: anywhere;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .article-card__category {
@@ -98,6 +100,30 @@
   .article-card__excerpt
 ) {
   color: inherit;
+}
+
+
+/* Responsive editorial density */
+
+@container article-card (max-width: 240px) {
+  .article-card__content {
+    padding: var(--card-compact-padding);
+    gap: var(--card-compact-gap);
+  }
+
+  .article-card__title {
+    font-size: calc(var(--text-base) * var(--heading-scale));
+  }
+
+  .article-card__action {
+    flex-wrap: wrap;
+  }
+}
+
+@container article-card (max-width: 180px) {
+  .article-card__excerpt {
+    display: none;
+  }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

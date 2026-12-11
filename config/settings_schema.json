@@ -913,5 +913,46 @@
         "default": true
       }
     ]
+  },
+  {
+    "name": "Navigation controls",
+    "settings": [
+      {
+        "type": "select",
+        "id": "navigation_arrow_style",
+        "label": "Arrow appearance",
+        "options": [
+          {
+            "value": "outline",
+            "label": "Outline"
+          },
+          {
+            "value": "filled",
+            "label": "Filled"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ],
+        "default": "outline"
+      },
+      {
+        "type": "select",
+        "id": "navigation_arrow_shape",
+        "label": "Arrow shape",
+        "options": [
+          {
+            "value": "circle",
+            "label": "Circle"
+          },
+          {
+            "value": "rounded",
+            "label": "Rounded"
+          }
+        ],
+        "default": "circle"
+      }
+    ]
   }
 ]

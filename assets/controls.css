@@ -100,28 +100,62 @@
   }
 }
 
-/* Shared carousel/navigation arrow control. */
+/* Shared directional navigation primitive.
+   Consumers own placement and interaction behavior. */
+
 .control-arrow {
   display: grid;
   place-items: center;
-  width: var(--control-arrow-size, 42px);
-  height: var(--control-arrow-size, 42px);
+  flex-shrink: 0;
+  inline-size: var(--control-arrow-size, var(--control-button-height));
+  block-size: var(--control-arrow-size, var(--control-button-height));
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--control-arrow-radius, var(--radius-full));
   font: inherit;
+  color: inherit;
   cursor: pointer;
-  transition: background-color 180ms ease, opacity 180ms ease;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.control-arrow[hidden] {
+  display: none;
+}
+
+.control-arrow svg {
+  width: var(--text-lg);
+  height: var(--text-lg);
 }
 
 .control-arrow:not(.glass-surface) {
-  border: 1px solid var(--control-arrow-border, currentColor);
-  background: var(--control-arrow-background, transparent);
-  color: inherit;
+  border: 1px solid currentColor;
+  background: transparent;
+}
+
+.control-arrow[data-control-style="filled"]:not(.glass-surface) {
+  background: var(--color-foreground);
+  color: var(--color-background);
+  border-color: transparent;
+}
+
+.control-arrow[data-control-shape="rounded"] {
+  --control-arrow-radius: var(--radius-md);
+}
+
+.control-arrow[data-control-size="small"] {
+  --control-arrow-size: var(--space-8);
+}
+
+.control-arrow[data-control-size="large"] {
+  --control-arrow-size: var(--space-12);
 }
 
 @media (hover: hover) {
   .control-arrow:not(.glass-surface):not(:disabled):hover {
-    background: var(--color-surface-muted, var(--color-background));
+    background: var(--color-surface-muted);
+    color: var(--color-foreground);
   }
 
   .control-arrow.glass-surface:not(:disabled):hover {
@@ -143,32 +177,6 @@
   .control-arrow {
     transition: none;
   }
-}
-
-
-/* Shared carousel arrow variants */
-.carousel-controls[data-control-size="small"] .control-arrow {
-  width: 34px;
-  height: 34px;
-}
-
-.carousel-controls[data-control-size="large"] .control-arrow {
-  width: 52px;
-  height: 52px;
-}
-
-.carousel-controls[data-control-shape="circle"] .control-arrow {
-  border-radius: 50%;
-}
-
-.carousel-controls[data-control-shape="rounded"] .control-arrow {
-  border-radius: 12px;
-}
-
-.carousel-controls[data-control-style="filled"] .control-arrow {
-  background: var(--color-foreground);
-  color: var(--color-background);
-  border-color: transparent;
 }
 
 /* Additional semantic button variants. */

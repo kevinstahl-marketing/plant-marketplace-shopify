@@ -1,3 +1,17 @@
+{% liquid
+  assign resolved_style = style | default: settings.navigation_arrow_style | default: 'outline'
+  assign resolved_shape = shape | default: settings.navigation_arrow_shape | default: 'circle'
+  assign resolved_size = size | default: 'medium'
+
+  if resolved_style == 'inherit'
+    assign resolved_style = settings.navigation_arrow_style | default: 'outline'
+  endif
+
+  if resolved_shape == 'inherit'
+    assign resolved_shape = settings.navigation_arrow_shape | default: 'circle'
+  endif
+%}
+
 {% comment %}
   Reusable carousel navigation controls.
 
@@ -12,23 +26,29 @@
   data-control-size="{{ size | default: 'medium' }}" data-carousel-controls>
   <button
     type="button"
-    class="control-arrow{% if style == 'glass' %} glass-surface glass-surface--default{% endif %}"
+    class="control-arrow{% if resolved_style == 'glass' %} glass-surface glass-surface--default{% endif %}"
+    data-control-style="{{ resolved_style }}"
+    data-control-shape="{{ resolved_shape }}"
+    data-control-size="{{ resolved_size }}"
     data-carousel-prev
     aria-label="Previous {{ label | escape }}"
     aria-controls="{{ track_id }}"
     disabled
   >
-    <span aria-hidden="true">&larr;</span>
+    {% render 'icon-direction', direction: 'previous' %}
   </button>
 
   <button
     type="button"
-    class="control-arrow{% if style == 'glass' %} glass-surface glass-surface--default{% endif %}"
+    class="control-arrow{% if resolved_style == 'glass' %} glass-surface glass-surface--default{% endif %}"
+    data-control-style="{{ resolved_style }}"
+    data-control-shape="{{ resolved_shape }}"
+    data-control-size="{{ resolved_size }}"
     data-carousel-next
     aria-label="Next {{ label | escape }}"
     aria-controls="{{ track_id }}"
     disabled
   >
-    <span aria-hidden="true">&rarr;</span>
+    {% render 'icon-direction', direction: 'next' %}
   </button>
 </div>
