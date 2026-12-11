@@ -389,7 +389,7 @@
         "card_presentation": "shop",
         "title_lines": "2",
         "description_lines": "3",
-        "show_vendor": false,
+        "show_vendor": true,
         "show_badges": true
       }
     },
@@ -687,6 +687,198 @@
         "show_author": false,
         "show_date": false
       }
+    },
+    "composition_ADUYtH": {
+      "type": "composition",
+      "blocks": {
+        "group_iHx3in": {
+          "type": "group",
+          "settings": {
+            "direction": "row",
+            "alignment": "center",
+            "justify": "flex-start",
+            "wrap": "nowrap",
+            "gap": 32,
+            "width_mode": "fill",
+            "width": 100,
+            "max_width": 1500,
+            "min_height": 0,
+            "padding_x": 0,
+            "padding_y": 0,
+            "mobile_direction": "column",
+            "mobile_alignment": "stretch",
+            "mobile_wrap": "wrap",
+            "mobile_width": 100,
+            "mobile_width_mode": "fill",
+            "mobile_justify": "flex-start",
+            "mobile_gap": 16,
+            "mobile_padding_x": 0,
+            "mobile_padding_y": 0,
+            "radius": 12,
+            "material": "none",
+            "custom_glass": false,
+            "opacity": 85,
+            "blur": 16
+          },
+          "blocks": {
+            "group_gbGxjA": {
+              "type": "group",
+              "settings": {
+                "direction": "column",
+                "alignment": "stretch",
+                "justify": "center",
+                "wrap": "nowrap",
+                "gap": 20,
+                "width_mode": "fit",
+                "width": 50,
+                "max_width": 1500,
+                "min_height": 0,
+                "padding_x": 16,
+                "padding_y": 16,
+                "mobile_direction": "column",
+                "mobile_alignment": "stretch",
+                "mobile_wrap": "wrap",
+                "mobile_width": 100,
+                "mobile_width_mode": "fit",
+                "mobile_justify": "flex-start",
+                "mobile_gap": 8,
+                "mobile_padding_x": 16,
+                "mobile_padding_y": 16,
+                "radius": 12,
+                "material": "mist",
+                "custom_glass": false,
+                "opacity": 85,
+                "blur": 16
+              },
+              "blocks": {
+                "eyebrow_dmjwHW": {
+                  "type": "eyebrow",
+                  "settings": {
+                    "text": "BEHIND THE LEAVES",
+                    "alignment": "left"
+                  },
+                  "blocks": {}
+                },
+                "heading_HXmBGH": {
+                  "type": "heading",
+                  "settings": {
+                    "heading": "Good things grow together.",
+                    "level": "h2",
+                    "size": 36,
+                    "weight": "500",
+                    "alignment": "left",
+                    "block_width": "100%",
+                    "block_position": "auto",
+                    "mobile_block_width": "100%",
+                    "mobile_block_position": "auto",
+                    "max_width": 1200
+                  },
+                  "blocks": {}
+                },
+                "text_zFEUad": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><br/>Whether you're a backyard grower, a passionate collector, or an independent nursery, we're building a place for you to share what you grow with a community that appreciates it.<br/><br/></p>",
+                    "size": 16,
+                    "alignment": "left",
+                    "block_width": "100%",
+                    "block_position": "auto",
+                    "mobile_block_width": "100%",
+                    "mobile_block_position": "auto",
+                    "max_width": 1200
+                  },
+                  "blocks": {}
+                },
+                "button_tJwnCT": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Explore more",
+                    "link": "",
+                    "style": "secondary",
+                    "block_width": "fit-content",
+                    "block_position": "auto",
+                    "mobile_block_width": "fit-content",
+                    "mobile_block_position": "auto"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "eyebrow_dmjwHW",
+                "heading_HXmBGH",
+                "text_zFEUad",
+                "button_tJwnCT"
+              ]
+            },
+            "group_jn4C8j": {
+              "type": "group",
+              "settings": {
+                "direction": "column",
+                "alignment": "stretch",
+                "justify": "flex-start",
+                "wrap": "nowrap",
+                "gap": 16,
+                "width_mode": "fit",
+                "width": 50,
+                "max_width": 1500,
+                "min_height": 0,
+                "padding_x": 0,
+                "padding_y": 0,
+                "mobile_direction": "column",
+                "mobile_alignment": "stretch",
+                "mobile_wrap": "wrap",
+                "mobile_width": 100,
+                "mobile_width_mode": "fill",
+                "mobile_justify": "flex-start",
+                "mobile_gap": 16,
+                "mobile_padding_x": 0,
+                "mobile_padding_y": 0,
+                "radius": 12,
+                "material": "none",
+                "custom_glass": false,
+                "opacity": 85,
+                "blur": 16
+              },
+              "blocks": {
+                "image_mWBHUP": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify://shop_images/grow-your-own-jungle-houseplant-seed-collection-5734585.jpg",
+                    "link": "",
+                    "ratio": "1",
+                    "position": "center",
+                    "radius": 16,
+                    "block_width": "fit-content",
+                    "block_position": "auto",
+                    "mobile_block_width": "100%",
+                    "mobile_block_position": "auto"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "image_mWBHUP"
+              ]
+            }
+          },
+          "block_order": [
+            "group_gbGxjA",
+            "group_jn4C8j"
+          ]
+        }
+      },
+      "block_order": [
+        "group_iHx3in"
+      ],
+      "name": "Editorial story",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "full_width": false,
+        "spacing": 80,
+        "content_width": "default",
+        "block_gap": 24,
+        "block_alignment": "stretch"
+      }
     }
   },
   "order": [
@@ -695,6 +887,7 @@
     "featured_products_Ap6HUQ",
     "composition_nKA8QT",
     "featured_products_fhNEGX",
-    "featured_articles_hLfzJD"
+    "featured_articles_hLfzJD",
+    "composition_ADUYtH"
   ]
 }
