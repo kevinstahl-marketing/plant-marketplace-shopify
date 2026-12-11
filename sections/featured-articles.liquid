@@ -220,13 +220,20 @@
       "default": 2
     },
     {
-      "type": "range",
+      "type": "select",
       "id": "mobile_columns",
       "label": "Mobile columns",
-      "min": 1,
-      "max": 2,
-      "step": 1,
-      "default": 1
+      "options": [
+        {
+          "value": "1",
+          "label": "One"
+        },
+        {
+          "value": "2",
+          "label": "Two"
+        }
+      ],
+      "default": "1"
     },
     {
       "type": "range",
@@ -401,7 +408,7 @@
         "article_limit": 3,
         "columns": 3,
         "tablet_columns": 2,
-        "mobile_columns": 1,
+        "mobile_columns": "1",
         "show_view_all": true
       }
     },
@@ -414,7 +421,7 @@
         "description": "<p>Growing guides, botanical discoveries, and stories worth sharing.</p>",
         "columns": 3,
         "tablet_columns": 2,
-        "mobile_columns": 1,
+        "mobile_columns": "1",
         "article_limit": 3,
         "use_global_card_settings": false,
         "show_image": true,
