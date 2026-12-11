@@ -6,6 +6,16 @@
  * Text alignment is independent from block positioning.
  */
 
+/* Keep Shopify wrappers transparent to native block layout. */
+
+:where(
+  .composition > .container,
+  .composition > .container-fluid,
+  .theme-group
+) > .shopify-block:has(> .theme-block) {
+  display: contents;
+}
+
 .theme-block {
   box-sizing: border-box;
   min-width: 0;

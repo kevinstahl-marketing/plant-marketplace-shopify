@@ -10,7 +10,12 @@
 
 [data-carousel-track] {
   --carousel-active: 0;
-  --carousel-minimum-width: var(--carousel-card-minimum);
+  --carousel-minimum-width: max(
+    var(--carousel-card-minimum),
+    clamp(200px, 27vw, 240px)
+  );
+
+  --carousel-maximum-width: 100%;
   --carousel-visible: var(--carousel-columns, 3);
   --carousel-peek: var(--carousel-desktop-peek, 0px);
 
@@ -38,6 +43,7 @@
   [data-carousel-track] {
     --carousel-visible: var(--carousel-mobile-columns, 2);
     --carousel-minimum-width: 0px;
+    --carousel-maximum-width: clamp(260px, 44vw, 320px);
     --carousel-peek: var(--carousel-mobile-peek, 0px);
   }
 
@@ -94,14 +100,23 @@
     / var(--carousel-visible)
   );
 
-  flex: 0 0 min(
+  flex: 1 0 min(
+    100%,
+    clamp(
+      var(--carousel-minimum-width),
+      var(--carousel-preferred-width),
+      var(--carousel-maximum-width)
+    )
+  );
+
+  max-inline-size: min(
     100%,
     max(
-      var(--carousel-minimum-width),
       min(
         var(--carousel-preferred-width),
-        var(--carousel-maximum-width, 100%)
-      )
+        var(--carousel-maximum-width)
+      ),
+      min(280px, var(--carousel-maximum-width))
     )
   );
 
@@ -154,7 +169,7 @@
         min(
           100%,
           max(
-            var(--carousel-card-minimum),
+            var(--carousel-minimum-width),
             calc(
               (100% - (var(--carousel-visible) - 1)
               * var(--carousel-effective-gap))
@@ -175,7 +190,7 @@
 @media (min-width: 750px) and (max-width: 1399px) {
   [data-desktop-layout="carousel"] [data-carousel-track] {
     --carousel-maximum-width: calc(
-      260px + (100vw - 750px) * .45
+      320px + (100vw - 750px) * .45
     );
   }
 }

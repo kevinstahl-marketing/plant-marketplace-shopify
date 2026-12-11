@@ -27,14 +27,18 @@
     * var(--responsive-heading-scale)
   );
   --type-card-heading: calc(
-    clamp(1rem, 1.4vw, 1.2rem)
+    clamp(1rem, 7cqi, 1.5rem)
     * var(--heading-scale)
   );
 
   --type-overlay-heading: calc(
-    clamp(1rem, 6cqi, 2.25rem)
+    clamp(1rem, 7.5cqi, 1.75rem)
     * var(--heading-scale)
   );
+
+  --card-heading-weight: 500;
+  --card-heading-line-height: 1.15;
+  --card-heading-tracking: var(--heading-letter-spacing, -.5px);
   --type-card-description: var(--text-sm);
   --type-eyebrow: var(--text-xs);
   --type-card-meta: 0.72rem;

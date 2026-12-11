@@ -51,7 +51,9 @@
 .botanical-collection-card__title {
   margin: 0;
   font-size: var(--type-card-heading);
-  line-height: 1.2;
+  font-weight: var(--card-heading-weight);
+  line-height: var(--card-heading-line-height);
+  letter-spacing: var(--card-heading-tracking);
 }
 
 .botanical-collection-card__subtitle,
@@ -132,9 +134,9 @@
   .botanical-collection-card--glass
 ) .botanical-collection-card__title {
   font-size: var(--type-overlay-heading);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -.035em;
+  font-weight: var(--card-heading-weight);
+  line-height: var(--card-heading-line-height);
+  letter-spacing: var(--card-heading-tracking);
   text-wrap: balance;
 }
 
@@ -213,10 +215,6 @@
 
   .botanical-collection-card
   .botanical-collection-card__title {
-    font-size: calc(
-      var(--text-base) * var(--heading-scale)
-    );
-    letter-spacing: normal;
     text-wrap: wrap;
   }
 
