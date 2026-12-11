@@ -169,12 +169,12 @@
 
 .botanical-collection-card--glass
 .botanical-collection-card__content.glass-surface {
-  margin: var(--card-overlay-inset);
-  padding: var(--card-padding);
-  border-radius: max(
-    6px,
-    calc(var(--featured-card-radius, 16px) - 6px)
-  );
+  --card-radius: var(--featured-card-radius, 16px);
+  margin: var(--card-panel-inset);
+  padding: var(--card-panel-padding);
+  gap: var(--card-panel-gap);
+  border-radius: var(--card-panel-radius);
+  --glass-radius-override: var(--card-panel-radius);
   color: var(--material-ink);
   text-shadow: none;
 }
@@ -213,8 +213,8 @@
 
   .botanical-collection-card--glass
   .botanical-collection-card__content.glass-surface {
-    margin: var(--card-compact-inset);
-    padding: var(--card-compact-padding);
+    margin: var(--card-panel-inset);
+    padding: var(--card-panel-padding);
   }
 
   .botanical-collection-card__arrow {
@@ -271,4 +271,18 @@
   .botanical-collection-card__arrow {
     transition: none;
   }
+}
+
+
+/* Resolve derived panel geometry within each card. */
+
+:is(
+  .product-card__content,
+  .article-card__content,
+  .botanical-collection-card__content
+) {
+  --card-panel-radius: max(
+    0px,
+    calc(var(--card-radius, 16px) - var(--card-panel-inset))
+  );
 }

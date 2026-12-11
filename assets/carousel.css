@@ -96,7 +96,13 @@
 
   flex: 0 0 min(
     100%,
-    max(var(--carousel-minimum-width), var(--carousel-preferred-width))
+    max(
+      var(--carousel-minimum-width),
+      min(
+        var(--carousel-preferred-width),
+        var(--carousel-maximum-width, 100%)
+      )
+    )
   );
 
   scroll-snap-align: start;
@@ -133,5 +139,35 @@
 @media (max-width: 749px) {
   [data-mobile-layout="grid"] .carousel-controls {
     display: none;
+  }
+}
+
+
+/* Tablet browsing retains a comfortable photographic scale.
+   Existing desktop and mobile preferences remain intact. */
+
+@media (min-width: 750px) and (max-width: 989px) {
+  [data-desktop-layout="carousel"] [data-carousel-track] {
+    --carousel-maximum-width: 260px;
+  }
+
+  [data-desktop-layout="grid"] [data-carousel-track] {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(
+        min(
+          100%,
+          max(
+            var(--carousel-card-minimum),
+            calc(
+              (100% - (var(--carousel-visible) - 1)
+              * var(--carousel-effective-gap))
+              / var(--carousel-visible)
+            )
+          )
+        ),
+        1fr
+      )
+    );
   }
 }

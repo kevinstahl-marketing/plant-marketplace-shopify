@@ -229,10 +229,11 @@
   position: relative;
   z-index: 1;
   align-self: end;
-  margin: var(--card-overlay-inset);
-  padding: var(--card-padding);
-  border-radius: var(--radius-md);
-  --glass-radius-override: var(--radius-md);
+  margin: var(--card-panel-inset);
+  padding: var(--card-panel-padding);
+  gap: var(--card-panel-gap);
+  border-radius: var(--card-panel-radius);
+  --glass-radius-override: var(--card-panel-radius);
 }
 
 .article-card--glasshouse
@@ -260,9 +261,9 @@
 
 @container article-card (max-width: 240px) {
   .article-card--glasshouse .article-card__content {
-    margin: var(--card-compact-inset);
-    padding: var(--card-compact-padding);
-    gap: var(--card-compact-gap);
+    margin: var(--card-panel-inset);
+    padding: var(--card-panel-padding);
+    gap: var(--card-panel-gap);
   }
 
   .article-card--glasshouse .article-card__title {
@@ -290,9 +291,7 @@
 
 /* Photographic cards retain a compact reading panel. */
 
-.article-card--glasshouse .article-card__content {
-  gap: var(--space-2);
-}
+
 
 .article-card--glasshouse .article-card__action {
   margin-block-start: 0;

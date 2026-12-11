@@ -71,12 +71,7 @@
   }
 }
 
-@media (min-width: 750px) and (max-width: 989px) {
-  .featured-products[data-desktop-layout="grid"]
-  [data-carousel-track] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+
 
 
 /* Section-local heading alignment */

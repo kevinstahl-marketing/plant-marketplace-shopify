@@ -8,7 +8,7 @@
   justify-content: center;
   gap: 0.6em;
   min-height: var(--control-button-height, 44px);
-  padding: 0.65em 1.2em;
+  padding: 0.55em 1em;
   border: var(--control-button-border-width, 2px) solid transparent;
   border-radius: var(--control-button-radius, 6px);
   font: inherit;
@@ -608,5 +608,23 @@
 @media (prefers-reduced-motion: reduce) {
   .ui-disclosure__icon {
     transition: none;
+  }
+}
+
+
+/* Shared control density on touch devices. */
+
+@media (pointer: coarse) {
+  .ui-button:not(.ui-button--link),
+  .ui-input {
+    min-height: max(44px, var(--control-button-height));
+  }
+
+  .ui-quantity {
+    min-height: max(44px, var(--control-button-height));
+  }
+
+  .ui-quantity__button {
+    width: max(44px, var(--control-button-height));
   }
 }

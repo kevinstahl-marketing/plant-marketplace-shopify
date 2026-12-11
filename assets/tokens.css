@@ -81,6 +81,13 @@
   --card-compact-inset: var(--space-1);
   --card-compact-gap: var(--space-1);
 
+  /* Shared photographic panel geometry.
+     Resolve against the containing card, not the viewport. */
+  --card-panel-inset: clamp(4px, 2cqi, 8px);
+  --card-panel-padding: clamp(7px, 3.5cqi, 12px);
+  --card-panel-gap: clamp(4px, 2cqi, 8px);
+
+
   /* SHAPES */
   --radius-sm: 0.375rem;
   --radius-md: 0.75rem;

@@ -313,10 +313,11 @@
   z-index: 2;
   align-self: end;
   min-width: 0;
-  margin: var(--card-overlay-inset);
-  padding: var(--card-padding);
-  --glass-radius-override: var(--radius-md);
-  border-radius: var(--radius-md);
+  margin: var(--card-panel-inset);
+  padding: var(--card-panel-padding);
+  gap: var(--card-panel-gap);
+  --glass-radius-override: var(--card-panel-radius);
+  border-radius: var(--card-panel-radius);
 }
 
 .product-card--glasshouse .product-card__content:not(.glass-surface),
@@ -395,8 +396,8 @@
 
   .product-card--glasshouse .product-card__content,
   .product-card--reveal .product-card__content {
-    margin: var(--card-compact-inset);
-    padding: var(--card-compact-padding);
+    margin: var(--card-panel-inset);
+    padding: var(--card-panel-padding);
   }
 
   .product-card__vendor {
@@ -410,5 +411,38 @@
 
   .product-card__feedback {
     max-width: calc(100cqi - 2 * var(--card-padding));
+  }
+}
+
+
+/* Intrinsic product-card controls.
+   Container units resolve against the individual product card. */
+
+.product-card__actions {
+  --card-action-size: clamp(32px, 15cqi, 44px);
+}
+
+.product-card__action svg {
+  width: clamp(15px, 6cqi, 20px);
+  height: clamp(15px, 6cqi, 20px);
+}
+
+.product-card__quick-shop {
+  --control-arrow-size: clamp(30px, 13cqi, 40px);
+}
+
+@media (pointer: coarse) {
+  .product-card__actions {
+    --card-action-size: max(
+      44px,
+      var(--control-button-height)
+    );
+  }
+
+  .product-card__quick-shop {
+    --control-arrow-size: max(
+      44px,
+      var(--control-button-height)
+    );
   }
 }
