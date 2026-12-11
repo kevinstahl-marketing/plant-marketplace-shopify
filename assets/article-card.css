@@ -222,6 +222,7 @@
   grid-area: stack;
   align-self: stretch;
   min-height: 0;
+  height: 100%;
 }
 
 .article-card--glasshouse .article-card__content {

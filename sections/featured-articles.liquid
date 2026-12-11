@@ -86,25 +86,24 @@
   >
     <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
 
-      <div class="featured-articles__heading">
-        {% render 'editorial-heading',
-          title: heading,
-          eyebrow: section.settings.eyebrow,
-          description: section.settings.description,
-          alignment: section.settings.heading_alignment,
-          heading_level: 'h2'
-        %}
+      {% liquid
+        assign link_url = blank
+        assign link_label = blank
 
-        {% if rendered_articles > 0 and section.settings.show_view_all %}
-          <a
-            class="featured-articles__view-all"
-            href="{{ selected_blog.url }}"
-          >
-            {{ 'blog.view_all' | t }}
-            <span aria-hidden="true">&rarr;</span>
-          </a>
-        {% endif %}
-      </div>
+        if rendered_articles > 0 and section.settings.show_view_all
+          assign link_url = selected_blog.url
+          assign link_label = 'blog.view_all' | t
+        endif
+      %}
+
+      {% render 'showcase-heading',
+        showcase_settings: section.settings,
+        heading: heading,
+        eyebrow: section.settings.eyebrow,
+        description: section.settings.description,
+        link_url: link_url,
+        link_label: link_label
+      %}
 
       {% if rendered_articles > 0 %}
 
@@ -157,6 +156,10 @@
   "name": "Featured articles",
   "settings": [
     {
+      "type": "header",
+      "content": "Content source"
+    },
+    {
       "type": "blog",
       "id": "blog",
       "label": "Blog"
@@ -175,10 +178,17 @@
       "default": true
     },
     {
-      "type": "text",
-      "id": "heading",
-      "label": "Heading",
-      "default": "From the journal"
+      "type": "range",
+      "id": "article_limit",
+      "label": "Maximum articles",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "header",
+      "content": "Heading and colors"
     },
     {
       "type": "text",
@@ -186,33 +196,15 @@
       "label": "Eyebrow"
     },
     {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "From the journal"
+    },
+    {
       "type": "richtext",
       "id": "description",
-      "label": "Introduction"
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "Color scheme",
-      "default": "scheme-1"
-    },
-    {
-      "type": "checkbox",
-      "id": "use_card_color_scheme",
-      "label": "Use separate card color scheme",
-      "default": false
-    },
-    {
-      "type": "color_scheme",
-      "id": "card_color_scheme",
-      "label": "Card color scheme",
-      "default": "scheme-1"
-    },
-    {
-      "type": "checkbox",
-      "id": "full_width",
-      "label": "Full width",
-      "default": false
+      "label": "Description"
     },
     {
       "type": "select",
@@ -235,9 +227,44 @@
       ]
     },
     {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_card_color_scheme",
+      "label": "Use separate card color scheme",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "card_color_scheme",
+      "label": "Card color scheme",
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.use_card_color_scheme }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show View all link",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout and spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full-width content",
+      "default": false
+    },
+    {
       "type": "range",
       "id": "padding_top",
-      "label": "Top padding",
+      "label": "Top spacing",
       "min": 0,
       "max": 160,
       "step": 4,
@@ -247,16 +274,12 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "Bottom padding",
+      "label": "Bottom spacing",
       "min": 0,
       "max": 160,
       "step": 4,
       "default": 64,
       "unit": "px"
-    },
-    {
-      "type": "header",
-      "content": "Browsing layout"
     },
     {
       "type": "select",
@@ -273,6 +296,25 @@
         }
       ],
       "default": "grid"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Desktop columns",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "tablet_columns",
+      "label": "Tablet columns",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2,
+      "visible_if": "{{ section.settings.desktop_layout == 'grid' }}"
     },
     {
       "type": "select",
@@ -292,6 +334,23 @@
     },
     {
       "type": "select",
+      "id": "mobile_columns",
+      "label": "Mobile grid columns",
+      "options": [
+        {
+          "value": "1",
+          "label": "One"
+        },
+        {
+          "value": "2",
+          "label": "Two"
+        }
+      ],
+      "default": "1",
+      "visible_if": "{{ section.settings.mobile_layout == 'grid' }}"
+    },
+    {
+      "type": "select",
       "id": "mobile_visible",
       "label": "Mobile carousel cards",
       "options": [
@@ -304,7 +363,22 @@
           "label": "Two"
         }
       ],
-      "default": "1"
+      "default": "1",
+      "visible_if": "{{ section.settings.mobile_layout == 'carousel' }}"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Card spacing",
+      "min": 0,
+      "max": 64,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Carousel navigation"
     },
     {
       "type": "range",
@@ -314,7 +388,8 @@
       "max": 100,
       "step": 5,
       "unit": "px",
-      "default": 40
+      "default": 40,
+      "visible_if": "{{ section.settings.desktop_layout == 'carousel' }}"
     },
     {
       "type": "range",
@@ -324,7 +399,8 @@
       "max": 100,
       "step": 5,
       "unit": "px",
-      "default": 40
+      "default": 40,
+      "visible_if": "{{ section.settings.mobile_layout == 'carousel' }}"
     },
     {
       "type": "checkbox",
@@ -350,7 +426,8 @@
           "label": "Large"
         }
       ],
-      "default": "medium"
+      "default": "medium",
+      "visible_if": "{{ section.settings.show_arrows }}"
     },
     {
       "type": "select",
@@ -366,70 +443,12 @@
           "label": "Below cards"
         }
       ],
-      "default": "above"
-    },
-    {
-      "type": "range",
-      "id": "columns",
-      "label": "Desktop columns",
-      "min": 2,
-      "max": 5,
-      "step": 1,
-      "default": 3
-    },
-    {
-      "type": "range",
-      "id": "tablet_columns",
-      "label": "Tablet columns",
-      "min": 1,
-      "max": 3,
-      "step": 1,
-      "default": 2
-    },
-    {
-      "type": "select",
-      "id": "mobile_columns",
-      "label": "Mobile columns",
-      "options": [
-        {
-          "value": "1",
-          "label": "One"
-        },
-        {
-          "value": "2",
-          "label": "Two"
-        }
-      ],
-      "default": "1"
-    },
-    {
-      "type": "range",
-      "id": "gap",
-      "label": "Card spacing",
-      "min": 8,
-      "max": 64,
-      "step": 4,
-      "default": 24,
-      "unit": "px"
-    },
-    {
-      "type": "range",
-      "id": "article_limit",
-      "label": "Maximum articles",
-      "min": 1,
-      "max": 12,
-      "step": 1,
-      "default": 3
-    },
-    {
-      "type": "checkbox",
-      "id": "show_view_all",
-      "label": "Show view all link",
-      "default": true
+      "default": "above",
+      "visible_if": "{{ section.settings.show_arrows }}"
     },
     {
       "type": "header",
-      "content": "Article cards"
+      "content": "Card appearance"
     },
     {
       "type": "checkbox",
@@ -457,6 +476,79 @@
       ],
       "default": "editorial",
       "visible_if": "{{ section.settings.use_global_card_settings == false }}"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        {
+          "value": "global",
+          "label": "Global setting"
+        },
+        {
+          "value": "1.5",
+          "label": "Landscape"
+        },
+        {
+          "value": "1",
+          "label": "Square"
+        },
+        {
+          "value": "0.8",
+          "label": "Portrait"
+        },
+        {
+          "value": "1.777",
+          "label": "Wide"
+        }
+      ],
+      "default": "global",
+      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "glass",
+      "label": "Use glass cards",
+      "default": false,
+      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
+    },
+    {
+      "type": "select",
+      "id": "glass_material",
+      "label": "Glass material",
+      "options": [
+        {
+          "value": "default",
+          "label": "Global glass"
+        },
+        {
+          "value": "clear",
+          "label": "Clear"
+        },
+        {
+          "value": "mist",
+          "label": "Mist"
+        },
+        {
+          "value": "cloudlight",
+          "label": "Cloudlight"
+        },
+        {
+          "value": "canopy",
+          "label": "Canopy"
+        },
+        {
+          "value": "shelter",
+          "label": "Shelter"
+        }
+      ],
+      "default": "default",
+      "visible_if": "{{ section.settings.use_global_card_settings == false and section.settings.glass }}"
+    },
+    {
+      "type": "header",
+      "content": "Content details"
     },
     {
       "type": "select",
@@ -502,33 +594,12 @@
         }
       ],
       "default": "3",
-      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
+      "visible_if": "{{ section.settings.use_global_card_settings == false and section.settings.show_excerpt }}"
     },
     {
       "type": "checkbox",
       "id": "show_image",
       "label": "Show featured image",
-      "default": true,
-      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_date",
-      "label": "Show publication date",
-      "default": false,
-      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_author",
-      "label": "Show author",
-      "default": false,
-      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_excerpt",
-      "label": "Show excerpt",
       "default": true,
       "visible_if": "{{ section.settings.use_global_card_settings == false }}"
     },
@@ -541,71 +612,23 @@
     },
     {
       "type": "checkbox",
-      "id": "glass",
-      "label": "Use glass cards",
+      "id": "show_excerpt",
+      "label": "Show excerpt",
+      "default": true,
+      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
       "default": false,
       "visible_if": "{{ section.settings.use_global_card_settings == false }}"
     },
     {
-      "type": "select",
-      "id": "glass_material",
-      "label": "Glass material",
-      "options": [
-        {
-          "value": "default",
-          "label": "Global glass"
-        },
-        {
-          "value": "clear",
-          "label": "Clear"
-        },
-        {
-          "value": "mist",
-          "label": "Mist"
-        },
-        {
-          "value": "cloudlight",
-          "label": "Cloudlight"
-        },
-        {
-          "value": "canopy",
-          "label": "Canopy"
-        },
-        {
-          "value": "shelter",
-          "label": "Shelter"
-        }
-      ],
-      "default": "default",
-      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
-    },
-    {
-      "type": "select",
-      "id": "image_ratio",
-      "label": "Image aspect ratio",
-      "options": [
-        {
-          "value": "global",
-          "label": "Global setting"
-        },
-        {
-          "value": "1.5",
-          "label": "Landscape"
-        },
-        {
-          "value": "1",
-          "label": "Square"
-        },
-        {
-          "value": "0.8",
-          "label": "Portrait"
-        },
-        {
-          "value": "1.777",
-          "label": "Wide"
-        }
-      ],
-      "default": "global",
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show publication date",
+      "default": false,
       "visible_if": "{{ section.settings.use_global_card_settings == false }}"
     }
   ],

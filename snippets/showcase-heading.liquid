@@ -1,0 +1,54 @@
+{% comment %}
+  Shared showcase heading.
+
+  Accepts:
+    showcase_settings
+    heading
+    eyebrow
+    description
+    link_url
+    link_label
+{% endcomment %}
+
+{% liquid
+  assign alignment = showcase_settings.heading_alignment | default: 'left'
+  assign has_link = false
+
+  if link_url != blank and link_label != blank
+    assign has_link = true
+  endif
+%}
+
+{% if heading != blank or eyebrow != blank or description != blank or has_link %}
+  <div
+    class="showcase-heading{% if showcase_settings.use_heading_color_scheme %} color-{{ showcase_settings.heading_color_scheme }} showcase-heading--separate-scheme{% endif %}"
+    data-alignment="{{ alignment }}"
+  >
+    <div class="showcase-heading__intro">
+      {% if eyebrow != blank %}
+        <p class="showcase-heading__eyebrow">
+          {{ eyebrow | escape }}
+        </p>
+      {% endif %}
+
+      {% if heading != blank %}
+        <h2 class="showcase-heading__title">
+          {{ heading | escape }}
+        </h2>
+      {% endif %}
+
+      {% if description != blank %}
+        <div class="showcase-heading__description">
+          {{ description }}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if has_link %}
+      <a class="showcase-heading__link" href="{{ link_url }}">
+        {{ link_label | escape }}
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    {% endif %}
+  </div>
+{% endif %}

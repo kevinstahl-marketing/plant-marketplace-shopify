@@ -1,54 +1,18 @@
-{% comment %}
-  Shared product showcase heading.
-
-  showcase_settings: Section presentation settings
-  collection: Optional collection for the View all link
-{% endcomment %}
-
 {% liquid
-  assign show_link = false
+  assign link_url = blank
+  assign link_label = blank
 
   if collection != blank and showcase_settings.show_view_all
-    assign show_link = true
+    assign link_url = collection.url
+    assign link_label = 'products.showcase.view_all' | t
   endif
 %}
 
-{% if showcase_settings.eyebrow != blank or showcase_settings.heading != blank or showcase_settings.description != blank or show_link %}
-
-  <div class="featured-products__heading{% if showcase_settings.use_heading_color_scheme %} color-{{ showcase_settings.heading_color_scheme }} featured-products__heading--separate-scheme{% endif %}">
-
-    <div class="featured-products__intro">
-
-      {% if showcase_settings.eyebrow != blank %}
-        <p class="featured-products__eyebrow">
-          {{ showcase_settings.eyebrow | escape }}
-        </p>
-      {% endif %}
-
-      {% if showcase_settings.heading != blank %}
-        <h2 class="featured-products__title">
-          {{ showcase_settings.heading | escape }}
-        </h2>
-      {% endif %}
-
-      {% if showcase_settings.description != blank %}
-        <div class="featured-products__description">
-          {{ showcase_settings.description }}
-        </div>
-      {% endif %}
-
-    </div>
-
-    {% if show_link %}
-      <a
-        class="featured-products__view-all"
-        href="{{ collection.url }}"
-      >
-        {{ 'products.showcase.view_all' | t }}
-        <span aria-hidden="true">&rarr;</span>
-      </a>
-    {% endif %}
-
-  </div>
-
-{% endif %}
+{% render 'showcase-heading',
+  showcase_settings: showcase_settings,
+  heading: showcase_settings.heading,
+  eyebrow: showcase_settings.eyebrow,
+  description: showcase_settings.description,
+  link_url: link_url,
+  link_label: link_label
+%}

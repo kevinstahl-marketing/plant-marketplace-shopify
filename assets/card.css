@@ -104,17 +104,7 @@
   align-self: stretch;
   pointer-events: none;
   background:
-    radial-gradient(
-      ellipse at center,
-      transparent 18%,
-      rgb(0 0 0 / var(--featured-vignette-strength, .35)) 100%
-    ),
-    linear-gradient(
-      to top,
-      rgb(0 0 0 / var(--featured-overlay-darkness, .65)),
-      rgb(0 0 0 / calc(var(--featured-overlay-darkness, .65) * .5)) 45%,
-      transparent 100%
-    );
+    var(--card-photo-scrim);
 }
 
 .botanical-collection-card:is(
@@ -285,4 +275,51 @@
     0px,
     calc(var(--card-radius, 16px) - var(--card-panel-inset))
   );
+}
+
+
+/* Shared photographic treatment.
+   Existing collection settings remain local overrides. */
+
+.botanical-collection-card__shade {
+  --photo-overlay-darkness:
+    var(--featured-overlay-darkness, .65);
+  --photo-vignette-strength:
+    var(--featured-vignette-strength, .35);
+}
+
+.article-card--glasshouse .article-card__media,
+.product-card--glasshouse .product-card__media,
+.product-card--reveal .product-card__media {
+  position: relative;
+}
+
+.article-card--glasshouse .article-card__media::after,
+.product-card--glasshouse .product-card__media::after,
+.product-card--reveal .product-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--card-photo-scrim);
+}
+
+:is(
+  .botanical-collection-card__shade,
+  .article-card__media,
+  .product-card__media
+) {
+  --card-photo-scrim:
+    radial-gradient(
+      ellipse at center,
+      transparent 18%,
+      rgb(0 0 0 / var(--photo-vignette-strength, 0)) 100%
+    ),
+    linear-gradient(
+      to top,
+      rgb(0 0 0 / var(--photo-overlay-darkness, 0)),
+      rgb(0 0 0 / calc(var(--photo-overlay-darkness, 0) * .5)) 45%,
+      transparent 100%
+    );
 }

@@ -95,76 +95,8 @@
   "class": "featured-products-section",
   "settings": [
     {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "Color scheme",
-      "default": "scheme-1"
-    },
-    {
       "type": "header",
-      "content": "Content colors"
-    },
-    {
-      "type": "checkbox",
-      "id": "use_heading_color_scheme",
-      "label": "Use separate heading color scheme",
-      "default": false
-    },
-    {
-      "type": "color_scheme",
-      "id": "heading_color_scheme",
-      "label": "Heading color scheme",
-      "default": "scheme-1"
-    },
-    {
-      "type": "checkbox",
-      "id": "use_card_color_scheme",
-      "label": "Use separate card color scheme",
-      "default": false
-    },
-    {
-      "type": "color_scheme",
-      "id": "card_color_scheme",
-      "label": "Card color scheme",
-      "default": "scheme-1"
-    },
-    {
-      "type": "select",
-      "id": "heading_alignment",
-      "label": "Heading alignment",
-      "options": [
-        {
-          "value": "left",
-          "label": "Left"
-        },
-        {
-          "value": "center",
-          "label": "Center"
-        },
-        {
-          "value": "right",
-          "label": "Right"
-        }
-      ],
-      "default": "left"
-    },
-    {
-      "type": "text",
-      "id": "eyebrow",
-      "label": "Eyebrow",
-      "default": "FRESH FROM THE GREENHOUSE"
-    },
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Heading",
-      "default": "Something worth growing."
-    },
-    {
-      "type": "richtext",
-      "id": "description",
-      "label": "Description",
-      "default": "<p>Meet the plants and growing essentials catching our eye.</p>"
+      "content": "Content source"
     },
     {
       "type": "select",
@@ -205,6 +137,80 @@
       "default": 8
     },
     {
+      "type": "header",
+      "content": "Heading and colors"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "FRESH FROM THE GREENHOUSE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Something worth growing."
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Meet the plants and growing essentials catching our eye.</p>"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_heading_color_scheme",
+      "label": "Use separate heading color scheme",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "heading_color_scheme",
+      "label": "Heading color scheme",
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.use_heading_color_scheme }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_card_color_scheme",
+      "label": "Use separate card color scheme",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "card_color_scheme",
+      "label": "Card color scheme",
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.use_card_color_scheme }}"
+    },
+    {
       "type": "checkbox",
       "id": "show_view_all",
       "label": "Show View all link",
@@ -213,7 +219,33 @@
     },
     {
       "type": "header",
-      "content": "Responsive display"
+      "content": "Layout and spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full-width content",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
     },
     {
       "type": "select",
@@ -230,6 +262,15 @@
         }
       ],
       "default": "grid"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Desktop columns",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
     },
     {
       "type": "select",
@@ -249,6 +290,23 @@
     },
     {
       "type": "select",
+      "id": "mobile_columns",
+      "label": "Mobile grid columns",
+      "options": [
+        {
+          "value": "1",
+          "label": "One"
+        },
+        {
+          "value": "2",
+          "label": "Two"
+        }
+      ],
+      "default": "2",
+      "visible_if": "{{ section.settings.mobile_layout == 'grid' }}"
+    },
+    {
+      "type": "select",
       "id": "mobile_visible",
       "label": "Mobile carousel cards",
       "options": [
@@ -261,7 +319,22 @@
           "label": "Two"
         }
       ],
-      "default": "1"
+      "default": "1",
+      "visible_if": "{{ section.settings.mobile_layout == 'carousel' }}"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Card spacing",
+      "min": 0,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Carousel navigation"
     },
     {
       "type": "range",
@@ -271,7 +344,8 @@
       "max": 100,
       "step": 5,
       "unit": "px",
-      "default": 40
+      "default": 40,
+      "visible_if": "{{ section.settings.desktop_layout == 'carousel' }}"
     },
     {
       "type": "range",
@@ -281,13 +355,52 @@
       "max": 100,
       "step": 5,
       "unit": "px",
-      "default": 40
+      "default": 40,
+      "visible_if": "{{ section.settings.mobile_layout == 'carousel' }}"
     },
     {
       "type": "checkbox",
       "id": "show_arrows",
       "label": "Show carousel arrows",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "arrow_size",
+      "label": "Arrow size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium",
+      "visible_if": "{{ section.settings.show_arrows }}"
+    },
+    {
+      "type": "select",
+      "id": "arrow_placement",
+      "label": "Arrow placement",
+      "options": [
+        {
+          "value": "above",
+          "label": "Above cards"
+        },
+        {
+          "value": "below",
+          "label": "Below cards"
+        }
+      ],
+      "default": "above",
+      "visible_if": "{{ section.settings.show_arrows }}"
     },
     {
       "type": "select",
@@ -311,7 +424,8 @@
           "label": "Glass"
         }
       ],
-      "default": "inherit"
+      "default": "inherit",
+      "visible_if": "{{ section.settings.show_arrows }}"
     },
     {
       "type": "select",
@@ -331,222 +445,12 @@
           "label": "Rounded"
         }
       ],
-      "default": "inherit"
-    },
-    {
-      "type": "select",
-      "id": "arrow_size",
-      "label": "Arrow size",
-      "options": [
-        {
-          "value": "small",
-          "label": "Small"
-        },
-        {
-          "value": "medium",
-          "label": "Medium"
-        },
-        {
-          "value": "large",
-          "label": "Large"
-        }
-      ],
-      "default": "medium"
-    },
-    {
-      "type": "select",
-      "id": "arrow_placement",
-      "label": "Arrow placement",
-      "options": [
-        {
-          "value": "above",
-          "label": "Above cards"
-        },
-        {
-          "value": "below",
-          "label": "Below cards"
-        }
-      ],
-      "default": "above"
+      "default": "inherit",
+      "visible_if": "{{ section.settings.show_arrows }}"
     },
     {
       "type": "header",
-      "content": "Layout"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "label": "Top spacing",
-      "min": 0,
-      "max": 160,
-      "step": 4,
-      "unit": "px",
-      "default": 80
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "label": "Bottom spacing",
-      "min": 0,
-      "max": 160,
-      "step": 4,
-      "unit": "px",
-      "default": 80
-    },
-    {
-      "type": "checkbox",
-      "id": "full_width",
-      "label": "Full-width content",
-      "default": false
-    },
-    {
-      "type": "range",
-      "id": "columns",
-      "label": "Desktop columns",
-      "min": 2,
-      "max": 5,
-      "step": 1,
-      "default": 4
-    },
-    {
-      "type": "select",
-      "id": "mobile_columns",
-      "label": "Mobile columns",
-      "options": [
-        {
-          "value": "1",
-          "label": "One"
-        },
-        {
-          "value": "2",
-          "label": "Two"
-        }
-      ],
-      "default": "2"
-    },
-    {
-      "type": "range",
-      "id": "gap",
-      "label": "Card spacing",
-      "min": 0,
-      "max": 48,
-      "step": 4,
-      "unit": "px",
-      "default": 24
-    },
-    {
-      "type": "header",
-      "content": "Product cards"
-    },
-    {
-      "type": "select",
-      "id": "card_presentation",
-      "label": "Card presentation",
-      "options": [
-        {
-          "value": "shop",
-          "label": "Shop"
-        },
-        {
-          "value": "discover",
-          "label": "Discover"
-        },
-        {
-          "value": "minimal",
-          "label": "Minimal"
-        }
-      ],
-      "default": "shop"
-    },
-    {
-      "type": "select",
-      "id": "title_lines",
-      "label": "Product title lines",
-      "options": [
-        {
-          "value": "1",
-          "label": "1 line"
-        },
-        {
-          "value": "2",
-          "label": "2 lines"
-        },
-        {
-          "value": "3",
-          "label": "3 lines"
-        },
-        {
-          "value": "4",
-          "label": "4 lines"
-        }
-      ],
-      "default": "2"
-    },
-    {
-      "type": "select",
-      "id": "description_lines",
-      "label": "Product description lines",
-      "options": [
-        {
-          "value": "1",
-          "label": "1 line"
-        },
-        {
-          "value": "2",
-          "label": "2 lines"
-        },
-        {
-          "value": "3",
-          "label": "3 lines"
-        },
-        {
-          "value": "4",
-          "label": "4 lines"
-        },
-        {
-          "value": "5",
-          "label": "5 lines"
-        }
-      ],
-      "default": "3"
-    },
-    {
-      "type": "checkbox",
-      "id": "glass",
-      "label": "Use glass cards",
-      "default": false
-    },
-    {
-      "type": "select",
-      "id": "glass_material",
-      "label": "Glass material",
-      "options": [
-        {
-          "value": "default",
-          "label": "Global glass"
-        },
-        {
-          "value": "clear",
-          "label": "Clear"
-        },
-        {
-          "value": "mist",
-          "label": "Mist"
-        },
-        {
-          "value": "cloudlight",
-          "label": "Cloudlight"
-        },
-        {
-          "value": "canopy",
-          "label": "Canopy"
-        },
-        {
-          "value": "shelter",
-          "label": "Shelter"
-        }
-      ],
-      "default": "default"
+      "content": "Card appearance"
     },
     {
       "type": "select",
@@ -597,6 +501,122 @@
         }
       ],
       "default": "portrait"
+    },
+    {
+      "type": "checkbox",
+      "id": "glass",
+      "label": "Use glass cards",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "glass_material",
+      "label": "Glass material",
+      "options": [
+        {
+          "value": "default",
+          "label": "Global glass"
+        },
+        {
+          "value": "clear",
+          "label": "Clear"
+        },
+        {
+          "value": "mist",
+          "label": "Mist"
+        },
+        {
+          "value": "cloudlight",
+          "label": "Cloudlight"
+        },
+        {
+          "value": "canopy",
+          "label": "Canopy"
+        },
+        {
+          "value": "shelter",
+          "label": "Shelter"
+        }
+      ],
+      "default": "default",
+      "visible_if": "{{ section.settings.glass }}"
+    },
+    {
+      "type": "header",
+      "content": "Content details"
+    },
+    {
+      "type": "select",
+      "id": "card_presentation",
+      "label": "Card presentation",
+      "options": [
+        {
+          "value": "shop",
+          "label": "Shop"
+        },
+        {
+          "value": "discover",
+          "label": "Discover"
+        },
+        {
+          "value": "minimal",
+          "label": "Minimal"
+        }
+      ],
+      "default": "shop"
+    },
+    {
+      "type": "select",
+      "id": "title_lines",
+      "label": "Title lines",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 line"
+        },
+        {
+          "value": "2",
+          "label": "2 lines"
+        },
+        {
+          "value": "3",
+          "label": "3 lines"
+        },
+        {
+          "value": "4",
+          "label": "4 lines"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "description_lines",
+      "label": "Product description lines",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 line"
+        },
+        {
+          "value": "2",
+          "label": "2 lines"
+        },
+        {
+          "value": "3",
+          "label": "3 lines"
+        },
+        {
+          "value": "4",
+          "label": "4 lines"
+        },
+        {
+          "value": "5",
+          "label": "5 lines"
+        }
+      ],
+      "default": "3",
+      "visible_if": "{{ section.settings.card_presentation == 'discover' }}"
     },
     {
       "type": "checkbox",

@@ -1017,5 +1017,40 @@
         "default": "subtle"
       }
     ]
+  },
+  {
+    "name": "Photographic cards",
+    "settings": [
+      {
+        "type": "range",
+        "id": "card_overlay_darkness",
+        "label": "Photo overlay darkness",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "card_photo_vignette",
+        "label": "Photo vignette",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "soft",
+            "label": "Soft"
+          },
+          {
+            "value": "dramatic",
+            "label": "Dramatic"
+          }
+        ],
+        "default": "none"
+      }
+    ]
   }
 ]
