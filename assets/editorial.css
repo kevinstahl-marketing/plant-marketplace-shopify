@@ -9,8 +9,14 @@
   color: var(--color-foreground);
 
   padding-block:
-    var(--editorial-padding-top, 64px)
-    var(--editorial-padding-bottom, 64px);
+    calc(
+      var(--editorial-padding-top, var(--global-section-spacing))
+      * var(--responsive-spacing-scale)
+    )
+    calc(
+      var(--editorial-padding-bottom, var(--global-section-spacing))
+      * var(--responsive-spacing-scale)
+    );
 }
 
 .editorial-section--narrow {
@@ -203,9 +209,7 @@
 
 @media (max-width: 749px) {
   .editorial-section {
-    padding-block:
-      min(var(--editorial-padding-top, 64px), 48px)
-      min(var(--editorial-padding-bottom, 64px), 48px);
+
   }
 
   .editorial-heading {
