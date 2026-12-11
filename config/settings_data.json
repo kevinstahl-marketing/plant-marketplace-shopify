@@ -13,6 +13,7 @@
     "search_dropdown_material": "shelter",
     "cart_drawer_material": "inherit",
     "article_card_glass": true,
+    "navigation_arrow_style": "outline",
     "sections": {
       "cart-drawer": {
         "type": "cart-drawer",
