@@ -12,6 +12,7 @@
     "overlay_material": "mist",
     "search_dropdown_material": "shelter",
     "cart_drawer_material": "inherit",
+    "article_card_glass": true,
     "sections": {
       "cart-drawer": {
         "type": "cart-drawer",

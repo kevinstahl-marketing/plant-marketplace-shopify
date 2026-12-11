@@ -17,7 +17,7 @@
           "settings": {
             "direction": "column",
             "alignment": "stretch",
-            "justify": "center",
+            "justify": "space-around",
             "wrap": "nowrap",
             "gap": 20,
             "width_mode": "fill",
@@ -31,10 +31,10 @@
             "mobile_wrap": "wrap",
             "mobile_width": 100,
             "mobile_width_mode": "fill",
-            "mobile_justify": "flex-start",
+            "mobile_justify": "space-between",
             "mobile_gap": 16,
-            "mobile_padding_x": 20,
-            "mobile_padding_y": 24,
+            "mobile_padding_x": 16,
+            "mobile_padding_y": 0,
             "radius": 24,
             "material": "mist",
             "custom_glass": false,
@@ -117,7 +117,7 @@
                 "font_size": 16,
                 "mobile_font_size": 16,
                 "show_button": false,
-                "width": 600,
+                "width": 900,
                 "glass": "default",
                 "block_width": "100%",
                 "block_position": "auto",
@@ -131,8 +131,8 @@
               "settings": {
                 "label": "Explore the marketplace",
                 "link": "shopify://collections",
-                "style": "primary",
-                "block_width": "100%",
+                "style": "outline",
+                "block_width": "fit-content",
                 "block_position": "center",
                 "mobile_block_width": "fit-content",
                 "mobile_block_position": "auto"
@@ -147,7 +147,7 @@
                 "alignment": "flex-start",
                 "justify": "flex-start",
                 "wrap": "wrap",
-                "gap": 0,
+                "gap": 6,
                 "width_mode": "fill",
                 "width": 100,
                 "max_width": 1500,
@@ -155,10 +155,10 @@
                 "padding_x": 0,
                 "padding_y": 0,
                 "mobile_direction": "row",
-                "mobile_alignment": "center",
+                "mobile_alignment": "flex-start",
                 "mobile_wrap": "wrap",
                 "mobile_width": 100,
-                "mobile_width_mode": "fit",
+                "mobile_width_mode": "fill",
                 "mobile_justify": "flex-start",
                 "mobile_gap": 0,
                 "mobile_padding_x": 0,
@@ -642,6 +642,40 @@
         "show_vendor": false,
         "show_badges": true
       }
+    },
+    "featured_articles_hLfzJD": {
+      "type": "featured-articles",
+      "name": "Field journal",
+      "settings": {
+        "blog": "the-growing-journal",
+        "use_current_blog": false,
+        "exclude_current_article": true,
+        "heading": "A little deeper into the green.",
+        "eyebrow": "THE FIELD JOURNAL",
+        "description": "<p>Growing guides, botanical discoveries, and stories worth sharing.</p>",
+        "color_scheme": "scheme-1",
+        "full_width": false,
+        "heading_alignment": "left",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "columns": 3,
+        "tablet_columns": 2,
+        "mobile_columns": "1",
+        "gap": 16,
+        "article_limit": 3,
+        "show_view_all": true,
+        "use_global_card_settings": true,
+        "show_image": true,
+        "show_date": false,
+        "show_author": false,
+        "show_excerpt": true,
+        "show_tag": true,
+        "glass": false,
+        "glass_material": "default",
+        "image_ratio": "1.5",
+        "custom_card_radius": false,
+        "card_radius": 16
+      }
     }
   },
   "order": [
@@ -649,6 +683,7 @@
     "featured_collections",
     "featured_products_Ap6HUQ",
     "composition_nKA8QT",
-    "featured_products_fhNEGX"
+    "featured_products_fhNEGX",
+    "featured_articles_hLfzJD"
   ]
 }
