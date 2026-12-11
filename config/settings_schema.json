@@ -794,6 +794,26 @@
       },
       {
         "type": "select",
+        "id": "article_card_appearance",
+        "label": "Default card appearance",
+        "options": [
+          {
+            "value": "editorial",
+            "label": "Editorial"
+          },
+          {
+            "value": "glasshouse",
+            "label": "Glasshouse"
+          },
+          {
+            "value": "minimal",
+            "label": "Minimal"
+          }
+        ],
+        "default": "editorial"
+      },
+      {
+        "type": "select",
         "id": "article_card_image_ratio",
         "label": "Default image ratio",
         "options": [

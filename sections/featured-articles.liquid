@@ -23,10 +23,15 @@
         {% endif %}
       {% endif %}
 
+      <div
+        data-carousel-item
+        class="featured-articles__item{% if section.settings.use_card_color_scheme %} color-{{ section.settings.card_color_scheme }}{% endif %}"
+      >
       {% render 'article-card',
         article: candidate,
         heading_level: 'h3',
         use_global_settings: section.settings.use_global_card_settings,
+        appearance: section.settings.card_appearance,
         show_image: section.settings.show_image,
         show_date: section.settings.show_date,
         show_author: section.settings.show_author,
@@ -35,6 +40,8 @@
         glass: section.settings.glass,
         glass_material: section.settings.glass_material
       %}
+
+      </div>
 
       {% assign rendered_articles = rendered_articles | plus: 1 %}
 
@@ -48,7 +55,12 @@
 
 {% if rendered_articles > 0 or request.design_mode %}
   <section
-    class="editorial-section full-width color-{{ section.settings.color_scheme }}"
+    id="FeaturedArticles-{{ section.id }}"
+    class="editorial-section featured-articles full-width color-{{ section.settings.color_scheme }}"
+    data-carousel
+    data-desktop-layout="{{ section.settings.desktop_layout | default: 'grid' }}"
+    data-mobile-layout="{{ section.settings.mobile_layout | default: 'grid' }}"
+    data-heading-alignment="{{ section.settings.heading_alignment }}"
     style="
       --editorial-padding-top: {{ section.settings.padding_top }}px;
       --editorial-padding-bottom: {{ section.settings.padding_bottom }}px;
@@ -56,43 +68,72 @@
       --grid-tablet-columns: {{ section.settings.tablet_columns }};
       --grid-mobile-columns: {{ section.settings.mobile_columns }};
       --grid-gap: {{ section.settings.gap }}px;
+      --carousel-columns: {{ section.settings.columns }};
+      --carousel-mobile-columns: {{ section.settings.mobile_columns }};
+      --carousel-mobile-visible: {{ section.settings.mobile_visible }};
+      --carousel-desktop-peek: {{ section.settings.desktop_peek }}px;
+      --carousel-mobile-peek: {{ section.settings.mobile_peek }}px;
+      --carousel-gap: {{ section.settings.gap }}px;
       {% unless section.settings.use_global_card_settings %}
+      --article-title-lines: {{ section.settings.title_lines }};
+      --article-excerpt-lines: {{ section.settings.excerpt_lines }};
         {% unless section.settings.image_ratio == 'global' %}
           --article-image-ratio: {{ section.settings.image_ratio }};
         {% endunless %}
-        {% if section.settings.custom_card_radius %}
-          --article-card-radius: {{ section.settings.card_radius }}px;
-        {% endif %}
+
       {% endunless %}
     "
   >
     <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
 
-      {% render 'editorial-heading',
-        title: heading,
-        eyebrow: section.settings.eyebrow,
-        description: section.settings.description,
-        alignment: section.settings.heading_alignment,
-        heading_level: 'h2'
-      %}
+      <div class="featured-articles__heading">
+        {% render 'editorial-heading',
+          title: heading,
+          eyebrow: section.settings.eyebrow,
+          description: section.settings.description,
+          alignment: section.settings.heading_alignment,
+          heading_level: 'h2'
+        %}
+
+        {% if rendered_articles > 0 and section.settings.show_view_all %}
+          <a
+            class="featured-articles__view-all"
+            href="{{ selected_blog.url }}"
+          >
+            {{ 'blog.view_all' | t }}
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        {% endif %}
+      </div>
 
       {% if rendered_articles > 0 %}
 
-        <div class="layout-grid">
+        {% assign track_id = 'ArticlesTrack-' | append: section.id %}
 
+        {% capture navigation %}
+          {% render 'carousel-controls',
+            track_id: track_id,
+            label: 'articles',
+            style: 'inherit',
+            shape: 'inherit',
+            size: section.settings.arrow_size
+          %}
+        {% endcapture %}
+
+        {% if section.settings.show_arrows and section.settings.arrow_placement == 'above' %}
+          {{ navigation }}
+        {% endif %}
+
+        <div
+          id="{{ track_id }}"
+          data-carousel-track
+          aria-label="{{ heading | escape }}"
+        >
           {{ article_cards }}
-
         </div>
 
-        {% if section.settings.show_view_all %}
-          <div class="editorial-actions editorial-actions--{{ section.settings.heading_alignment }}">
-            <a
-              href="{{ selected_blog.url }}"
-              class="ui-button ui-button--secondary"
-            >
-              {{ 'blog.view_all' | t }}
-            </a>
-          </div>
+        {% if section.settings.show_arrows and section.settings.arrow_placement == 'below' %}
+          {{ navigation }}
         {% endif %}
 
       {% elsif request.design_mode %}
@@ -157,6 +198,18 @@
     },
     {
       "type": "checkbox",
+      "id": "use_card_color_scheme",
+      "label": "Use separate card color scheme",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "card_color_scheme",
+      "label": "Card color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
       "id": "full_width",
       "label": "Full width",
       "default": false
@@ -200,6 +253,120 @@
       "step": 4,
       "default": 64,
       "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Browsing layout"
+    },
+    {
+      "type": "select",
+      "id": "desktop_layout",
+      "label": "Desktop layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid"
+        },
+        {
+          "value": "carousel",
+          "label": "Carousel"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Mobile layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid"
+        },
+        {
+          "value": "carousel",
+          "label": "Carousel"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "select",
+      "id": "mobile_visible",
+      "label": "Mobile carousel cards",
+      "options": [
+        {
+          "value": "1",
+          "label": "One"
+        },
+        {
+          "value": "2",
+          "label": "Two"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "range",
+      "id": "desktop_peek",
+      "label": "Desktop next-card preview",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_peek",
+      "label": "Mobile next-card preview",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show carousel arrows",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "arrow_size",
+      "label": "Arrow size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "arrow_placement",
+      "label": "Arrow placement",
+      "options": [
+        {
+          "value": "above",
+          "label": "Above cards"
+        },
+        {
+          "value": "below",
+          "label": "Below cards"
+        }
+      ],
+      "default": "above"
     },
     {
       "type": "range",
@@ -269,6 +436,73 @@
       "id": "use_global_card_settings",
       "label": "Use global article card settings",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "card_appearance",
+      "label": "Card appearance",
+      "options": [
+        {
+          "value": "editorial",
+          "label": "Editorial"
+        },
+        {
+          "value": "glasshouse",
+          "label": "Glasshouse"
+        },
+        {
+          "value": "minimal",
+          "label": "Minimal"
+        }
+      ],
+      "default": "editorial",
+      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
+    },
+    {
+      "type": "select",
+      "id": "title_lines",
+      "label": "Title lines",
+      "options": [
+        {
+          "value": "2",
+          "label": "2 lines"
+        },
+        {
+          "value": "3",
+          "label": "3 lines"
+        },
+        {
+          "value": "4",
+          "label": "4 lines"
+        }
+      ],
+      "default": "3",
+      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
+    },
+    {
+      "type": "select",
+      "id": "excerpt_lines",
+      "label": "Excerpt lines",
+      "options": [
+        {
+          "value": "2",
+          "label": "2 lines"
+        },
+        {
+          "value": "3",
+          "label": "3 lines"
+        },
+        {
+          "value": "4",
+          "label": "4 lines"
+        },
+        {
+          "value": "5",
+          "label": "5 lines"
+        }
+      ],
+      "default": "3",
+      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
     },
     {
       "type": "checkbox",
@@ -373,24 +607,6 @@
       ],
       "default": "global",
       "visible_if": "{{ section.settings.use_global_card_settings == false }}"
-    },
-    {
-      "type": "checkbox",
-      "id": "custom_card_radius",
-      "label": "Override card corner radius",
-      "default": false,
-      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
-    },
-    {
-      "type": "range",
-      "id": "card_radius",
-      "label": "Card corner radius",
-      "min": 0,
-      "max": 40,
-      "step": 2,
-      "default": 16,
-      "unit": "px",
-      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
     }
   ],
   "presets": [
@@ -422,15 +638,25 @@
         "columns": 3,
         "tablet_columns": 2,
         "mobile_columns": "1",
-        "article_limit": 3,
+        "article_limit": 6,
         "use_global_card_settings": false,
         "show_image": true,
         "show_date": false,
         "show_author": false,
-        "show_excerpt": true,
+        "show_excerpt": false,
         "show_tag": true,
-        "glass": false,
-        "image_ratio": "1.5"
+        "glass": true,
+        "image_ratio": "0.8",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "mobile_visible": "1",
+        "desktop_peek": 40,
+        "mobile_peek": 60,
+        "show_arrows": true,
+        "arrow_placement": "below",
+        "card_appearance": "glasshouse",
+        "glass_material": "shelter",
+        "title_lines": "3"
       }
     }
   ]

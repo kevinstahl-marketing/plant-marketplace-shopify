@@ -142,3 +142,159 @@
     transition: none;
   }
 }
+
+/* Editorial appearance system.
+   Content remains readable without hover or interaction. */
+
+.article-card {
+  --card-radius: var(
+    --article-card-radius,
+    var(--global-article-card-radius, var(--radius-lg))
+  );
+  --glass-radius-override: var(--card-radius);
+  isolation: isolate;
+}
+
+.article-card__title,
+.article-card__excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.article-card__title {
+  font-family: var(--font-heading);
+  -webkit-line-clamp: var(--article-title-lines, 3);
+}
+
+.article-card__excerpt {
+  margin: 0;
+  line-height: 1.5;
+  -webkit-line-clamp: var(--article-excerpt-lines, 3);
+}
+
+.article-card__category {
+  margin: 0;
+}
+
+.article-card__action {
+  padding-block-start: var(--space-2);
+}
+
+.article-card__action > span {
+  flex-shrink: 0;
+  font-size: var(--text-lg);
+  transition: transform var(--transition-base);
+}
+
+/* Quiet, borderless editorial discovery. */
+
+.article-card--minimal {
+  background: transparent;
+  border: 0;
+}
+
+.article-card--minimal .article-card__media {
+  border-radius: var(--card-radius);
+}
+
+.article-card--minimal .article-card__content {
+  padding-block: var(--space-3);
+  padding-inline: 0;
+  gap: var(--space-2);
+}
+
+/* Photographic editorial cards.
+   Grid stacking preserves the natural content dimensions. */
+
+.article-card--glasshouse {
+  border: 0;
+}
+
+.article-card--glasshouse .article-card__link {
+  display: grid;
+  grid-template-areas: "stack";
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+}
+
+.article-card--glasshouse .article-card__media {
+  grid-area: stack;
+  align-self: stretch;
+  min-height: 0;
+}
+
+.article-card--glasshouse .article-card__content {
+  grid-area: stack;
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  margin: var(--card-overlay-inset);
+  padding: var(--card-padding);
+  border-radius: var(--radius-md);
+  --glass-radius-override: var(--radius-md);
+}
+
+.article-card--glasshouse
+.article-card__content:not(.glass-surface) {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  border: 1px solid var(--color-border);
+}
+
+
+
+.article-card--glasshouse .glass-surface :is(
+  .article-card__category,
+  .article-card__excerpt,
+  .article-metadata
+) {
+  color: inherit;
+}
+
+.article-card--glasshouse .article-card__title {
+  font-size: var(--type-overlay-heading);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+@container article-card (max-width: 240px) {
+  .article-card--glasshouse .article-card__content {
+    margin: var(--card-compact-inset);
+    padding: var(--card-compact-padding);
+    gap: var(--card-compact-gap);
+  }
+
+  .article-card--glasshouse .article-card__title {
+    font-size: calc(var(--text-base) * var(--heading-scale));
+  }
+
+  .article-card__category {
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .article-card__link:hover .article-card__action > span {
+    transform: translateX(var(--space-1));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-card__action > span {
+    transition: none;
+  }
+}
+
+
+/* Photographic cards retain a compact reading panel. */
+
+.article-card--glasshouse .article-card__content {
+  gap: var(--space-2);
+}
+
+.article-card--glasshouse .article-card__action {
+  margin-block-start: 0;
+  padding-block-start: var(--space-1);
+}

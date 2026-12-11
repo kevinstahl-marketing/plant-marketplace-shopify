@@ -11,6 +11,7 @@
   @param {boolean} [glass] - Enable shared glass material
   @param {string} [glass_material] - Shared material name
   @param {string} [heading_level] - Semantic heading level
+  @param {string} [appearance] - Editorial, glasshouse or minimal
 {% enddoc %}
 
 {% liquid
@@ -22,6 +23,7 @@
     assign show_tag = settings.article_card_show_tag
     assign glass = settings.article_card_glass
     assign glass_material = settings.article_card_glass_material
+    assign appearance = settings.article_card_appearance
   endunless
 
   assign level = heading_level | default: 'h2'
@@ -30,12 +32,24 @@
     assign level = 'h2'
   endunless
 
+  assign card_appearance = appearance | default: 'editorial'
+
+  unless card_appearance == 'editorial' or card_appearance == 'glasshouse' or card_appearance == 'minimal'
+    assign card_appearance = 'editorial'
+  endunless
+
+  if card_appearance == 'glasshouse'
+    if show_image == false or article.image == blank
+      assign card_appearance = 'editorial'
+    endif
+  endif
+
   assign material = glass_material | default: 'default'
 
   assign excerpt = article.excerpt_or_content | strip_html | truncatewords: 28
 %}
 
-<article class="article-card{% if glass %} glass-surface glass-surface--{{ material }}{% endif %}">
+<article class="article-card article-card--{{ card_appearance }}{% if glass and card_appearance == 'editorial' %} glass-surface glass-surface--{{ material }}{% endif %}">
 
   <a
     class="article-card__link"
@@ -62,7 +76,7 @@
       </div>
     {% endif %}
 
-    <div class="article-card__content">
+    <div class="article-card__content{% if glass and card_appearance == 'glasshouse' %} glass-surface glass-surface--{{ material }}{% endif %}">
 
       {% if show_tag and article.tags.size > 0 %}
         <p class="article-card__category">

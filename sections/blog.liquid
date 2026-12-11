@@ -15,6 +15,8 @@
     --grid-mobile-columns: {{ section.settings.mobile_columns }};
     --grid-gap: {{ section.settings.gap }}px;
     {% unless section.settings.use_global_card_settings %}
+      --article-title-lines: {{ section.settings.title_lines }};
+      --article-excerpt-lines: {{ section.settings.excerpt_lines }};
       --article-image-ratio: {{ section.settings.image_ratio }};
       --article-card-radius: {{ section.settings.card_radius }}px;
     {% endunless %}
@@ -85,6 +87,7 @@
             {% render 'article-card',
               article: article,
               use_global_settings: section.settings.use_global_card_settings,
+        appearance: section.settings.card_appearance,
               show_image: section.settings.show_image,
               show_date: section.settings.show_date,
               show_author: section.settings.show_author,
@@ -282,6 +285,73 @@
       "id": "use_global_card_settings",
       "label": "Use global article card settings",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "card_appearance",
+      "label": "Card appearance",
+      "options": [
+        {
+          "value": "editorial",
+          "label": "Editorial"
+        },
+        {
+          "value": "glasshouse",
+          "label": "Glasshouse"
+        },
+        {
+          "value": "minimal",
+          "label": "Minimal"
+        }
+      ],
+      "default": "editorial",
+      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
+    },
+    {
+      "type": "select",
+      "id": "title_lines",
+      "label": "Title lines",
+      "options": [
+        {
+          "value": "2",
+          "label": "2 lines"
+        },
+        {
+          "value": "3",
+          "label": "3 lines"
+        },
+        {
+          "value": "4",
+          "label": "4 lines"
+        }
+      ],
+      "default": "3",
+      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
+    },
+    {
+      "type": "select",
+      "id": "excerpt_lines",
+      "label": "Excerpt lines",
+      "options": [
+        {
+          "value": "2",
+          "label": "2 lines"
+        },
+        {
+          "value": "3",
+          "label": "3 lines"
+        },
+        {
+          "value": "4",
+          "label": "4 lines"
+        },
+        {
+          "value": "5",
+          "label": "5 lines"
+        }
+      ],
+      "default": "3",
+      "visible_if": "{{ section.settings.use_global_card_settings == false }}"
     },
     {
       "type": "select",
