@@ -1,9 +1,17 @@
+/* Resolve carousel spacing once for both track and items. */
+[data-carousel] {
+  --carousel-effective-gap: calc(
+    var(--carousel-gap, var(--global-grid-spacing))
+    * var(--responsive-spacing-scale)
+  );
+}
+
 /* Shared carousel/grid layout — content agnostic. */
 
 [data-carousel-track] {
   display: grid;
   grid-template-columns: repeat(var(--carousel-columns, 3), minmax(0, 1fr));
-  gap: var(--carousel-gap, 24px);
+  gap: var(--carousel-effective-gap);
 }
 
 [data-carousel-item] {
@@ -41,7 +49,7 @@
       0px,
       calc(
         (100% - var(--carousel-desktop-peek) -
-        (var(--carousel-columns) - 1) * var(--carousel-gap))
+        (var(--carousel-columns) - 1) * var(--carousel-effective-gap))
         / var(--carousel-columns)
       )
     );
@@ -64,7 +72,7 @@
   [data-carousel-item] {
     flex: 0 0 calc(
       (100% - var(--carousel-desktop-peek, 40px) -
-      var(--carousel-gap, 24px))
+      var(--carousel-effective-gap))
       / 2
     );
     scroll-snap-align: start;
@@ -95,7 +103,7 @@
       0px,
       calc(
         (100% - var(--carousel-mobile-peek) -
-        (var(--carousel-mobile-visible) - 1) * var(--carousel-gap))
+        (var(--carousel-mobile-visible) - 1) * var(--carousel-effective-gap))
         / var(--carousel-mobile-visible)
       )
     );
