@@ -2,6 +2,12 @@
 
 {% liquid
   assign form_id = 'ContactForm-' | append: section.id
+
+  assign grower_inquiry = false
+
+  if template.name == 'page' and template.suffix == 'grow-with-us'
+    assign grower_inquiry = true
+  endif
 %}
 
 <section
@@ -114,9 +120,73 @@
             >
           {% endif %}
 
+          {% if grower_inquiry %}
+
+            <div class="editorial-form__row">
+
+              <div class="editorial-form__field">
+                <label for="{{ form_id }}-business">
+                  Nursery or business (optional)
+                </label>
+                <input
+                  class="ui-input"
+                  type="text"
+                  id="{{ form_id }}-business"
+                  name="contact[Business]"
+                  autocomplete="organization"
+                >
+              </div>
+
+              <div class="editorial-form__field">
+                <label for="{{ form_id }}-location">
+                  City and state *
+                </label>
+                <input
+                  class="ui-input"
+                  type="text"
+                  id="{{ form_id }}-location"
+                  name="contact[Location]"
+                  required
+                >
+              </div>
+
+            </div>
+
+            <div class="editorial-form__field">
+              <label for="{{ form_id }}-website">
+                Website or social media (optional)
+              </label>
+              <input
+                class="ui-input"
+                type="text"
+                id="{{ form_id }}-website"
+                name="contact[Website or social media]"
+              >
+            </div>
+
+            <div class="editorial-form__field">
+              <label for="{{ form_id }}-plants">
+                What do you grow? *
+              </label>
+              <input
+                class="ui-input"
+                type="text"
+                id="{{ form_id }}-plants"
+                name="contact[Plant types]"
+                placeholder="Fruit trees, rare aroids, seeds, cuttings..."
+                required
+              >
+            </div>
+
+          {% endif %}
+
           <div class="editorial-form__field">
             <label for="{{ form_id }}-message">
-              {{ 'contact.message' | t }} *
+              {% if grower_inquiry %}
+                Tell us about your available inventory *
+              {% else %}
+                {{ 'contact.message' | t }} *
+              {% endif %}
             </label>
 
             <textarea
@@ -133,7 +203,11 @@
               type="submit"
               class="ui-button ui-button--primary"
             >
-              {{ 'contact.submit' | t }}
+              {% if grower_inquiry %}
+                Submit grower inquiry
+              {% else %}
+                {{ 'contact.submit' | t }}
+              {% endif %}
             </button>
           </div>
 

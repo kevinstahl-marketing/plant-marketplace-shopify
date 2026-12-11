@@ -1,0 +1,40 @@
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "settings": {
+        "show_title": true,
+        "eyebrow": "PARTNER WITH RARE AND ROOTED",
+        "description": "<p>Good things grow together. Share what you grow with a community of curious plant lovers.</p><p>Whether you're a backyard grower, a passionate collector, or an independent nursery, we'd love to hear from you.</p><p>Tell us about your plants and available inventory. We'll get in touch to discuss pricing, fulfillment, and how we might work together.</p>",
+        "color_scheme": "scheme-3",
+        "full_width": false,
+        "content_width": "standard",
+        "heading_alignment": "left",
+        "padding_top": 80,
+        "padding_bottom": 64
+      }
+    },
+    "inquiry": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Tell us what you grow.",
+        "eyebrow": "LET'S GET TO KNOW YOU",
+        "description": "<p>Start with a few details about your growing operation. This is an inquiry, not a commitment to sell.</p>",
+        "inquiry_type": "Grower partnership",
+        "show_phone": true,
+        "color_scheme": "scheme-1",
+        "full_width": false,
+        "content_width": "standard",
+        "heading_alignment": "left",
+        "padding_top": 64,
+        "padding_bottom": 80,
+        "glass": true,
+        "glass_material": "mist"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "inquiry"
+  ]
+}
