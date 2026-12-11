@@ -15,6 +15,13 @@
     --font-heading--family: {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
     --font-heading--weight: {{ settings.type_heading_font.weight }};
     --body-font-size: {{ settings.body_font_size }}px;
+    --body-type-scale: {{ settings.body_font_size | default: 16 | divided_by: 16.0 }};
+    --heading-scale: {{ settings.heading_scale | default: 100 | divided_by: 100.0 }};
+    --mobile-heading-scale: {{ settings.mobile_heading_scale | default: 75 | divided_by: 100.0 }};
+    --global-section-spacing: {{ settings.global_section_spacing | default: 64 }}px;
+    --global-grid-spacing: {{ settings.global_grid_spacing | default: 24 }}px;
+    --mobile-spacing-scale: {{ settings.mobile_spacing_scale | default: 75 | divided_by: 100.0 }};
+
     --heading-letter-spacing: {{ settings.heading_letter_spacing }}px;
     --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
     --font-primary--style: {{ settings.type_primary_font.style }};

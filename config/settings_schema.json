@@ -45,6 +45,26 @@
         "step": 0.5,
         "unit": "px",
         "default": -0.5
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "label": "Heading scale",
+        "min": 80,
+        "max": 140,
+        "step": 5,
+        "default": 100,
+        "unit": "%"
+      },
+      {
+        "type": "range",
+        "id": "mobile_heading_scale",
+        "label": "Mobile heading scale",
+        "min": 60,
+        "max": 100,
+        "step": 5,
+        "default": 75,
+        "unit": "%"
       }
     ]
   },
@@ -76,6 +96,36 @@
         "unit": "px",
         "label": "t:labels.page_margin",
         "default": 20
+      },
+      {
+        "type": "range",
+        "id": "global_section_spacing",
+        "label": "Default section spacing",
+        "min": 0,
+        "max": 120,
+        "step": 4,
+        "default": 64,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "global_grid_spacing",
+        "label": "Default grid and carousel spacing",
+        "min": 0,
+        "max": 48,
+        "step": 4,
+        "default": 24,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "mobile_spacing_scale",
+        "label": "Mobile spacing scale",
+        "min": 40,
+        "max": 100,
+        "step": 5,
+        "default": 75,
+        "unit": "%"
       }
     ]
   },

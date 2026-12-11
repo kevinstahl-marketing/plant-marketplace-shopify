@@ -18,8 +18,23 @@
   --text-3xl: clamp(2.5rem, 5vw, 4.5rem);
 
   /* SEMANTIC TYPOGRAPHY */
-  --type-section-heading: clamp(2rem, 4vw, 4rem);
-  --type-card-heading: clamp(1rem, 1.4vw, 1.2rem);
+  --responsive-heading-scale: 1;
+  --responsive-spacing-scale: 1;
+
+  --type-section-heading: calc(
+    clamp(2rem, 4vw, 4rem)
+    * var(--heading-scale)
+    * var(--responsive-heading-scale)
+  );
+  --type-card-heading: calc(
+    clamp(1rem, 1.4vw, 1.2rem)
+    * var(--heading-scale)
+  );
+
+  --type-overlay-heading: calc(
+    clamp(1rem, 6cqi, 2.25rem)
+    * var(--heading-scale)
+  );
   --type-card-description: var(--text-sm);
   --type-eyebrow: var(--text-xs);
   --type-card-meta: 0.72rem;
@@ -43,7 +58,23 @@
   --reading-width-standard: 760px;
   --reading-width-wide: 1080px;
   --page-gutter: max(var(--page-margin, 20px), min(4vw, 64px));
-  --section-spacing: clamp(4rem, 7vw, 6rem);
+  --section-spacing: calc(
+    var(--global-section-spacing)
+    * var(--responsive-spacing-scale)
+  );
+
+  --layout-gap: calc(
+    var(--global-grid-spacing)
+    * var(--responsive-spacing-scale)
+  );
+
+  /* Shared card density */
+  --card-padding: var(--space-4);
+  --card-gap: var(--space-3);
+  --card-overlay-inset: var(--space-3);
+  --card-compact-padding: var(--space-2);
+  --card-compact-inset: var(--space-1);
+  --card-compact-gap: var(--space-1);
 
   /* SHAPES */
   --radius-sm: 0.375rem;
@@ -66,4 +97,12 @@
   --z-dropdown: 200;
   --z-overlay: 500;
   --z-modal: 1000;
+}
+
+/* Shared responsive design policy */
+@media (max-width: 749px) {
+  :root {
+    --responsive-heading-scale: var(--mobile-heading-scale);
+    --responsive-spacing-scale: var(--mobile-spacing-scale);
+  }
 }
