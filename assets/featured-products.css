@@ -4,8 +4,14 @@
   width: 100%;
   max-width: none;
   min-width: 0;
-  padding-top: var(--products-padding-top, 80px);
-  padding-bottom: var(--products-padding-bottom, 80px);
+  padding-top: calc(
+    var(--products-padding-top, var(--global-section-spacing))
+    * var(--responsive-spacing-scale)
+  );
+  padding-bottom: calc(
+    var(--products-padding-bottom, var(--global-section-spacing))
+    * var(--responsive-spacing-scale)
+  );
   background: var(--color-background);
   color: var(--color-foreground);
 }
