@@ -1,14 +1,18 @@
 {% liquid
-  assign showcase_collection = section.settings.collection
-  assign showcase_products = showcase_collection.products
+  assign showcase_collection = blank
+  assign showcase_count = 0
 
   if section.settings.product_source == 'manual'
-    assign showcase_collection = blank
     assign showcase_products = section.settings.products
+    assign showcase_count = section.settings.products.count
+  else
+    assign showcase_collection = section.settings.collection
+    assign showcase_products = showcase_collection.products
+    assign showcase_count = showcase_collection.products_count
   endif
 %}
 
-{% if request.design_mode or showcase_products.size > 0 %}
+{% if request.design_mode or showcase_count > 0 %}
 
 <section
   id="FeaturedProducts-{{ section.id }}"
@@ -59,7 +63,7 @@
       data-carousel-track
       aria-label="Featured products"
     >
-      {% if showcase_products != blank %}
+      {% if showcase_count > 0 %}
         {% for product in showcase_products limit: section.settings.product_limit %}
           {% render 'product-showcase-card',
             product: product,

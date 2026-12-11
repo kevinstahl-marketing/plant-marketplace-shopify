@@ -126,6 +126,17 @@
         "step": 5,
         "default": 75,
         "unit": "%"
+      },
+      {
+        "type": "range",
+        "id": "carousel_card_minimum",
+        "label": "Preferred minimum carousel card width",
+        "min": 120,
+        "max": 240,
+        "step": 10,
+        "default": 150,
+        "unit": "px",
+        "info": "Helps maintain readable cards at intermediate screen widths."
       }
     ]
   },
@@ -952,6 +963,38 @@
           }
         ],
         "default": "circle"
+      }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_product_quick_shop",
+        "label": "Show Quick Shop on product cards",
+        "info": "Preview products without leaving the current page.",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "quick_shop_appearance",
+        "label": "Quick Shop appearance",
+        "options": [
+          {
+            "value": "subtle",
+            "label": "Subtle"
+          },
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "glass",
+            "label": "Glass"
+          }
+        ],
+        "default": "subtle"
       }
     ]
   }

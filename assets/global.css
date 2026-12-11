@@ -2,17 +2,17 @@
    CONTAINERS
 ======================================== */
 
-.container {
-  width: min(
-    calc(100% - 2 * var(--page-gutter)),
-    var(--container-width)
-  );
+.container,
+.container-fluid {
+  --layout-inset: var(--page-content-inset);
+  width: 100%;
+  min-width: 0;
   margin-inline: auto;
+  padding-inline: var(--layout-inset);
 }
 
 .container-fluid {
-  width: 100%;
-  padding-inline: var(--page-gutter);
+  --layout-inset: var(--page-gutter);
 }
 
 

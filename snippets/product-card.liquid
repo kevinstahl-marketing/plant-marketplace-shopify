@@ -36,6 +36,7 @@
 %}
 
 <article class="{% if glass and card_appearance == 'editorial' %}glass-surface glass-surface--{{ card_material }} {% endif %}product-card product-card--{{ ratio }} product-card--{{ card_appearance }} product-card--{{ card_presentation }}" style="--card-title-lines: {{ title_lines | default: 2 | plus: 0 | at_least: 1 | at_most: 4 }}; --card-description-lines: {{ description_lines | default: 3 | plus: 0 | at_least: 1 | at_most: 5 }};">
+  <div class="product-card__visual">
   <a class="product-card__link" href="{{ product.url }}">
     <div class="product-card__media">
       {% if card_image != blank %}
@@ -46,7 +47,7 @@
             class: 'product-card__image',
             loading: 'lazy',
             widths: '240, 360, 480, 640, 800, 1000',
-            sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw'
+            sizes: 'auto, (min-width: 990px) 25vw, 50vw'
         }}
       {% else %}
         {{ 'product-1' | placeholder_svg_tag: 'product-card__placeholder' }}
@@ -65,12 +66,19 @@
       {% endif %}
     </div>
 
+  </a>
+
+    {% render 'product-quick-shop-trigger', product: product %}
+  </div>
+
     <div class="product-card__content{% if glass and card_appearance != 'editorial' %} glass-surface glass-surface--{{ card_material }}{% endif %}">
       {% if show_vendor and card_presentation != 'minimal' and product.vendor != blank %}
         <p class="product-card__vendor">{{ product.vendor | escape }}</p>
       {% endif %}
 
-      <h3 class="product-card__title">{{ product.title | escape }}</h3>
+      <h3 class="product-card__title">
+        <a href="{{ product.url }}">{{ product.title | escape }}</a>
+      </h3>
 
       {% if card_presentation == 'discover' and card_excerpt != blank %}
         <p class="product-card__description">
@@ -78,6 +86,7 @@
         </p>
       {% endif %}
 
+      <div class="product-card__footer">
       <div class="product-card__pricing">
         {% if product.price_varies %}
           <span>From {{ product.price_min | money }}</span>
@@ -95,10 +104,8 @@
           {% endunless %}
         {% endif %}
       </div>
-    </div>
-  </a>
 
-  <div class="product-card__actions">
+<div class="product-card__actions">
     {% unless product.available %}
       <button class="product-card__action" type="button" disabled>
         <svg viewBox="0 0 24 24" fill="none"
@@ -164,4 +171,6 @@
       {% endif %}
     {% endunless %}
   </div>
+      </div>
+    </div>
 </article>

@@ -1,4 +1,6 @@
-/* Resolve carousel spacing once for both track and items. */
+/* Shared carousel geometry.
+   Sections provide preferences; this primitive resolves layout. */
+
 [data-carousel] {
   --carousel-effective-gap: calc(
     var(--carousel-gap, var(--global-grid-spacing))
@@ -6,146 +8,130 @@
   );
 }
 
-/* Shared carousel/grid layout — content agnostic. */
-
 [data-carousel-track] {
+  --carousel-active: 0;
+  --carousel-minimum-width: var(--carousel-card-minimum);
+  --carousel-visible: var(--carousel-columns, 3);
+  --carousel-peek: var(--carousel-desktop-peek, 0px);
+
   display: grid;
-  grid-template-columns: repeat(var(--carousel-columns, 3), minmax(0, 1fr));
+  grid-template-columns:
+    repeat(var(--carousel-visible), minmax(0, 1fr));
   gap: var(--carousel-effective-gap);
+  min-width: 0;
 }
 
 [data-carousel-item] {
   min-width: 0;
 }
 
-/* Featured Collections: optional carousel layout */
+/* Scrolling presentation.
+   Retain content alignment but let the rail reach the viewport edge. */
+
+@media (min-width: 750px) {
+  [data-desktop-layout="carousel"] [data-carousel-track] {
+    --carousel-active: 1;
+  }
+}
+
+@media (max-width: 749px) {
+  [data-carousel-track] {
+    --carousel-visible: var(--carousel-mobile-columns, 2);
+    --carousel-minimum-width: 0px;
+    --carousel-peek: var(--carousel-mobile-peek, 0px);
+  }
+
+  [data-mobile-layout="carousel"] [data-carousel-track] {
+    --carousel-active: 1;
+    --carousel-visible: var(--carousel-mobile-visible, 2);
+  }
+}
+
+/* Mode-specific rules share the same geometry. */
+
+@media (min-width: 750px) {
+  [data-desktop-layout="carousel"] {
+    --carousel-mode: flex;
+  }
+}
+
+@media (max-width: 749px) {
+  [data-mobile-layout="carousel"] {
+    --carousel-mode: flex;
+  }
+}
+
+[data-carousel-track] {
+  display: var(--carousel-mode, grid);
+}
+
+@media (min-width: 750px) {
+  [data-desktop-layout="carousel"] [data-carousel-track] {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    margin-inline-end: calc(-1 * var(--layout-inset));
+    padding-inline-end: var(--layout-inset);
+  }
+}
+
+@media (max-width: 749px) {
+  [data-mobile-layout="carousel"] [data-carousel-track] {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    margin-inline-end: calc(-1 * var(--layout-inset));
+    padding-inline-end: var(--layout-inset);
+  }
+}
+
+[data-carousel-item] {
+  --carousel-preferred-width: calc(
+    (100% - var(--carousel-peek) -
+    (var(--carousel-visible) - 1) * var(--carousel-effective-gap))
+    / var(--carousel-visible)
+  );
+
+  flex: 0 0 min(
+    100%,
+    max(var(--carousel-minimum-width), var(--carousel-preferred-width))
+  );
+
+  scroll-snap-align: start;
+}
+
+[data-carousel-track]::-webkit-scrollbar {
+  display: none;
+}
+
+/* Navigation placement belongs to the carousel. */
 
 .carousel-controls {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: var(--space-2);
+  margin-block-end: var(--space-4);
 }
 
 .carousel-controls[hidden] {
   display: none;
 }
 
-
-@media (min-width: 990px) {
-  [data-carousel][data-desktop-layout="carousel"]
-  [data-carousel-track] {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-inline: contain;
-    scrollbar-width: none;
-
-  }
-
-  [data-carousel][data-desktop-layout="carousel"]
-  [data-carousel-item] {
-    flex: 0 0 max(
-      0px,
-      calc(
-        (100% - var(--carousel-desktop-peek) -
-        (var(--carousel-columns) - 1) * var(--carousel-effective-gap))
-        / var(--carousel-columns)
-      )
-    );
-    scroll-snap-align: start;
-  }
-}
-
-@media (min-width: 750px) and (max-width: 989px) {
-  [data-carousel][data-desktop-layout="carousel"]
-  [data-carousel-track] {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-inline: contain;
-    scrollbar-width: none;
-
-  }
-
-  [data-carousel][data-desktop-layout="carousel"]
-  [data-carousel-item] {
-    flex: 0 0 calc(
-      (100% - var(--carousel-desktop-peek, 40px) -
-      var(--carousel-effective-gap))
-      / 2
-    );
-    scroll-snap-align: start;
-  }
-}
-
-@media (max-width: 749px) {
-  [data-carousel][data-mobile-layout="grid"]
-  [data-carousel-track] {
-    display: grid;
-    grid-template-columns:
-      repeat(var(--carousel-mobile-columns), minmax(0, 1fr));
-  }
-
-  [data-carousel][data-mobile-layout="carousel"]
-  [data-carousel-track] {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-inline: contain;
-    scrollbar-width: none;
-
-  }
-
-  [data-carousel][data-mobile-layout="carousel"]
-  [data-carousel-item] {
-    flex: 0 0 max(
-      0px,
-      calc(
-        (100% - var(--carousel-mobile-peek) -
-        (var(--carousel-mobile-visible) - 1) * var(--carousel-effective-gap))
-        / var(--carousel-mobile-visible)
-      )
-    );
-    scroll-snap-align: start;
-  }
+[data-carousel-track] + .carousel-controls {
+  margin-block-start: var(--space-4);
+  margin-block-end: 0;
 }
 
 @media (min-width: 750px) {
-  [data-carousel][data-desktop-layout="carousel"]
-  [data-carousel-track]::-webkit-scrollbar {
+  [data-desktop-layout="grid"] .carousel-controls {
     display: none;
   }
 }
 
 @media (max-width: 749px) {
-  [data-carousel][data-mobile-layout="carousel"]
-  [data-carousel-track]::-webkit-scrollbar {
+  [data-mobile-layout="grid"] .carousel-controls {
     display: none;
   }
-}
-
-@media (min-width: 750px) {
-  [data-carousel][data-desktop-layout="grid"]
-  .carousel-controls {
-    display: none;
-  }
-}
-
-@media (max-width: 749px) {
-  [data-carousel][data-mobile-layout="grid"]
-  .carousel-controls {
-    display: none;
-  }
-}
-
-
-/* Shared carousel control placement */
-[data-carousel] .carousel-controls {
-  margin-bottom: 16px;
-}
-
-[data-carousel] [data-carousel-track] + .carousel-controls {
-  margin-top: 16px;
-  margin-bottom: 0;
 }

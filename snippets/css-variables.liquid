@@ -15,6 +15,8 @@
     --font-heading--family: {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
     --font-heading--weight: {{ settings.type_heading_font.weight }};
     --body-font-size: {{ settings.body_font_size }}px;
+    --carousel-card-minimum: {{ settings.carousel_card_minimum | default: 150 }}px;
+
     --body-type-scale: {{ settings.body_font_size | default: 16 | divided_by: 16.0 }};
     --heading-scale: {{ settings.heading_scale | default: 100 | divided_by: 100.0 }};
     --mobile-heading-scale: {{ settings.mobile_heading_scale | default: 75 | divided_by: 100.0 }};

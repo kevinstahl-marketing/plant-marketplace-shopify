@@ -53,6 +53,11 @@
 
   /* LAYOUT */
   --container-width: var(--page-width, 90rem);
+  --page-content-inset: max(
+    var(--page-gutter),
+    calc((100% - var(--container-width)) / 2)
+  );
+
   --content-width: 720px;
   --reading-width-narrow: 560px;
   --reading-width-standard: 760px;
