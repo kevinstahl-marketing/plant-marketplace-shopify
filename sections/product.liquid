@@ -57,78 +57,15 @@
         "
       >
         {% for block in section.blocks %}
-          {% case block.type %}
-            {% when 'species-facts' %}
-              {% if block.settings.collapsible and block.settings.show_heading %}
-                {% assign disclosure_heading = block.settings.heading %}
-                {% if disclosure_heading == blank %}
-                  {% assign disclosure_heading = 'botanical.facts' | t %}
-                {% endif %}
-                {% capture disclosure_body %}
-                  {% render 'species-facts',
-                block: block,
-                product: product, hide_heading: true %}
-                {% endcapture %}
-                {% render 'product-disclosure',
-                  heading: disclosure_heading,
-                  content: disclosure_body,
-                  block: block
-                %}
-              {% else %}
-                {% render 'species-facts',
-                block: block,
-                product: product %}
-              {% endif %}
-            {% when 'species-care' %}
-              {% if block.settings.collapsible and block.settings.show_heading %}
-                {% assign disclosure_heading = block.settings.heading %}
-                {% if disclosure_heading == blank %}
-                  {% assign disclosure_heading = 'botanical.care_heading' | t %}
-                {% endif %}
-                {% capture disclosure_body %}
-                  {% render 'species-care',
-                block: block,
-                product: product, hide_heading: true %}
-                {% endcapture %}
-                {% render 'product-disclosure',
-                  heading: disclosure_heading,
-                  content: disclosure_body,
-                  block: block
-                %}
-              {% else %}
-                {% render 'species-care',
-                block: block,
-                product: product %}
-              {% endif %}
-            {% when 'product-grower' %}
-              {% if block.settings.collapsible %}
-                {% assign disclosure_heading = block.settings.heading %}
-                {% if disclosure_heading == blank %}
-                  {% assign disclosure_heading = 'botanical.meet_grower' | t %}
-                {% endif %}
-                {% capture disclosure_body %}
-                  {% render 'product-grower',
-                block: block,
-                product: product, hide_heading: true %}
-                {% endcapture %}
-                {% render 'product-disclosure',
-                  heading: disclosure_heading,
-                  content: disclosure_body,
-                  block: block
-                %}
-              {% else %}
-                {% render 'product-grower',
-                block: block,
-                product: product %}
-              {% endif %}
-            {% when 'editorial-heading' %}
-              {% render 'product-editorial-heading', block: block, product: product, section: section, current_variant: current_variant %}
-            {% when 'editorial-text' %}
-              {% render 'product-editorial-text', block: block, product: product, section: section, current_variant: current_variant %}
-            {% when 'editorial-image' %}
-              {% render 'product-editorial-image', block: block, product: product, section: section, current_variant: current_variant %}
-          {% endcase %}
-        {% endfor %}
+  {% if block.settings.placement == 'gallery' %}
+    {% render 'product-information-block',
+      block: block,
+      product: product,
+      section: section,
+      current_variant: current_variant
+    %}
+  {% endif %}
+{% endfor %}
       </div>
     </div>
 
@@ -182,6 +119,16 @@
               {% render 'product-collapsible', block: block, product: product, section: section, current_variant: current_variant %}
             {% when 'product-buy' %}
               {% render 'product-buy', block: block, product: product, section: section, current_variant: current_variant %}
+
+            {% when 'species-facts', 'species-care', 'product-grower', 'editorial-heading', 'editorial-text', 'editorial-image' %}
+              {% unless block.settings.placement == 'gallery' %}
+                {% render 'product-information-block',
+                  block: block,
+                  product: product,
+                  section: section,
+                  current_variant: current_variant
+                %}
+              {% endunless %}
             {% endcase %}
           {% endfor %}
         </div>
@@ -661,6 +608,22 @@
       "name": "Editorial heading",
       "settings": [
         {
+          "type": "select",
+          "id": "placement",
+          "label": "Block placement",
+          "options": [
+            {
+              "value": "information",
+              "label": "Product information"
+            },
+            {
+              "value": "gallery",
+              "label": "Below product images"
+            }
+          ],
+          "default": "gallery"
+        },
+        {
           "type": "text",
           "id": "heading",
           "label": "Heading",
@@ -705,6 +668,22 @@
       "name": "Editorial text",
       "settings": [
         {
+          "type": "select",
+          "id": "placement",
+          "label": "Block placement",
+          "options": [
+            {
+              "value": "information",
+              "label": "Product information"
+            },
+            {
+              "value": "gallery",
+              "label": "Below product images"
+            }
+          ],
+          "default": "gallery"
+        },
+        {
           "type": "richtext",
           "id": "content",
           "label": "Content",
@@ -748,6 +727,22 @@
       "type": "editorial-image",
       "name": "Editorial image",
       "settings": [
+        {
+          "type": "select",
+          "id": "placement",
+          "label": "Block placement",
+          "options": [
+            {
+              "value": "information",
+              "label": "Product information"
+            },
+            {
+              "value": "gallery",
+              "label": "Below product images"
+            }
+          ],
+          "default": "gallery"
+        },
         {
           "type": "image_picker",
           "id": "image",
@@ -852,6 +847,22 @@
       "limit": 1,
       "settings": [
         {
+          "type": "select",
+          "id": "placement",
+          "label": "Block placement",
+          "options": [
+            {
+              "value": "information",
+              "label": "Product information"
+            },
+            {
+              "value": "gallery",
+              "label": "Below product images"
+            }
+          ],
+          "default": "information"
+        },
+        {
           "type": "checkbox",
           "id": "show_heading",
           "label": "Show heading",
@@ -888,6 +899,22 @@
       "limit": 1,
       "settings": [
         {
+          "type": "select",
+          "id": "placement",
+          "label": "Block placement",
+          "options": [
+            {
+              "value": "information",
+              "label": "Product information"
+            },
+            {
+              "value": "gallery",
+              "label": "Below product images"
+            }
+          ],
+          "default": "information"
+        },
+        {
           "type": "checkbox",
           "id": "show_heading",
           "label": "Show heading",
@@ -917,6 +944,22 @@
       "name": "Meet the grower",
       "limit": 1,
       "settings": [
+        {
+          "type": "select",
+          "id": "placement",
+          "label": "Block placement",
+          "options": [
+            {
+              "value": "information",
+              "label": "Product information"
+            },
+            {
+              "value": "gallery",
+              "label": "Below product images"
+            }
+          ],
+          "default": "information"
+        },
         {
           "type": "text",
           "id": "heading",
