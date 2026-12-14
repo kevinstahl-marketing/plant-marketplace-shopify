@@ -126,7 +126,7 @@
     }
   }
 
-  function initialize(scope = document) {
+  function initialize(scope = document, { animateVisible = false } = {}) {
     if (!enabled()) return;
 
     prepareGroups(scope);
@@ -148,6 +148,7 @@
       // Above-the-fold content should not flash
       // or animate after the initial page render.
       if (
+        !animateVisible &&
         rect.top < window.innerHeight &&
         rect.height > 0
       ) {
@@ -170,8 +171,8 @@
   }
 
   window.MarketplaceReveal = Object.freeze({
-    refresh(scope = document) {
-      initialize(scope);
+    refresh(scope = document, options = {}) {
+      initialize(scope, options);
     },
     dispose(scope) {
       dispose(scope);
