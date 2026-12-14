@@ -64,8 +64,31 @@
   letter-spacing: -0.035em;
 }
 
+.product-page__description-block {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.product-page__description-heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  line-height: 1.3;
+  font-weight: var(--card-heading-weight);
+}
+
 .product-page__description {
-  line-height: 1.7;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+.product-page__description > :first-child {
+  margin-block-start: 0;
+}
+
+.product-page__description > :last-child {
+  margin-block-end: 0;
 }
 
 .product-purchase__dynamic-checkout {
@@ -331,7 +354,10 @@
 
 .product-gallery__arrows {
   position: absolute;
-  inset-inline: 10px;
+  inset-inline: max(
+    var(--navigation-arrow-gap, 12px),
+    var(--space-4)
+  );
   top: 50%;
   display: flex;
   justify-content: space-between;

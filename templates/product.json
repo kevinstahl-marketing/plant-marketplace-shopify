@@ -27,9 +27,7 @@
         "description": {
           "type": "product-description",
           "settings": {
-            "collapsible": true,
-            "heading": "Description",
-            "open_by_default": false
+            "heading": "Description"
           }
         },
         "variants": {

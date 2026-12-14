@@ -1,22 +1,21 @@
 {% comment %}
-  Renders the product-description product section block.
+  Primary product description.
+  Supplementary information uses separate collapsible blocks.
 {% endcomment %}
 
 {% if product.description != blank %}
-  {% if block.settings.collapsible %}
-    <details
-      class="product-page__details product-page__description-details"
-      {% if block.settings.open_by_default %}open{% endif %}
-      {{ block.shopify_attributes }}
-    >
-      <summary>{{ block.settings.heading | default: 'Description' | escape }}</summary>
-      <div class="product-page__details-content product-page__description rte">
-        {{ product.description }}
-      </div>
-    </details>
-  {% else %}
-    <div class="product-page__description rte" {{ block.shopify_attributes }}>
+  <div
+    class="product-page__description-block"
+    {{ block.shopify_attributes }}
+  >
+    {% if block.settings.heading != blank %}
+      <h2 class="product-page__description-heading">
+        {{ block.settings.heading | escape }}
+      </h2>
+    {% endif %}
+
+    <div class="product-page__description rte">
       {{ product.description }}
     </div>
-  {% endif %}
+  </div>
 {% endif %}
