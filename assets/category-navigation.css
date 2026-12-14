@@ -505,8 +505,3 @@
   --carousel-minimum-width: 0px;
   --carousel-maximum-width: 180px;
 }
-
-.navigation-product-showcase .product-card__footer {
-  display: grid;
-  gap: var(--space-2);
-}

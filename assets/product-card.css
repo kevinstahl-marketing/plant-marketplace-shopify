@@ -405,6 +405,26 @@
 
   .product-card__footer {
     gap: var(--card-compact-gap);
+    align-items: end;
+  }
+
+  .product-card__pricing {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 2px;
+    min-block-size: 2.5em;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .product-card__compare {
+    line-height: 1.2;
+  }
+
+  .product-card__actions {
+    align-self: end;
   }
 
   .product-card__feedback {

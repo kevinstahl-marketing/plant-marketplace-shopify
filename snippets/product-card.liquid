@@ -68,7 +68,9 @@
 
   </a>
 
-    {% render 'product-quick-shop-trigger', product: product %}
+    {% unless hide_quick_view %}
+      {% render 'product-quick-shop-trigger', product: product %}
+    {% endunless %}
   </div>
 
     <div class="product-card__content{% if glass and card_appearance != 'editorial' %} glass-surface glass-surface--{{ card_material }}{% endif %}">
