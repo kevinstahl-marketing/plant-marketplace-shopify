@@ -1,0 +1,60 @@
+{% liquid
+  assign grower = product.metafields.botanical.grower.value
+  assign heading = block.settings.heading
+  if heading == blank
+    assign heading = 'botanical.meet_grower' | t
+  endif
+%}
+
+{% if grower != blank %}
+  <div class="product-grower theme-block" {{ block.shopify_attributes }}>
+    {% render 'editorial-heading',
+      title: heading,
+      heading_level: 'h2'
+    %}
+
+    <div class="product-grower__profile">
+      {% if grower.logo.value != blank %}
+        {{
+          grower.logo.value
+          | image_url: width: 240
+          | image_tag:
+            loading: 'lazy',
+            widths: '80, 160, 240',
+            class: 'product-grower__logo'
+        }}
+      {% endif %}
+
+      <div class="product-grower__identity">
+        <h3 class="product-grower__name">
+          {{ grower.name.value | escape }}
+        </h3>
+
+        {% if grower.location.value != blank %}
+          <p class="product-grower__location">
+            {{ grower.location.value | escape }}
+          </p>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if grower.description.value != blank and block.settings.show_biography %}
+      <div class="product-grower__biography rte">
+        {{ grower.description | metafield_tag }}
+      </div>
+    {% endif %}
+
+    {% if grower.collection.value != blank %}
+      <a class="showcase-heading__link"
+        href="{{ grower.collection.value.url }}">
+        {{ 'botanical.explore_grower' | t }}
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    {% endif %}
+  </div>
+
+{% elsif request.design_mode %}
+  <div class="theme-block" {{ block.shopify_attributes }}>
+    <p>{{ 'botanical.no_grower' | t }}</p>
+  </div>
+{% endif %}

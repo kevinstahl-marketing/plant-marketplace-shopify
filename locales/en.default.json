@@ -199,6 +199,9 @@
     "care_heading": "Growing your plant",
     "watering": "Watering",
     "soil": "Soil",
-    "propagation": "Propagation"
+    "propagation": "Propagation",
+    "meet_grower": "Meet the grower",
+    "explore_grower": "Explore their plants",
+    "no_grower": "Assign a grower to display this profile."
   }
 }

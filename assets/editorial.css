@@ -483,3 +483,47 @@
 .species-care__content p:last-child {
   margin-block-end: 0;
 }
+
+/* Grower attribution */
+
+.product-grower {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.product-grower__profile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.product-grower__logo {
+  display: block;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.product-grower__identity {
+  min-width: 0;
+}
+
+.product-grower__name {
+  margin: 0;
+  font-size: var(--text-xl);
+  overflow-wrap: break-word;
+}
+
+.product-grower__location {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.product-grower__biography {
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}

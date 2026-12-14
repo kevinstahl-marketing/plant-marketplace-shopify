@@ -68,6 +68,11 @@
                 block: block,
                 product: product
               %}
+            {% when 'product-grower' %}
+              {% render 'product-grower',
+                block: block,
+                product: product
+              %}
             {% when 'editorial-heading' %}
               {% render 'product-editorial-heading', block: block, product: product, section: section, current_variant: current_variant %}
             {% when 'editorial-text' %}
@@ -805,6 +810,24 @@
           "type": "text",
           "id": "heading",
           "label": "Heading"
+        }
+      ]
+    },
+    {
+      "type": "product-grower",
+      "name": "Meet the grower",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_biography",
+          "label": "Show biography",
+          "default": true
         }
       ]
     },
