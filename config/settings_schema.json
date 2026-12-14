@@ -1161,5 +1161,81 @@
         "default": 90
       }
     ]
+  },
+  {
+    "name": "Botanical atmosphere",
+    "settings": [
+      {
+        "type": "select",
+        "id": "atmosphere_style",
+        "label": "Background atmosphere",
+        "options": [
+          {
+            "value": "none",
+            "label": "Original background"
+          },
+          {
+            "value": "mist",
+            "label": "Botanical mist"
+          },
+          {
+            "value": "greenhouse",
+            "label": "Greenhouse light"
+          },
+          {
+            "value": "forest",
+            "label": "Forest atmosphere"
+          }
+        ],
+        "default": "mist"
+      },
+      {
+        "type": "color",
+        "id": "atmosphere_accent",
+        "label": "Atmosphere accent",
+        "default": "#B8D69A"
+      },
+      {
+        "type": "range",
+        "id": "atmosphere_strength",
+        "label": "Atmosphere intensity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "default": 35
+      },
+      {
+        "type": "image_picker",
+        "id": "atmosphere_image",
+        "label": "Background image"
+      },
+      {
+        "type": "range",
+        "id": "atmosphere_image_opacity",
+        "label": "Image opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "default": 15
+      },
+      {
+        "type": "select",
+        "id": "atmosphere_attachment",
+        "label": "Background attachment",
+        "options": [
+          {
+            "value": "scroll",
+            "label": "Scroll with page"
+          },
+          {
+            "value": "fixed",
+            "label": "Fixed"
+          }
+        ],
+        "default": "scroll"
+      }
+    ]
   }
 ]

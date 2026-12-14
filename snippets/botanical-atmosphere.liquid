@@ -1,0 +1,84 @@
+{% liquid
+  assign atmosphere = settings.atmosphere_style | default: 'mist'
+  assign accent = settings.atmosphere_accent | default: '#B8D69A'
+  assign strength = settings.atmosphere_strength | default: 35
+  assign image_opacity = settings.atmosphere_image_opacity | default: 15
+%}
+
+{% unless atmosphere == 'none' %}
+  <style>
+    body {
+      --atmosphere-accent: {{ accent }};
+      --atmosphere-strength: {{ strength }}%;
+      --atmosphere-image-opacity: {{ image_opacity | divided_by: 100.0 }};
+      --atmosphere-attachment: {{ settings.atmosphere_attachment | default: 'scroll' }};
+      {% if settings.atmosphere_image != blank %}
+        --atmosphere-image: url('{{ settings.atmosphere_image | image_url: width: 2000 }}');
+      {% else %}
+        --atmosphere-image: none;
+      {% endif %}
+
+      {% case atmosphere %}
+        {% when 'forest' %}
+          --atmosphere-gradient:
+            radial-gradient(ellipse at 0% 0%,
+              color-mix(in srgb, #285943 var(--atmosphere-strength), transparent),
+              transparent 65%),
+            radial-gradient(ellipse at 100% 50%,
+              color-mix(in srgb, var(--atmosphere-accent) var(--atmosphere-strength), transparent),
+              transparent 70%);
+
+        {% when 'greenhouse' %}
+          --atmosphere-gradient:
+            linear-gradient(125deg,
+              color-mix(in srgb, var(--atmosphere-accent) var(--atmosphere-strength), transparent),
+              transparent 45%,
+              color-mix(in srgb, var(--atmosphere-accent) var(--atmosphere-strength), transparent));
+
+        {% else %}
+          --atmosphere-gradient:
+            radial-gradient(ellipse at 5% 5%,
+              color-mix(in srgb, var(--atmosphere-accent) var(--atmosphere-strength), transparent),
+              transparent 60%),
+            radial-gradient(ellipse at 95% 60%,
+              color-mix(in srgb, #759B73 calc(var(--atmosphere-strength) * .65), transparent),
+              transparent 65%);
+      {% endcase %}
+
+      background-image: var(--atmosphere-gradient);
+      background-repeat: no-repeat;
+      background-size: 100% max(100vh, 900px);
+      background-attachment: var(--atmosphere-attachment);
+    }
+
+    {% if settings.atmosphere_image != blank %}
+      .botanical-atmosphere-image {
+        position: absolute;
+        inset: 0;
+        min-height: 100vh;
+        pointer-events: none;
+        background-image: var(--atmosphere-image);
+        background-size: cover;
+        background-position: center top;
+        background-attachment: var(--atmosphere-attachment);
+        opacity: var(--atmosphere-image-opacity);
+        z-index: -1;
+      }
+
+      body {
+        position: relative;
+        isolation: isolate;
+      }
+    {% endif %}
+
+    @media (max-width: 749px) {
+      body {
+        background-attachment: scroll;
+      }
+
+      .botanical-atmosphere-image {
+        background-attachment: scroll;
+      }
+    }
+  </style>
+{% endunless %}

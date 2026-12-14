@@ -57,7 +57,8 @@
     {% if settings.cart_type == 'drawer' %}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer></script>
     {% endif %}
-  </head>
+    {% render 'botanical-atmosphere' %}
+</head>
 
   <body
     class="color-scheme-1"
@@ -69,6 +70,10 @@
       data-enhanced-selects
     {% endif %}
   >
+    {% if settings.atmosphere_image != blank and settings.atmosphere_style != 'none' %}
+      <div class="botanical-atmosphere-image" aria-hidden="true"></div>
+    {% endif %}
+
     <a class="skip-link" href="#MainContent">
       {{ 'general.accessibility.skip_to_content' | t }}
     </a>
