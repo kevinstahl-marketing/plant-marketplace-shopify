@@ -472,9 +472,9 @@
 }
 
 .product-card__action svg {
-  width: 16px;
-  height: 16px;
-  flex: 0 0 16px;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
 }
 
 [data-product-quick-add] button[aria-busy="true"] {
