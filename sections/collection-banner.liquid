@@ -11,6 +11,12 @@
 >
   <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
     {% assign banner_image = section.settings.image | default: collection.image %}
+    {% assign banner_image_sizes = '(min-width: 750px) 55vw, 100vw' %}
+
+    {% if section.settings.image_position == 'top' %}
+      {% assign banner_image_sizes = '100vw' %}
+    {% endif %}
+
 
     <div class="collection-banner__layout{% if section.settings.show_image and banner_image != blank %} collection-banner__layout--with-image{% endif %}">
       {% if section.settings.show_image and banner_image != blank %}
@@ -22,7 +28,7 @@
               class: 'collection-banner__image',
               loading: 'eager',
               widths: '480, 750, 990, 1200, 1800',
-              sizes: '(min-width: 750px) 50vw, 100vw'
+              sizes: banner_image_sizes
           }}
         </div>
       {% endif %}

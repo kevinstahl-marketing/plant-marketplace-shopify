@@ -2,7 +2,11 @@
   assign source_collections = section.settings.collections
 
   if section.settings.collection_source == 'related' and collection != blank
-    assign source_collections = collection.metafields.custom.related_collections.value
+    assign related_collections = collection.metafields.custom.related_collections.value
+
+    if related_collections != blank
+      assign source_collections = related_collections
+    endif
   endif
 
   assign resolved_style = section.settings.card_appearance
