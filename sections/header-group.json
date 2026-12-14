@@ -106,11 +106,7 @@
         "drawer_color_scheme": "scheme-1",
         "drawer_material": "mist",
         "show_thumbnails": true,
-        "thumbnail_size": 28,
-        "mobile_merchandising": true,
-        "mobile_featured_collection": "collector-plants",
-        "mobile_merchandising_heading": "Worth discovering",
-        "mobile_product_limit": 4
+        "thumbnail_size": 28
       }
     }
   },
