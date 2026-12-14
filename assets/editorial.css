@@ -527,3 +527,68 @@
   line-height: 1.7;
   overflow-wrap: break-word;
 }
+
+/* Shared product information disclosures */
+
+.product-disclosure {
+  min-width: 0;
+}
+
+details.product-disclosure {
+  border-block-end: 1px solid var(--color-border);
+}
+
+.product-disclosure__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding-block: var(--space-3);
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: var(--card-heading-weight);
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.product-disclosure__summary::-webkit-details-marker {
+  display: none;
+}
+
+.product-disclosure__summary::marker {
+  content: "";
+}
+
+.product-disclosure__indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  transition: transform var(--transition-base);
+}
+
+.product-disclosure__indicator svg {
+  width: 16px;
+  height: 16px;
+}
+
+.product-disclosure[open] > .product-disclosure__summary
+  .product-disclosure__indicator {
+  transform: rotate(180deg);
+}
+
+.product-disclosure__content {
+  min-width: 0;
+  padding-block: var(--space-2) var(--space-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-disclosure__indicator {
+    transition: none;
+  }
+}

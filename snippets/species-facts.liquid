@@ -70,10 +70,10 @@
   {% if fact_items != blank %}
     <div
       class="theme-block"
-      {{ block.shopify_attributes }}
+      {% unless hide_heading %}{{ block.shopify_attributes }}{% endunless %}
     >
 
-      {% if block.settings.show_heading %}
+      {% if block.settings.show_heading and hide_heading != true %}
         {% render 'editorial-heading',
           title: heading,
           heading_level: 'h2'
@@ -89,7 +89,7 @@
 
 {% elsif request.design_mode %}
 
-  <div class="theme-block" {{ block.shopify_attributes }}>
+  <div class="theme-block" {% unless hide_heading %}{{ block.shopify_attributes }}{% endunless %}>
     <p>{{ 'botanical.no_species' | t }}</p>
   </div>
 

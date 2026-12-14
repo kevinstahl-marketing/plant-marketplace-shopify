@@ -59,20 +59,68 @@
         {% for block in section.blocks %}
           {% case block.type %}
             {% when 'species-facts' %}
-              {% render 'species-facts',
+              {% if block.settings.collapsible %}
+                {% assign disclosure_heading = block.settings.heading %}
+                {% if disclosure_heading == blank %}
+                  {% assign disclosure_heading = 'botanical.facts' | t %}
+                {% endif %}
+                {% capture disclosure_body %}
+                  {% render 'species-facts',
                 block: block,
-                product: product
-              %}
+                product: product, hide_heading: true %}
+                {% endcapture %}
+                {% render 'product-disclosure',
+                  heading: disclosure_heading,
+                  content: disclosure_body,
+                  block: block
+                %}
+              {% else %}
+                {% render 'species-facts',
+                block: block,
+                product: product %}
+              {% endif %}
             {% when 'species-care' %}
-              {% render 'species-care',
+              {% if block.settings.collapsible %}
+                {% assign disclosure_heading = block.settings.heading %}
+                {% if disclosure_heading == blank %}
+                  {% assign disclosure_heading = 'botanical.care_heading' | t %}
+                {% endif %}
+                {% capture disclosure_body %}
+                  {% render 'species-care',
                 block: block,
-                product: product
-              %}
+                product: product, hide_heading: true %}
+                {% endcapture %}
+                {% render 'product-disclosure',
+                  heading: disclosure_heading,
+                  content: disclosure_body,
+                  block: block
+                %}
+              {% else %}
+                {% render 'species-care',
+                block: block,
+                product: product %}
+              {% endif %}
             {% when 'product-grower' %}
-              {% render 'product-grower',
+              {% if block.settings.collapsible %}
+                {% assign disclosure_heading = block.settings.heading %}
+                {% if disclosure_heading == blank %}
+                  {% assign disclosure_heading = 'botanical.meet_grower' | t %}
+                {% endif %}
+                {% capture disclosure_body %}
+                  {% render 'product-grower',
                 block: block,
-                product: product
-              %}
+                product: product, hide_heading: true %}
+                {% endcapture %}
+                {% render 'product-disclosure',
+                  heading: disclosure_heading,
+                  content: disclosure_body,
+                  block: block
+                %}
+              {% else %}
+                {% render 'product-grower',
+                block: block,
+                product: product %}
+              {% endif %}
             {% when 'editorial-heading' %}
               {% render 'product-editorial-heading', block: block, product: product, section: section, current_variant: current_variant %}
             {% when 'editorial-text' %}
@@ -106,7 +154,22 @@
             {% when 'product-price' %}
               {% render 'product-price', block: block, product: product, section: section, current_variant: current_variant %}
             {% when 'product-description' %}
-              {% render 'product-description', block: block, product: product, section: section, current_variant: current_variant %}
+              {% if block.settings.collapsible %}
+                {% assign disclosure_heading = block.settings.heading %}
+                {% if disclosure_heading == blank %}
+                  {% assign disclosure_heading = 'Description' %}
+                {% endif %}
+                {% capture disclosure_body %}
+                  {% render 'product-description', block: block, product: product, section: section, current_variant: current_variant, hide_heading: true %}
+                {% endcapture %}
+                {% render 'product-disclosure',
+                  heading: disclosure_heading,
+                  content: disclosure_body,
+                  block: block
+                %}
+              {% else %}
+                {% render 'product-description', block: block, product: product, section: section, current_variant: current_variant %}
+              {% endif %}
             {% when 'product-variants' %}
               {% render 'product-variants', block: block, product: product, section: section, current_variant: current_variant %}
             {% when 'product-quantity' %}
@@ -491,6 +554,18 @@
           "id": "heading",
           "label": "Description heading",
           "default": "Description"
+        },
+        {
+          "type": "checkbox",
+          "id": "collapsible",
+          "label": "Collapsible information",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open by default",
+          "default": true
         }
       ]
     },
@@ -792,6 +867,18 @@
           "id": "show_taxonomy",
           "label": "Show botanical taxonomy",
           "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "collapsible",
+          "label": "Collapsible information",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open by default",
+          "default": true
         }
       ]
     },
@@ -810,6 +897,18 @@
           "type": "text",
           "id": "heading",
           "label": "Heading"
+        },
+        {
+          "type": "checkbox",
+          "id": "collapsible",
+          "label": "Collapsible information",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open by default",
+          "default": true
         }
       ]
     },
@@ -827,6 +926,18 @@
           "type": "checkbox",
           "id": "show_biography",
           "label": "Show biography",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "collapsible",
+          "label": "Collapsible information",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open by default",
           "default": true
         }
       ]

@@ -6,12 +6,14 @@
 {% if product.description != blank %}
   <div
     class="product-page__description-block"
-    {{ block.shopify_attributes }}
+    {% unless hide_heading %}{{ block.shopify_attributes }}{% endunless %}
   >
     {% if block.settings.heading != blank %}
+      {% unless hide_heading %}
       <h2 class="product-page__description-heading">
         {{ block.settings.heading | escape }}
       </h2>
+      {% endunless %}
     {% endif %}
 
     <div class="product-page__description rte">

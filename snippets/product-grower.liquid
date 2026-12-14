@@ -7,11 +7,13 @@
 %}
 
 {% if grower != blank %}
-  <div class="product-grower theme-block" {{ block.shopify_attributes }}>
+  <div class="product-grower theme-block" {% unless hide_heading %}{{ block.shopify_attributes }}{% endunless %}>
+    {% unless hide_heading %}
     {% render 'editorial-heading',
       title: heading,
       heading_level: 'h2'
     %}
+    {% endunless %}
 
     <div class="product-grower__profile">
       {% if grower.logo.value != blank %}
@@ -54,7 +56,7 @@
   </div>
 
 {% elsif request.design_mode %}
-  <div class="theme-block" {{ block.shopify_attributes }}>
+  <div class="theme-block" {% unless hide_heading %}{{ block.shopify_attributes }}{% endunless %}>
     <p>{{ 'botanical.no_grower' | t }}</p>
   </div>
 {% endif %}
