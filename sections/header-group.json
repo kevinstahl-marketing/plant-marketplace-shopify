@@ -78,7 +78,7 @@
         "logo_width": 130,
         "show_search": true,
         "glass": true,
-        "glass_material": "mist",
+        "glass_material": "clear",
         "header_height": 78,
         "content_width": "page",
         "horizontal_padding": 24,
@@ -97,16 +97,20 @@
         "menu": "main-menu",
         "show_images": true,
         "glass": true,
-        "glass_material": "mist",
+        "glass_material": "cloudlight",
         "content_width": "page",
         "nav_height": 48,
         "item_gap": 28,
         "dropdown_material": "shelter",
         "override_drawer_color_scheme": false,
         "drawer_color_scheme": "scheme-1",
-        "drawer_material": "inherit",
+        "drawer_material": "mist",
         "show_thumbnails": true,
-        "thumbnail_size": 28
+        "thumbnail_size": 28,
+        "mobile_merchandising": true,
+        "mobile_featured_collection": "collector-plants",
+        "mobile_merchandising_heading": "Worth discovering",
+        "mobile_product_limit": 4
       }
     }
   },

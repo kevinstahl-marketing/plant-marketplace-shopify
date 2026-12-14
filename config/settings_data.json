@@ -11,9 +11,10 @@
   "current": {
     "overlay_material": "mist",
     "search_dropdown_material": "shelter",
-    "cart_drawer_material": "inherit",
+    "cart_drawer_material": "mist",
     "article_card_glass": true,
-    "navigation_arrow_style": "outline",
+    "navigation_arrow_style": "glass",
+    "reveal_style": "grow",
     "sections": {
       "cart-drawer": {
         "type": "cart-drawer",
