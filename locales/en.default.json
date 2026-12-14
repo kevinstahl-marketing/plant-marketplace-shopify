@@ -195,6 +195,10 @@
     "temperature": "Temperature requirements",
     "hardiness_zones": "USDA hardiness zones",
     "difficulty": "Growing difficulty",
-    "no_species": "No plant species has been connected to this resource."
+    "no_species": "No plant species has been connected to this resource.",
+    "care_heading": "Growing your plant",
+    "watering": "Watering",
+    "soil": "Soil",
+    "propagation": "Propagation"
   }
 }

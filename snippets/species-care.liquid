@@ -1,0 +1,64 @@
+{% liquid
+  assign species = blank
+
+  if metaobject.type == 'plant_species'
+    assign species = metaobject
+  elsif product != blank
+    assign species = product.metafields.botanical.species.value
+  endif
+
+  assign heading = block.settings.heading
+  if heading == blank
+    assign heading = 'botanical.care_heading' | t
+  endif
+
+  assign fields = 'light,watering,soil,propagation' | split: ','
+%}
+
+{% if species != blank %}
+  {% capture care_items %}
+    {% for field in fields %}
+      {% assign care_field = species[field] %}
+
+      {% if care_field.value != blank %}
+        {% assign label_key = 'botanical.' | append: field %}
+
+        <div class="species-care__item">
+          <h3 class="species-care__title">
+            {{ label_key | t | escape }}
+          </h3>
+
+          <div class="species-care__content rte">
+            {% if care_field.type == 'rich_text_field' %}
+              {{ care_field | metafield_tag }}
+            {% else %}
+              <p>{{ care_field.value | escape }}</p>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  {% endcapture %}
+
+  {% assign care_items = care_items | strip %}
+
+  {% if care_items != blank %}
+    <div class="species-care theme-block" {{ block.shopify_attributes }}>
+      {% if block.settings.show_heading %}
+        {% render 'editorial-heading',
+          title: heading,
+          heading_level: 'h2'
+        %}
+      {% endif %}
+
+      <div class="species-care__items">
+        {{ care_items }}
+      </div>
+    </div>
+  {% endif %}
+
+{% elsif request.design_mode %}
+  <div class="theme-block" {{ block.shopify_attributes }}>
+    <p>{{ 'botanical.no_species' | t }}</p>
+  </div>
+{% endif %}
