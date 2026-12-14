@@ -1,15 +1,25 @@
 {% liquid
+  assign resolved_image = image
+
+  if resolved_image == blank and card_collection != blank
+    assign resolved_image = card_collection.featured_image
+
+    if resolved_image == blank
+      assign resolved_image = card_collection.products.first.featured_image
+    endif
+  endif
+
   assign card_title = title_override
-  if card_title == blank and collection != blank
-    assign card_title = collection.title
+  if card_title == blank and card_collection != blank
+    assign card_title = card_collection.title
   endif
   if card_title == blank
     assign card_title = 'collections.choose_collection' | t
   endif
 
   assign card_url = blank
-  if collection != blank
-    assign card_url = collection.url
+  if card_collection != blank
+    assign card_url = card_collection.url
   endif
 
   assign card_heading = heading_level | default: 'h3'
@@ -44,9 +54,9 @@
 {% endif %}
 
   <div class="botanical-collection-card__media">
-    {% if image != blank %}
+    {% if resolved_image != blank %}
       {{
-        image
+        resolved_image
         | image_url: width: 1200
         | image_tag:
           class: 'botanical-collection-card__image',
@@ -75,9 +85,9 @@
         </p>
       {% endif %}
 
-      {% if show_count and collection != blank %}
+      {% if show_count and card_collection != blank %}
         <p class="botanical-collection-card__count">
-          {{ 'collections.product_count' | t: count: collection.all_products_count }}
+          {{ 'collections.product_count' | t: count: card_collection.all_products_count }}
         </p>
       {% endif %}
     </div>

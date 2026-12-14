@@ -13,9 +13,9 @@
 @media (min-width: 990px) {
   .storefront-listing__layout--facets {
     grid-template-columns:
-      minmax(220px, 1fr)
-      minmax(0, 4fr);
-    gap: var(--space-8);
+      clamp(200px, 18vw, 260px)
+      minmax(0, 1fr);
+    gap: clamp(20px, 2.5vw, 40px);
     align-items: start;
   }
 

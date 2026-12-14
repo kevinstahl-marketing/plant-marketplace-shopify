@@ -54,12 +54,6 @@
           {% for collection in collections %}
 
             {% liquid
-              assign card_image = collection.featured_image
-
-              if card_image == blank
-                assign card_image = collection.products.first.featured_image
-              endif
-
               assign card_subtitle = blank
 
               if section.settings.show_description
@@ -68,8 +62,7 @@
             %}
 
             {% render 'botanical-collection-card',
-              collection: collection,
-              image: card_image,
+              card_collection: collection,
               subtitle: card_subtitle,
               show_count: section.settings.show_count,
               appearance: section.settings.card_appearance,

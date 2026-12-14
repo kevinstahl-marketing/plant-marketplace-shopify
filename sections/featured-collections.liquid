@@ -75,18 +75,11 @@
       data-carousel-track
       aria-label="Featured collections"
     >
-      {% for collection in source_collections %}
-        {% liquid
-          assign card_image = collection.image
-          if card_image == blank
-            assign card_image = collection.products.first.featured_image
-          endif
-        %}
+      {% for featured_collection in source_collections %}
 
         <div data-carousel-item class="featured-collections__item{% if section.settings.use_card_color_scheme %} color-{{ section.settings.card_color_scheme }}{% endif %}">
           {% render 'botanical-collection-card',
-            collection: collection,
-            image: card_image,
+            card_collection: featured_collection,
             show_count: section.settings.show_count,
             glass: section.settings.glass,
             glass_material: section.settings.glass_material,
