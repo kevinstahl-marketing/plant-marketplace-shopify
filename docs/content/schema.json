@@ -215,6 +215,13 @@
       "name": "Related growers",
       "type": "list.metaobject_reference",
       "reference_definition": "grower"
+    },
+    {
+      "owner_type": "COLLECTION",
+      "namespace": "custom",
+      "key": "related_collections",
+      "name": "Related collections",
+      "type": "list.collection_reference"
     }
   ]
 }
