@@ -74,9 +74,9 @@
 - [ ] Validate galleries and variants
 - [ ] Validate collection context
 - [ ] Validate theme editor settings
-- [ ] Shopify Theme Check
-- [ ] JavaScript syntax validation
-- [ ] Git whitespace validation
-- [ ] Synchronize theme editor configuration
+- [x] Shopify Theme Check
+- [x] JavaScript syntax validation
+- [x] Git whitespace validation
+- [x] Synchronize theme editor configuration
 - [x] Update design system documentation
-- [ ] Commit and merge
+- [x] Commit and merge

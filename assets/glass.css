@@ -32,7 +32,7 @@
   background: var(--material-tint);
   border: 1px solid color-mix(
     in srgb,
-    var(--color-foreground) var(--material-border),
+    var(--material-ink) var(--material-border),
     transparent
   );
   border-radius: var(--glass-radius-override, var(--radius-md));

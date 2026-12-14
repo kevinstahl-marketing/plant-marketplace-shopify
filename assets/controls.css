@@ -188,8 +188,8 @@
 }
 
 .control-arrow:not(.glass-surface) {
-  border: 1px solid currentColor;
-  background: transparent;
+  border: 1px solid var(--control-arrow-border, currentColor);
+  background: var(--control-arrow-background, transparent);
 }
 
 .control-arrow[data-control-style="filled"]:not(.glass-surface) {
@@ -219,6 +219,15 @@
       var(--interaction-surface, var(--color-background))
     );
     color: var(--interaction-ink, var(--color-foreground));
+  }
+
+  .control-arrow[data-control-style="filled"]:not(.glass-surface):not(:disabled):hover {
+    background: color-mix(
+      in srgb,
+      var(--color-foreground),
+      var(--color-background) var(--interaction-hover-strength, 10%)
+    );
+    color: var(--color-background);
   }
 
   .control-arrow.glass-surface:not(:disabled):hover {

@@ -64,16 +64,9 @@
 }
 
 .botanical-collection-card__arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   flex-shrink: 0;
+  font-size: var(--text-xl);
   transition: transform var(--transition-base);
-}
-
-.botanical-collection-card__arrow svg {
-  width: var(--text-xl);
-  height: var(--text-xl);
 }
 
 /* Image-backed card layouts */
