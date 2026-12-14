@@ -286,7 +286,7 @@
     ]
   },
   {
-    "name": "Greenhouse atmosphere",
+    "name": "Glass appearance",
     "settings": [
       {
         "type": "select",
@@ -529,14 +529,14 @@
       {
         "type": "checkbox",
         "id": "glass_etched_text",
-        "label": "Enable etched glass typography",
+        "label": "Enable glass text effect",
         "info": "Adds subtle depth to supported text on glass surfaces.",
         "default": true
       },
       {
         "type": "range",
         "id": "glass_etch_intensity",
-        "label": "Etching intensity",
+        "label": "Glass text effect intensity",
         "min": 0,
         "max": 100,
         "step": 5,
@@ -808,7 +808,7 @@
     ]
   },
   {
-    "name": "Editorial content",
+    "name": "Blog and article settings",
     "settings": [
       {
         "type": "header",
