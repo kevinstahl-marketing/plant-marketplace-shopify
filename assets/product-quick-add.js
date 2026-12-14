@@ -12,7 +12,7 @@
     const label = form.querySelector('[data-quick-add-label]');
     const feedback = form.querySelector('[data-quick-add-feedback]');
 
-    if (!button || button.disabled) return;
+    if (!button || !label || !feedback || button.disabled) return;
 
     button.disabled = true;
     button.setAttribute('aria-busy', 'true');
@@ -32,7 +32,10 @@
       // Dismiss successful add feedback automatically.
       const successMessage = feedback.textContent;
       window.setTimeout(() => {
-        if (feedback.textContent === successMessage) {
+        if (
+          !button.hasAttribute('aria-busy') &&
+          feedback.textContent === successMessage
+        ) {
           feedback.hidden = true;
           feedback.textContent = '';
           label.textContent = 'Add to cart';

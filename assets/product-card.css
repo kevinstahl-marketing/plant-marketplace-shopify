@@ -464,3 +464,49 @@
     );
   }
 }
+
+/* Quick add icon and pending state */
+
+[data-product-quick-add] button[type="submit"] {
+  position: relative;
+}
+
+[data-product-quick-add] button[type="submit"] svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+[data-product-quick-add] button[aria-busy="true"] {
+  cursor: wait;
+}
+
+[data-product-quick-add] button[aria-busy="true"] > * {
+  visibility: hidden;
+}
+
+[data-product-quick-add] button[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  inset: 0;
+  margin: auto;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: quick-add-spin 650ms linear infinite;
+}
+
+@keyframes quick-add-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-product-quick-add] button[aria-busy="true"]::after {
+    animation: none;
+  }
+}
