@@ -6,7 +6,10 @@
     --composition-alignment: {{ section.settings.block_alignment }};
   "
 >
-  <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
+  <div
+    class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}"
+    data-reveal-children="{{ section.settings.reveal_style | default: 'inherit' }}"
+  >
     {% content_for 'blocks' %}
   </div>
 </section>
@@ -99,6 +102,34 @@
         }
       ],
       "default": "stretch"
+    },
+    {
+      "type": "select",
+      "id": "reveal_style",
+      "label": "Scroll reveal",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Inherit global"
+        },
+        {
+          "value": "grow",
+          "label": "Botanical grow"
+        },
+        {
+          "value": "rise",
+          "label": "Gentle rise"
+        },
+        {
+          "value": "fade",
+          "label": "Soft fade"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "inherit"
     }
   ],
   "presets": [

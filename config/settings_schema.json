@@ -1100,5 +1100,66 @@
         "info": "Controls the tint of supported interactive surfaces."
       }
     ]
+  },
+  {
+    "name": "Motion",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "reveal_enabled",
+        "label": "Enable scroll reveals",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "reveal_style",
+        "label": "Reveal style",
+        "options": [
+          {
+            "value": "grow",
+            "label": "Botanical grow"
+          },
+          {
+            "value": "rise",
+            "label": "Gentle rise"
+          },
+          {
+            "value": "fade",
+            "label": "Soft fade"
+          }
+        ],
+        "default": "grow"
+      },
+      {
+        "type": "range",
+        "id": "reveal_duration",
+        "label": "Animation duration",
+        "min": 200,
+        "max": 1200,
+        "step": 50,
+        "unit": "ms",
+        "default": 650
+      },
+      {
+        "type": "range",
+        "id": "reveal_distance",
+        "label": "Reveal distance",
+        "min": 0,
+        "max": 48,
+        "step": 4,
+        "unit": "px",
+        "default": 20
+      },
+      {
+        "type": "range",
+        "id": "reveal_stagger",
+        "label": "Stagger between items",
+        "min": 0,
+        "max": 200,
+        "step": 10,
+        "unit": "ms",
+        "default": 90
+      }
+    ]
   }
 ]

@@ -1,0 +1,77 @@
+/* Shared storefront reveal animations.
+   Content remains visible until explicitly animated.
+   Components own their layout and reveal targets. */
+
+[data-reveal] {
+  --reveal-delay: 0ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-reveal-enabled="true"]
+  [data-reveal].is-revealing {
+    animation-duration: var(--reveal-duration);
+    animation-delay: var(--reveal-delay);
+    animation-timing-function:
+      cubic-bezier(.22, 1, .36, 1);
+    animation-fill-mode: backwards;
+    transform-origin: center bottom;
+  }
+
+  [data-reveal-style="grow"]
+  [data-reveal="inherit"].is-revealing,
+  [data-reveal="grow"].is-revealing {
+    animation-name: botanical-grow;
+  }
+
+  [data-reveal-style="rise"]
+  [data-reveal="inherit"].is-revealing,
+  [data-reveal="rise"].is-revealing {
+    animation-name: botanical-rise;
+  }
+
+  [data-reveal-style="fade"]
+  [data-reveal="inherit"].is-revealing,
+  [data-reveal="fade"].is-revealing {
+    animation-name: botanical-fade;
+  }
+
+  [data-reveal].is-revealing:focus-within {
+    animation: none;
+  }
+}
+
+@keyframes botanical-grow {
+  from {
+    opacity: 0;
+    transform:
+      translateY(var(--reveal-distance))
+      scale(.96, .92);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes botanical-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes botanical-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

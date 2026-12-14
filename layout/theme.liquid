@@ -33,6 +33,7 @@
       {{ 'cart-drawer.css' | asset_url | stylesheet_tag }}
     {% endif %}
     {{ 'product-quick-view.css' | asset_url | stylesheet_tag }}
+    {{ 'reveal.css' | asset_url | stylesheet_tag }}
 
     {% # Social, title, etc. %}
     {% render 'meta-tags' %}
@@ -50,6 +51,7 @@
     <script src="{{ 'cart-indicator.js' | asset_url }}" defer></script>
     <script src="{{ 'drawer.js' | asset_url }}" defer></script>
     <script src="{{ 'carousel.js' | asset_url }}" defer></script>
+    <script src="{{ 'reveal.js' | asset_url }}" defer></script>
     <script src="{{ 'product-quick-add.js' | asset_url }}" defer></script>
     <script src="{{ 'facets.js' | asset_url }}" defer></script>
     {% if settings.cart_type == 'drawer' %}
@@ -61,6 +63,8 @@
     class="color-scheme-1"
     data-atmosphere="{{ settings.greenhouse_atmosphere | default: 'day' }}"
     data-glass="{{ settings.greenhouse_glass | default: 'mist' }}"
+    data-reveal-enabled="{{ settings.reveal_enabled }}"
+    data-reveal-style="{{ settings.reveal_style | default: 'grow' }}"
     {% if settings.enhanced_selects %}
       data-enhanced-selects
     {% endif %}

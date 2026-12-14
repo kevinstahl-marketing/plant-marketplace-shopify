@@ -58,6 +58,7 @@
     id="FeaturedArticles-{{ section.id }}"
     class="editorial-section featured-articles full-width color-{{ section.settings.color_scheme }}"
     data-carousel
+    data-reveal-group="{{ section.settings.reveal_style | default: 'inherit' }}"
     data-desktop-layout="{{ section.settings.desktop_layout | default: 'grid' }}"
     data-mobile-layout="{{ section.settings.mobile_layout | default: 'grid' }}"
     data-heading-alignment="{{ section.settings.heading_alignment }}"
@@ -630,6 +631,34 @@
       "label": "Show publication date",
       "default": false,
       "visible_if": "{{ section.settings.use_global_card_settings == false }}"
+    },
+    {
+      "type": "select",
+      "id": "reveal_style",
+      "label": "Scroll reveal",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Inherit global"
+        },
+        {
+          "value": "grow",
+          "label": "Botanical grow"
+        },
+        {
+          "value": "rise",
+          "label": "Gentle rise"
+        },
+        {
+          "value": "fade",
+          "label": "Soft fade"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "inherit"
     }
   ],
   "presets": [

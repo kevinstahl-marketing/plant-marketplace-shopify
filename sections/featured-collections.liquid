@@ -24,6 +24,7 @@
   id="FeaturedCollections-{{ section.id }}"
   class="featured-collections full-width color-{{ section.settings.color_scheme }} featured-collections--hover-{{ resolved_hover }}"
   data-carousel
+  data-reveal-group="{{ section.settings.reveal_style | default: 'inherit' }}"
   data-desktop-layout="{{ section.settings.desktop_layout }}"
   data-mobile-layout="{{ section.settings.mobile_layout }}"
   style="
@@ -628,6 +629,34 @@
       "id": "show_count",
       "label": "Show product count",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "reveal_style",
+      "label": "Scroll reveal",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Inherit global"
+        },
+        {
+          "value": "grow",
+          "label": "Botanical grow"
+        },
+        {
+          "value": "rise",
+          "label": "Gentle rise"
+        },
+        {
+          "value": "fade",
+          "label": "Soft fade"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "inherit"
     }
   ],
   "presets": [

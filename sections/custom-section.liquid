@@ -5,7 +5,10 @@
     </div>
   {% endif %}
 
-  <div class="custom-section__content">
+  <div
+    class="custom-section__content"
+    data-reveal-children="{{ section.settings.reveal_style | default: 'inherit' }}"
+  >
     {% content_for 'blocks' %}
   </div>
 </div>
@@ -43,12 +46,44 @@
 {% schema %}
 {
   "name": "t:general.custom_section",
-  "blocks": [{ "type": "@theme" }],
+  "blocks": [
+    {
+      "type": "@theme"
+    }
+  ],
   "settings": [
     {
       "type": "image_picker",
       "id": "background_image",
       "label": "t:labels.background"
+    },
+    {
+      "type": "select",
+      "id": "reveal_style",
+      "label": "Scroll reveal",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Inherit global"
+        },
+        {
+          "value": "grow",
+          "label": "Botanical grow"
+        },
+        {
+          "value": "rise",
+          "label": "Gentle rise"
+        },
+        {
+          "value": "fade",
+          "label": "Soft fade"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "inherit"
     }
   ],
   "presets": [
