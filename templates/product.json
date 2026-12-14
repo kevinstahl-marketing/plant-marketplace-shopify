@@ -20,9 +20,16 @@
           "type": "product-title",
           "settings": {}
         },
-        "price": {
-          "type": "product-price",
+        "quantity": {
+          "type": "product-quantity",
           "settings": {}
+        },
+        "variants": {
+          "type": "product-variants",
+          "settings": {
+            "label": "Choose an option",
+            "picker_style": "pills"
+          }
         },
         "description": {
           "type": "product-description",
@@ -32,15 +39,36 @@
             "open_by_default": true
           }
         },
-        "variants": {
-          "type": "product-variants",
+        "product_grower_crXABH": {
+          "type": "product-grower",
           "settings": {
-            "label": "Choose an option",
-            "picker_style": "pills"
+            "heading": "",
+            "show_biography": true,
+            "collapsible": true,
+            "open_by_default": false
           }
         },
-        "quantity": {
-          "type": "product-quantity",
+        "species_care_zxxAeY": {
+          "type": "species-care",
+          "settings": {
+            "show_heading": true,
+            "heading": "",
+            "collapsible": true,
+            "open_by_default": false
+          }
+        },
+        "species_facts_yrLg3V": {
+          "type": "species-facts",
+          "settings": {
+            "show_heading": true,
+            "heading": "",
+            "show_taxonomy": true,
+            "collapsible": true,
+            "open_by_default": false
+          }
+        },
+        "price": {
+          "type": "product-price",
           "settings": {}
         },
         "inventory": {
@@ -55,10 +83,13 @@
       "block_order": [
         "vendor",
         "title",
-        "price",
-        "description",
-        "variants",
         "quantity",
+        "variants",
+        "description",
+        "product_grower_crXABH",
+        "species_care_zxxAeY",
+        "species_facts_yrLg3V",
+        "price",
         "inventory",
         "buy"
       ],
@@ -98,8 +129,8 @@
         "color_scheme": "",
         "use_heading_color_scheme": false,
         "heading_color_scheme": "",
-        "use_card_color_scheme": false,
-        "card_color_scheme": "",
+        "use_card_color_scheme": true,
+        "card_color_scheme": "scheme-3",
         "heading_alignment": "left",
         "eyebrow": "KEEP EXPLORING",
         "heading": "You might also love",
@@ -121,12 +152,12 @@
         "columns": 4,
         "mobile_columns": "2",
         "gap": 24,
-        "card_presentation": "shop",
+        "card_presentation": "minimal",
         "title_lines": "2",
         "description_lines": "3",
-        "glass": false,
-        "glass_material": "default",
-        "card_appearance": "editorial",
+        "glass": true,
+        "glass_material": "clear",
+        "card_appearance": "glasshouse",
         "card_radius": 16,
         "image_ratio": "portrait",
         "show_vendor": false,

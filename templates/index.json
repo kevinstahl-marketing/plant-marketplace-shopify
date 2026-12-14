@@ -35,7 +35,7 @@
             "mobile_gap": 16,
             "mobile_padding_x": 16,
             "mobile_padding_y": 0,
-            "radius": 24,
+            "radius": 0,
             "material": "clear",
             "custom_glass": false,
             "opacity": 85,
@@ -163,7 +163,7 @@
                 "mobile_gap": 0,
                 "mobile_padding_x": 0,
                 "mobile_padding_y": 12,
-                "radius": 12,
+                "radius": 0,
                 "material": "none",
                 "custom_glass": false,
                 "opacity": 85,
@@ -328,6 +328,7 @@
         "image_ratio": "0.8",
         "glass": true,
         "glass_material": "clear",
+        "inherit_photo_settings": false,
         "overlay_darkness": 35,
         "overlay_alignment": "left",
         "card_vignette": "none",
@@ -582,7 +583,8 @@
         "spacing": 80,
         "content_width": "default",
         "block_gap": 24,
-        "block_alignment": "stretch"
+        "block_alignment": "stretch",
+        "reveal_style": "inherit"
       }
     },
     "featured_products_fhNEGX": {
@@ -685,7 +687,8 @@
         "show_tag": true,
         "show_excerpt": true,
         "show_author": false,
-        "show_date": false
+        "show_date": false,
+        "reveal_style": "inherit"
       }
     },
     "composition_ADUYtH": {
@@ -877,7 +880,8 @@
         "spacing": 80,
         "content_width": "default",
         "block_gap": 24,
-        "block_alignment": "stretch"
+        "block_alignment": "stretch",
+        "reveal_style": "inherit"
       }
     }
   },
