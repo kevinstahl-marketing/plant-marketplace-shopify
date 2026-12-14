@@ -1,0 +1,383 @@
+"""Provision merchant-owned botanical content definitions.
+
+Dry run by default.
+Never updates or deletes existing definitions.
+"""
+
+import argparse
+import json
+import os
+import subprocess
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[2]
+SCHEMA = ROOT / "docs/content/schema.json"
+
+
+def graphql(query, variables=None):
+    command = [
+        "shopify", "app", "execute",
+        "--store", args.store,
+        "--version", args.version,
+        "--query", query,
+        "--json",
+        "--no-input",
+    ]
+
+    if variables is not None:
+        command.extend([
+            "--variables",
+            json.dumps(variables),
+        ])
+
+    result = subprocess.run(
+        command,
+        capture_output=True,
+        text=True,
+    )
+
+    if result.returncode:
+        raise RuntimeError(
+            result.stderr or result.stdout
+        )
+
+    payload = json.loads(result.stdout)
+
+    if payload.get("errors"):
+        raise RuntimeError(
+            json.dumps(payload["errors"], indent=2)
+        )
+
+    if "data" not in payload:
+        raise RuntimeError("Unexpected Shopify response")
+
+    return payload["data"]
+
+
+def get_metaobject(kind):
+    data = graphql("""
+      query Definition($type: String!) {
+        metaobjectDefinitionByType(type: $type) {
+          id
+          type
+          name
+          displayNameKey
+          access {
+            storefront
+          }
+          fieldDefinitions {
+            key
+            required
+            type { name }
+          }
+        }
+      }
+    """, {"type": kind})
+
+    return data["metaobjectDefinitionByType"]
+
+
+def get_metafield(item):
+    cursor = None
+
+    while True:
+        data = graphql("""
+          query Definitions(
+            $owner: MetafieldOwnerType!,
+            $namespace: String!,
+            $after: String
+          ) {
+            metafieldDefinitions(
+              first: 100,
+              ownerType: $owner,
+              namespace: $namespace,
+              after: $after
+            ) {
+              nodes {
+                id
+                namespace
+                key
+                type { name }
+                validations { name value }
+              }
+              pageInfo {
+                hasNextPage
+                endCursor
+              }
+            }
+          }
+        """, {
+            "owner": item["owner_type"],
+            "namespace": item["namespace"],
+            "after": cursor,
+        })
+
+        connection = data["metafieldDefinitions"]
+
+        for field in connection["nodes"]:
+            if field["key"] == item["key"]:
+                return field
+
+        if not connection["pageInfo"]["hasNextPage"]:
+            return None
+
+        cursor = connection["pageInfo"]["endCursor"]
+
+
+def metaobject_input(item):
+    return {
+        "name": item["name"],
+        "type": item["type"],
+        "displayNameKey": item["display_name_key"],
+        "access": {
+            "storefront": "PUBLIC_READ"
+        },
+        "capabilities": {
+            "publishable": {
+                "enabled": True
+            }
+        },
+        "fieldDefinitions": [
+            {
+                "key": field["key"],
+                "name": field["name"],
+                "type": field["type"],
+                "required": field.get("required", False),
+            }
+            for field in item["fields"]
+        ],
+    }
+
+
+def metafield_input(item, ids):
+    definition = {
+        "name": item["name"],
+        "namespace": item["namespace"],
+        "key": item["key"],
+        "type": item["type"],
+        "ownerType": item["owner_type"],
+    }
+
+    reference = item.get("reference_definition")
+
+    if reference:
+        definition["validations"] = [{
+            "name": "metaobject_definition_id",
+            "value": ids[reference],
+        }]
+
+    return definition
+
+
+def create_metaobject(item):
+    data = graphql("""
+      mutation Create($definition: MetaobjectDefinitionCreateInput!) {
+        metaobjectDefinitionCreate(definition: $definition) {
+          metaobjectDefinition {
+            id
+            type
+          }
+          userErrors {
+            field
+            message
+          }
+        }
+      }
+    """, {"definition": metaobject_input(item)})
+
+    result = data["metaobjectDefinitionCreate"]
+
+    if result["userErrors"]:
+        raise RuntimeError(
+            json.dumps(result["userErrors"], indent=2)
+        )
+
+    return result["metaobjectDefinition"]["id"]
+
+
+def create_metafield(item, ids):
+    data = graphql("""
+      mutation Create($definition: MetafieldDefinitionInput!) {
+        metafieldDefinitionCreate(definition: $definition) {
+          createdDefinition {
+            id
+            namespace
+            key
+          }
+          userErrors {
+            field
+            message
+          }
+        }
+      }
+    """, {
+        "definition": metafield_input(item, ids)
+    })
+
+    result = data["metafieldDefinitionCreate"]
+
+    if result["userErrors"]:
+        raise RuntimeError(
+            json.dumps(result["userErrors"], indent=2)
+        )
+
+    return result["createdDefinition"]["id"]
+
+
+def inspect_metaobject(item, existing):
+    problems = []
+
+    fields = {
+        field["key"]: field
+        for field in existing["fieldDefinitions"]
+    }
+
+    for expected in item["fields"]:
+        actual = fields.get(expected["key"])
+
+        if not actual:
+            problems.append(
+                f"Missing field: {expected['key']}"
+            )
+            continue
+
+        if actual["type"]["name"] != expected["type"]:
+            problems.append(
+                f"Type mismatch: {expected['key']}"
+            )
+
+        if actual["required"] != expected.get("required", False):
+            problems.append(
+                f"Required mismatch: {expected['key']}"
+            )
+
+    if existing["displayNameKey"] != item["display_name_key"]:
+        problems.append("Display name field mismatch")
+
+    if existing["access"]["storefront"] != "PUBLIC_READ":
+        problems.append("Storefront access mismatch")
+
+    return problems
+
+
+parser = argparse.ArgumentParser()
+parser.add_argument(
+    "--store",
+    default=os.environ.get(
+        "SHOPIFY_FLAG_STORE",
+        "unhg0x-fm.myshopify.com",
+    ),
+)
+parser.add_argument("--version", default="2026-07")
+parser.add_argument("--apply", action="store_true")
+args = parser.parse_args()
+
+schema = json.loads(SCHEMA.read_text())
+
+print(f"Store: {args.store}")
+print(f"API: {args.version}")
+print(f"Mode: {'APPLY' if args.apply else 'DRY RUN'}")
+
+ids = {}
+missing_objects = []
+missing_fields = []
+conflicts = []
+
+print("\n=== METAOBJECT DEFINITIONS ===")
+
+for item in schema["metaobjects"]:
+    kind = item["type"]
+    existing = get_metaobject(kind)
+
+    if not existing:
+        print(f"PLAN    {kind}")
+        missing_objects.append(item)
+        continue
+
+    ids[kind] = existing["id"]
+    problems = inspect_metaobject(item, existing)
+
+    if problems:
+        conflicts.extend(
+            f"{kind}: {problem}"
+            for problem in problems
+        )
+        print(f"CONFLICT {kind}")
+    else:
+        print(f"EXISTS  {kind}")
+
+print("\n=== METAFIELD DEFINITIONS ===")
+
+for item in schema["metafields"]:
+    label = (
+        f"{item['owner_type']}:"
+        f"{item['namespace']}.{item['key']}"
+    )
+
+    existing = get_metafield(item)
+
+    if not existing:
+        print(f"PLAN    {label}")
+        missing_fields.append(item)
+        continue
+
+    problems = []
+
+    if existing["type"]["name"] != item["type"]:
+        problems.append("Type mismatch")
+
+    reference = item.get("reference_definition")
+
+    if reference:
+        validations = {
+            value["name"]: value["value"]
+            for value in existing["validations"]
+        }
+
+        if (
+            reference not in ids
+            or validations.get("metaobject_definition_id")
+            != ids[reference]
+        ):
+            problems.append("Reference definition mismatch")
+
+    if problems:
+        conflicts.extend(
+            f"{label}: {problem}"
+            for problem in problems
+        )
+        print(f"CONFLICT {label}")
+    else:
+        print(f"EXISTS  {label}")
+
+print("\n=== PROVISIONING SUMMARY ===")
+print(f"Missing metaobjects: {len(missing_objects)}")
+print(f"Missing metafields: {len(missing_fields)}")
+print(f"Conflicts: {len(conflicts)}")
+
+if conflicts:
+    for conflict in conflicts:
+        print(f" - {conflict}")
+
+    raise SystemExit(
+        "Existing definitions require manual review."
+    )
+
+if not args.apply:
+    print("\nDry run complete. No store changes made.")
+    raise SystemExit(0)
+
+for item in missing_objects:
+    ids[item["type"]] = create_metaobject(item)
+    print(f"CREATED {item['type']}", flush=True)
+
+for item in missing_fields:
+    identifier = create_metafield(item, ids)
+    print(
+        f"CREATED {item['namespace']}.{item['key']}: "
+        f"{identifier}",
+        flush=True,
+    )
+
+print("\nProvisioning completed.")
