@@ -59,7 +59,7 @@
         {% for block in section.blocks %}
           {% case block.type %}
             {% when 'species-facts' %}
-              {% if block.settings.collapsible %}
+              {% if block.settings.collapsible and block.settings.show_heading %}
                 {% assign disclosure_heading = block.settings.heading %}
                 {% if disclosure_heading == blank %}
                   {% assign disclosure_heading = 'botanical.facts' | t %}
@@ -80,7 +80,7 @@
                 product: product %}
               {% endif %}
             {% when 'species-care' %}
-              {% if block.settings.collapsible %}
+              {% if block.settings.collapsible and block.settings.show_heading %}
                 {% assign disclosure_heading = block.settings.heading %}
                 {% if disclosure_heading == blank %}
                   {% assign disclosure_heading = 'botanical.care_heading' | t %}

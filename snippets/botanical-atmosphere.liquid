@@ -1,8 +1,14 @@
 {% liquid
   assign atmosphere = settings.atmosphere_style | default: 'mist'
   assign accent = settings.atmosphere_accent | default: '#B8D69A'
-  assign strength = settings.atmosphere_strength | default: 35
-  assign image_opacity = settings.atmosphere_image_opacity | default: 15
+  assign strength = settings.atmosphere_strength
+  if strength == nil
+    assign strength = 35
+  endif
+  assign image_opacity = settings.atmosphere_image_opacity
+  if image_opacity == nil
+    assign image_opacity = 15
+  endif
 %}
 
 {% unless atmosphere == 'none' %}
