@@ -1,0 +1,127 @@
+{% liquid
+  assign species = blank
+
+  if metaobject.type == 'plant_species'
+    assign species = metaobject
+  elsif product != blank
+    assign species = product.metafields.botanical.species.value
+  endif
+
+  assign heading = block.settings.heading
+  if heading == blank
+    assign heading = 'botanical.facts' | t
+  endif
+%}
+
+{% if species != blank %}
+
+  {% capture fact_items %}
+
+    {% if block.settings.show_taxonomy %}
+
+      {% assign label = 'botanical.scientific_name' | t %}
+
+      {% render 'content-fact',
+        label: label,
+        value: species.scientific_name.value
+      %}
+
+      {% assign common_names = species.common_names.value | join: ', ' %}
+      {% assign label = 'botanical.common_names' | t %}
+
+      {% render 'content-fact',
+        label: label,
+        value: common_names
+      %}
+
+      {% assign label = 'botanical.genus' | t %}
+
+      {% render 'content-fact',
+        label: label,
+        value: species.genus.value
+      %}
+
+      {% assign label = 'botanical.family' | t %}
+
+      {% render 'content-fact',
+        label: label,
+        value: species.family.value
+      %}
+
+    {% endif %}
+
+    {% assign fields = 'native_region,growth_habit,light,humidity,temperature,hardiness_zones,difficulty' | split: ',' %}
+
+    {% for field in fields %}
+      {% assign label_key = 'botanical.' | append: field %}
+      {% assign label = label_key | t %}
+      {% assign field_value = species[field].value %}
+
+      {% render 'content-fact',
+        label: label,
+        value: field_value
+      %}
+    {% endfor %}
+
+  {% endcapture %}
+
+  {% assign fact_items = fact_items | strip %}
+
+  {% if fact_items != blank %}
+    <div
+      class="theme-block"
+      {{ block.shopify_attributes }}
+    >
+
+      {% if block.settings.show_heading %}
+        {% render 'editorial-heading',
+          title: heading,
+          heading_level: 'h2'
+        %}
+      {% endif %}
+
+      <dl class="content-facts">
+        {{ fact_items }}
+      </dl>
+
+    </div>
+  {% endif %}
+
+{% elsif request.design_mode %}
+
+  <div class="theme-block" {{ block.shopify_attributes }}>
+    <p>{{ 'botanical.no_species' | t }}</p>
+  </div>
+
+{% endif %}
+
+{% schema %}
+{
+  "name": "Species facts",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show heading",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_taxonomy",
+      "label": "Show botanical taxonomy",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Species facts",
+      "category": "Botanical"
+    }
+  ]
+}
+{% endschema %}

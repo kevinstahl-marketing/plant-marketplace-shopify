@@ -1,0 +1,26 @@
+{% doc %}
+  Renders a structured content fact.
+
+  Must be placed inside a definition list.
+
+  @param {string} label - Display label
+  @param {string} [value] - Plain text value
+  @param {string} [value_html] - Formatted content
+{% enddoc %}
+
+{% if label != blank %}
+  {% if value != blank or value_html != blank %}
+    <div class="content-facts__item">
+      <dt class="content-facts__label">
+        {{ label | escape }}
+      </dt>
+      <dd class="content-facts__value">
+        {% if value_html != blank %}
+          {{ value_html }}
+        {% else %}
+          {{ value | escape }}
+        {% endif %}
+      </dd>
+    </div>
+  {% endif %}
+{% endif %}
