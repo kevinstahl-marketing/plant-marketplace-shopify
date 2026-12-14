@@ -42,7 +42,7 @@
 
 @keyframes botanical-grow {
   from {
-    opacity: 0;
+    opacity: .85;
     transform:
       translateY(var(--reveal-distance))
       scale(.96, .92);
@@ -56,7 +56,7 @@
 
 @keyframes botanical-rise {
   from {
-    opacity: 0;
+    opacity: .85;
     transform: translateY(var(--reveal-distance));
   }
 
@@ -68,7 +68,7 @@
 
 @keyframes botanical-fade {
   from {
-    opacity: 0;
+    opacity: .85;
   }
 
   to {
