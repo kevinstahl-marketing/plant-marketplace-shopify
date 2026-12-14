@@ -133,6 +133,22 @@
       return true;
     }
 
+    dismiss() {
+      if (!this.dialog?.open) {
+        return Promise.resolve(null);
+      }
+
+      const returnTarget = this.returnFocus;
+
+      return new Promise(resolve => {
+        this.dialog.addEventListener('close', () => {
+          resolve(returnTarget);
+        }, { once: true });
+
+        this.close({ immediate: true });
+      });
+    }
+
     close({ immediate = false } = {}) {
       const dialog = this.dialog;
 

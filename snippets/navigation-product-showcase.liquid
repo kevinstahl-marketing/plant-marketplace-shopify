@@ -1,0 +1,65 @@
+{% liquid
+  assign product_limit = limit | default: 4
+  assign rendered_count = 0
+%}
+
+{% if source_collection != blank %}
+  {% capture product_items %}
+    {% for featured_product in source_collection.products limit: 24 %}
+      {% if featured_product.available %}
+        <div data-carousel-item>
+          {% render 'product-card',
+            product: featured_product,
+            presentation: 'shop',
+            appearance: 'editorial',
+            image_ratio: 'square',
+            title_lines: 2,
+            show_vendor: false,
+            show_badges: true
+          %}
+        </div>
+
+        {% assign rendered_count = rendered_count | plus: 1 %}
+        {% if rendered_count >= product_limit %}
+          {% break %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  {% endcapture %}
+
+  {% if rendered_count > 0 %}
+    <section
+      class="navigation-product-showcase"
+      data-carousel
+      data-carousel-contained
+      data-desktop-layout="carousel"
+      data-mobile-layout="carousel"
+      aria-label="{{ heading | escape }}"
+      style="
+        --carousel-gap: 12px;
+        --carousel-mobile-visible: 2;
+        --carousel-mobile-peek: 16px;
+      "
+    >
+      <div class="navigation-product-showcase__header">
+        <h3 class="glass-text">
+          {{ heading | escape }}
+        </h3>
+
+        {% render 'carousel-controls',
+          track_id: track_id,
+          label: 'featured products',
+          size: 'small'
+        %}
+      </div>
+
+      <div
+        id="{{ track_id | escape }}"
+        data-carousel-track
+        aria-label="{{ heading | escape }}"
+      >
+        {{ product_items }}
+      </div>
+    </section>
+  {% endif %}
+{% endif %}

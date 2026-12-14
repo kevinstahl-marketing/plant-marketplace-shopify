@@ -27,6 +27,16 @@
     request = controller;
     trigger = link;
 
+    const sourceDrawer = link.closest('ui-drawer');
+
+    if (sourceDrawer?.dialog?.open && sourceDrawer.dismiss) {
+      const returnTarget = await sourceDrawer.dismiss();
+
+      if (request !== controller) return;
+
+      trigger = returnTarget || link;
+    }
+
     fallback.href = link.href;
     fallback.hidden = true;
 

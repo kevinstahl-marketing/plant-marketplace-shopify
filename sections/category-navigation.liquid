@@ -126,6 +126,20 @@
             show_thumbnail: section.settings.show_thumbnails
           %}
         {% endfor %}
+
+    {% if section.settings.mobile_merchandising %}
+      {% assign featured_collection = section.settings.mobile_featured_collection %}
+
+      {% assign mobile_track_id = section.id | append: '-mobile-root' %}
+
+      {% render 'navigation-product-showcase',
+        source_collection: featured_collection,
+        heading: section.settings.mobile_merchandising_heading,
+        limit: section.settings.mobile_product_limit,
+        track_id: mobile_track_id
+      %}
+    {% endif %}
+
       </div>
 
       {% for link in section.settings.menu.links %}
@@ -152,6 +166,24 @@
                 show_thumbnail: section.settings.show_thumbnails
               %}
             {% endfor %}
+
+    {% if section.settings.mobile_merchandising %}
+      {% assign featured_collection = section.settings.mobile_featured_collection %}
+
+      {% if link.type == 'collection_link' %}
+        {% assign featured_collection = link.object %}
+      {% endif %}
+
+      {% assign mobile_track_id = section.id | append: '-mobile-level1-' | append: parent_index %}
+
+      {% render 'navigation-product-showcase',
+        source_collection: featured_collection,
+        heading: section.settings.mobile_merchandising_heading,
+        limit: section.settings.mobile_product_limit,
+        track_id: mobile_track_id
+      %}
+    {% endif %}
+
           </div>
 
           {% for child in link.links %}
@@ -173,6 +205,24 @@
                     show_thumbnail: section.settings.show_thumbnails
                   %}
                 {% endfor %}
+
+    {% if section.settings.mobile_merchandising %}
+      {% assign featured_collection = section.settings.mobile_featured_collection %}
+
+      {% if child.type == 'collection_link' %}
+        {% assign featured_collection = child.object %}
+      {% endif %}
+
+      {% assign mobile_track_id = section.id | append: '-mobile-level2-' | append: parent_index | append: '-' | append: forloop.index %}
+
+      {% render 'navigation-product-showcase',
+        source_collection: featured_collection,
+        heading: section.settings.mobile_merchandising_heading,
+        limit: section.settings.mobile_product_limit,
+        track_id: mobile_track_id
+      %}
+    {% endif %}
+
               </div>
             {% endif %}
           {% endfor %}
@@ -410,6 +460,37 @@
       "unit": "px",
       "default": 28,
       "visible_if": "{{ section.settings.show_thumbnails }}"
+    },
+    {
+      "type": "header",
+      "content": "Mobile product discovery"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_merchandising",
+      "label": "Show featured products in mobile menu",
+      "default": false
+    },
+    {
+      "type": "collection",
+      "id": "mobile_featured_collection",
+      "label": "Root and fallback collection",
+      "info": "Category views can display products from their associated collections."
+    },
+    {
+      "type": "text",
+      "id": "mobile_merchandising_heading",
+      "label": "Featured products heading",
+      "default": "Worth discovering"
+    },
+    {
+      "type": "range",
+      "id": "mobile_product_limit",
+      "label": "Maximum featured products",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
     }
   ]
 }

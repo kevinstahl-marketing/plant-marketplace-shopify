@@ -53,6 +53,18 @@
       trigger = await window.MarketplaceQuickView.dismiss();
     }
 
+    const navigationDialog = document.getElementById(
+      'category-mobile-drawer'
+    );
+
+    const navigationDrawer = navigationDialog?.closest('ui-drawer');
+
+    if (navigationDialog?.open && navigationDrawer?.dismiss) {
+      trigger = await navigationDrawer.dismiss() || trigger;
+    }
+
+    if (drawer.dialog.open) return;
+
     // The add operation already refreshed the cart when possible.
     // Only request another refresh if reconciliation failed.
     const opened = open(
