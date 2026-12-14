@@ -1,0 +1,30 @@
+{% liquid
+  assign resolved_style = style | default: 'inherit'
+  assign resolved_shape = shape | default: 'inherit'
+  assign resolved_size = size | default: 'medium'
+
+  if resolved_style == 'inherit'
+    assign resolved_style = settings.navigation_arrow_style | default: 'outline'
+  endif
+
+  if resolved_shape == 'inherit'
+    assign resolved_shape = settings.navigation_arrow_shape | default: 'circle'
+  endif
+%}
+
+<button
+  type="button"
+  class="control-arrow{% if resolved_style == 'glass' %} glass-surface glass-surface--default{% endif %}{% if class != blank %} {{ class }}{% endif %}"
+  data-control-style="{{ resolved_style }}"
+  data-control-shape="{{ resolved_shape }}"
+  data-control-size="{{ resolved_size }}"
+  aria-label="{{ label | escape }}"
+  {% if next_view != blank %}
+    data-nav-next="{{ next_view | escape }}"
+  {% endif %}
+  {% if back_view != blank %}
+    data-nav-back="{{ back_view | escape }}"
+  {% endif %}
+>
+  {% render 'icon-direction', direction: direction %}
+</button>

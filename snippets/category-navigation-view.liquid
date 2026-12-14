@@ -74,7 +74,7 @@
 
   <div class="category-navigation__panel-inner">
     <div class="category-navigation__content">
-      <h2>{{ item.title | escape }}</h2>
+      <h2 class="glass-text">{{ item.title | escape }}</h2>
 
       {% if item.url != blank and item.url != '#' %}
         <a class="category-navigation__explore" href="{{ item.url }}">
@@ -96,15 +96,15 @@
             {% if child_view_id != blank %}
               <button
                 type="button"
-                class="category-navigation__group-title category-navigation__drill"
+                class="category-navigation__group-title category-navigation__drill ui-interactive glass-text"
                 data-desktop-next="{{ child_view_id }}"
               >
                 <span>{{ child.title | escape }}</span>
-                <span aria-hidden="true">›</span>
+                {% render 'icon-direction', direction: 'next' %}
               </button>
 
             {% else %}
-              <a class="category-navigation__group-title" href="{{ child.url }}">
+              <a class="category-navigation__group-title ui-interactive glass-text" href="{{ child.url }}">
                 {{ child.title | escape }}
               </a>
             {% endif %}

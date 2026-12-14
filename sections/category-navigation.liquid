@@ -115,16 +115,16 @@
       <div class="category-navigation__view is-active" data-nav-view="root">
 
         {% for link in section.settings.menu.links %}
-          <div class="category-navigation__drawer-row">
-            <a href="{{ link.url }}">{{ link.title | escape }}</a>
-            {% if link.links.size > 0 %}
-              <button type="button"
-                      data-nav-next="level1-{{ forloop.index }}"
-                      aria-label="Browse {{ link.title | escape }}">
-                <span aria-hidden="true">›</span>
-              </button>
-            {% endif %}
-          </div>
+          {% assign next_view = blank %}
+          {% if link.links.size > 0 %}
+            {% assign next_view = 'level1-' | append: forloop.index %}
+          {% endif %}
+
+          {% render 'mobile-navigation-row',
+            item: link,
+            next_view: next_view,
+            show_thumbnail: section.settings.show_thumbnails
+          %}
         {% endfor %}
       </div>
 
@@ -133,24 +133,24 @@
         {% if link.links.size > 0 %}
           <div class="category-navigation__view"
                data-nav-view="level1-{{ parent_index }}" hidden>
-            <button class="category-navigation__back" type="button"
+            <button class="category-navigation__back ui-interactive" type="button"
                     data-nav-back="root">← All categories</button>
-            <h2>{{ link.title | escape }}</h2>
-            <a class="category-navigation__shop-all" href="{{ link.url }}">
+            <h2 class="glass-text">{{ link.title | escape }}</h2>
+            <a class="category-navigation__shop-all ui-interactive" href="{{ link.url }}">
               Shop all {{ link.title | escape }} ↗
             </a>
 
             {% for child in link.links %}
-              <div class="category-navigation__drawer-row">
-                <a href="{{ child.url }}">{{ child.title | escape }}</a>
-                {% if child.links.size > 0 %}
-                  <button type="button"
-                          data-nav-next="level2-{{ parent_index }}-{{ forloop.index }}"
-                          aria-label="Browse {{ child.title | escape }}">
-                    <span aria-hidden="true">›</span>
-                  </button>
-                {% endif %}
-              </div>
+              {% assign next_view = blank %}
+              {% if child.links.size > 0 %}
+                {% assign next_view = 'level2-' | append: parent_index | append: '-' | append: forloop.index %}
+              {% endif %}
+
+              {% render 'mobile-navigation-row',
+                item: child,
+                next_view: next_view,
+                show_thumbnail: section.settings.show_thumbnails
+              %}
             {% endfor %}
           </div>
 
@@ -158,19 +158,20 @@
             {% if child.links.size > 0 %}
               <div class="category-navigation__view"
                    data-nav-view="level2-{{ parent_index }}-{{ forloop.index }}" hidden>
-                <button class="category-navigation__back" type="button"
+                <button class="category-navigation__back ui-interactive" type="button"
                         data-nav-back="level1-{{ parent_index }}">
                   ← {{ link.title | escape }}
                 </button>
-                <h2>{{ child.title | escape }}</h2>
-                <a class="category-navigation__shop-all" href="{{ child.url }}">
+                <h2 class="glass-text">{{ child.title | escape }}</h2>
+                <a class="category-navigation__shop-all ui-interactive" href="{{ child.url }}">
                   Shop all {{ child.title | escape }} ↗
                 </a>
 
                 {% for grandchild in child.links %}
-                  <div class="category-navigation__drawer-row">
-                    <a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a>
-                  </div>
+                  {% render 'mobile-navigation-row',
+                    item: grandchild,
+                    show_thumbnail: section.settings.show_thumbnails
+                  %}
                 {% endfor %}
               </div>
             {% endif %}
@@ -180,9 +181,9 @@
     </div>
 
     <div class="category-navigation__drawer-footer">
-      <a href="{{ routes.search_url }}">Search marketplace</a>
+      <a class="ui-interactive" href="{{ routes.search_url }}">Search marketplace</a>
       {% if shop.customer_accounts_enabled %}
-        <a href="{{ routes.account_url }}">My account</a>
+        <a class="ui-interactive" href="{{ routes.account_url }}">My account</a>
       {% endif %}
     </div>
     </div>

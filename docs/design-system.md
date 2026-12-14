@@ -73,3 +73,33 @@ Components must not introduce independent blur or opacity
 engines.
 
 Component geometry remains independent of material selection.
+
+## Shared material typography
+
+Glass typography is an optional material treatment.
+
+Use glass-text for appropriate headings and navigation
+labels inside glass surfaces. Do not apply decorative
+etching indiscriminately to body copy, prices or inputs.
+
+Merchant settings control activation and intensity.
+
+## Shared interactive surfaces
+
+Use ui-interactive for appropriate interactive rows and
+navigation elements.
+
+Interactive surfaces should consume interaction-ink and
+interaction-surface when provided by their material.
+
+Do not recreate hover, focus and selected-state colors
+independently in each component.
+
+## Directional control geometry
+
+Directional buttons consume control-arrow.
+
+Adjacent directional buttons can consume
+control-arrow-group for merchant-configurable spacing.
+
+Components retain ownership of control placement.

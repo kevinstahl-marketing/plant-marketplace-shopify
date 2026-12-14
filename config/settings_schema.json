@@ -521,6 +521,28 @@
         "step": 1,
         "unit": "%",
         "default": 18
+      },
+      {
+        "type": "header",
+        "content": "Glass typography"
+      },
+      {
+        "type": "checkbox",
+        "id": "glass_etched_text",
+        "label": "Enable etched glass typography",
+        "info": "Adds subtle depth to supported text on glass surfaces.",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "glass_etch_intensity",
+        "label": "Etching intensity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "default": 15,
+        "visible_if": "{{ settings.glass_etched_text }}"
       }
     ]
   },
@@ -983,6 +1005,16 @@
           }
         ],
         "default": "circle"
+      },
+      {
+        "type": "range",
+        "id": "navigation_arrow_gap",
+        "label": "Navigation arrow spacing",
+        "min": 4,
+        "max": 32,
+        "step": 2,
+        "unit": "px",
+        "default": 12
       }
     ]
   },
@@ -1050,6 +1082,22 @@
           }
         ],
         "default": "none"
+      }
+    ]
+  },
+  {
+    "name": "Interactions",
+    "settings": [
+      {
+        "type": "range",
+        "id": "interaction_hover_strength",
+        "label": "Hover tint strength",
+        "min": 0,
+        "max": 30,
+        "step": 2,
+        "unit": "%",
+        "default": 10,
+        "info": "Controls the tint of supported interactive surfaces."
       }
     ]
   }

@@ -1,0 +1,26 @@
+<div class="category-navigation__drawer-row">
+  <a
+    class="category-navigation__drawer-link ui-interactive"
+    href="{{ item.url }}"
+    {% if item.current %}aria-current="page"{% endif %}
+  >
+    {% if show_thumbnail %}
+      {% render 'collection-thumbnail', link: item %}
+    {% endif %}
+
+    <span class="category-navigation__drawer-label glass-text">
+      {{ item.title | escape }}
+    </span>
+  </a>
+
+  {% if next_view != blank %}
+    {% assign arrow_label = 'Browse ' | append: item.title %}
+
+    {% render 'navigation-arrow',
+      direction: 'next',
+      label: arrow_label,
+      next_view: next_view,
+      class: 'category-navigation__drawer-arrow control-arrow--compact'
+    %}
+  {% endif %}
+</div>

@@ -71,6 +71,11 @@
 
   /* Centrally configured glass materials */
   :root {
+    /* Shared material typography and interaction policy */
+    --glass-etch-strength: {% if settings.glass_etched_text %}{{ settings.glass_etch_intensity | default: 15 | divided_by: 100.0 }}{% else %}0{% endif %};
+    --interaction-hover-strength: {{ settings.interaction_hover_strength | default: 10 }}%;
+    --navigation-arrow-gap: {{ settings.navigation_arrow_gap | default: 12 }}px;
+
     --glass-clear-opacity: {{ settings.glass_clear_opacity | default: 22 }}%;
     --glass-clear-blur: {{ settings.glass_clear_blur | default: 8 }}px;
     --glass-clear-border: {{ settings.glass_clear_border | default: 12 }}%;

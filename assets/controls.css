@@ -100,6 +100,63 @@
   }
 }
 
+/* Shared interactive surface primitive */
+
+.ui-interactive {
+  color: var(--interaction-ink, var(--color-foreground));
+  border-radius: var(--interaction-radius, var(--radius-sm));
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.ui-interactive:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .ui-interactive:not(:disabled):not([aria-disabled="true"]):hover {
+    color: var(--interaction-ink, var(--color-foreground));
+    background-color: color-mix(
+      in srgb,
+      currentColor var(--interaction-hover-strength, 10%),
+      transparent
+    );
+  }
+}
+
+.ui-interactive:not(:disabled):not([aria-disabled="true"]):active,
+.ui-interactive[aria-current="page"],
+.ui-interactive[aria-selected="true"] {
+  background-color: color-mix(
+    in srgb,
+    currentColor var(--interaction-hover-strength, 10%),
+    transparent
+  );
+}
+
+.ui-interactive[aria-disabled="true"],
+.ui-interactive:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-interactive {
+    transition: none;
+  }
+}
+
+/* Shared spacing for adjacent directional controls. */
+
+.control-arrow-group {
+  display: flex;
+  align-items: center;
+  gap: var(--navigation-arrow-gap, 12px);
+}
+
 /* Shared directional navigation primitive.
    Consumers own placement and interaction behavior. */
 
@@ -155,12 +212,22 @@
 
 @media (hover: hover) {
   .control-arrow:not(.glass-surface):not(:disabled):hover {
-    background: var(--color-surface-muted);
-    color: var(--color-foreground);
+    background: color-mix(
+      in srgb,
+      var(--interaction-ink, var(--color-foreground))
+      var(--interaction-hover-strength, 10%),
+      var(--interaction-surface, var(--color-background))
+    );
+    color: var(--interaction-ink, var(--color-foreground));
   }
 
   .control-arrow.glass-surface:not(:disabled):hover {
-    box-shadow: var(--shadow-sm);
+    color: var(--material-ink);
+    box-shadow: inset 0 0 0 100px color-mix(
+      in srgb,
+      var(--material-ink) var(--interaction-hover-strength, 10%),
+      transparent
+    );
   }
 }
 
@@ -627,4 +694,25 @@
   .ui-quantity__button {
     width: max(44px, var(--control-button-height));
   }
+}
+
+
+/* Compact directional controls retain a comfortable
+   interaction area while reducing visual geometry. */
+
+.control-arrow--compact {
+  --control-arrow-size: 32px;
+  position: relative;
+  margin: 6px;
+}
+
+.control-arrow--compact::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+.control-arrow--compact svg {
+  width: 16px;
+  height: 16px;
 }

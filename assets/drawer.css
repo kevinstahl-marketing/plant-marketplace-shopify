@@ -38,7 +38,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  border-block-end: 1px solid var(--color-border);
+  border-block-end: 1px solid var(--surface-border, var(--color-border));
 }
 
 .ui-drawer__title {
@@ -58,7 +58,7 @@
 }
 
 .ui-drawer__footer {
-  border-block-start: 1px solid var(--color-border);
+  border-block-start: 1px solid var(--surface-border, var(--color-border));
   padding-block-end:
     max(var(--space-4), env(safe-area-inset-bottom));
 }

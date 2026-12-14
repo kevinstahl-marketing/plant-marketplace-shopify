@@ -153,7 +153,7 @@ html[data-header-hidden] .shopify-section:has(
 .header__menu-toggle:hover {
   background: color-mix(
     in srgb,
-    currentColor 7%,
+    currentColor var(--interaction-hover-strength, 10%),
     transparent
   );
 }
