@@ -207,7 +207,9 @@
       incomingResults.setAttribute('aria-busy', 'true');
     }
 
+    window.MarketplaceReveal?.dispose(currentResults);
     currentResults.replaceWith(incomingResults);
+    window.MarketplaceReveal?.refresh(incomingResults);
 
     initialize(root);
     restoreState(root, state);

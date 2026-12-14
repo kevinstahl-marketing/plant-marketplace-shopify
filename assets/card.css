@@ -64,9 +64,16 @@
 }
 
 .botanical-collection-card__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  font-size: var(--text-xl);
   transition: transform var(--transition-base);
+}
+
+.botanical-collection-card__arrow svg {
+  width: var(--text-xl);
+  height: var(--text-xl);
 }
 
 /* Image-backed card layouts */
@@ -279,11 +286,14 @@
 /* Shared photographic treatment.
    Existing collection settings remain local overrides. */
 
+/* Collection cards resolve optional local photographic
+   overrides while inheriting the shared theme tokens. */
+
 .botanical-collection-card__shade {
-  --photo-overlay-darkness:
-    var(--featured-overlay-darkness, .65);
-  --photo-vignette-strength:
-    var(--featured-vignette-strength, .35);
+  --card-resolved-overlay:
+    var(--featured-overlay-darkness, var(--photo-overlay-darkness, 0));
+  --card-resolved-vignette:
+    var(--featured-vignette-strength, var(--photo-vignette-strength, 0));
 }
 
 .article-card--glasshouse .article-card__media,
@@ -312,12 +322,12 @@
     radial-gradient(
       ellipse at center,
       transparent 18%,
-      rgb(0 0 0 / var(--photo-vignette-strength, 0)) 100%
+      rgb(0 0 0 / var(--card-resolved-vignette, var(--photo-vignette-strength, 0))) 100%
     ),
     linear-gradient(
       to top,
-      rgb(0 0 0 / var(--photo-overlay-darkness, 0)),
-      rgb(0 0 0 / calc(var(--photo-overlay-darkness, 0) * .5)) 45%,
+      rgb(0 0 0 / var(--card-resolved-overlay, var(--photo-overlay-darkness, 0))),
+      rgb(0 0 0 / calc(var(--card-resolved-overlay, var(--photo-overlay-darkness, 0)) * .5)) 45%,
       transparent 100%
     );
 }

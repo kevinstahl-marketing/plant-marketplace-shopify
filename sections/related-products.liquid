@@ -13,6 +13,7 @@
   id="RelatedProducts-{{ section.id }}"
   class="featured-products full-width color-{{ section.settings.color_scheme }}"
   data-carousel
+  data-reveal-group="inherit"
   data-related-products-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.product_limit }}&intent=related"
   data-heading-alignment="{{ section.settings.heading_alignment }}"
   data-desktop-layout="{{ section.settings.desktop_layout }}"

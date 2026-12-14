@@ -38,12 +38,14 @@
 
       if (!root.isConnected) return;
 
+      window.MarketplaceReveal?.dispose(root);
       root.innerHTML = incoming.innerHTML;
       root.hidden = incoming.hidden;
       root.dataset.relatedProductsLoaded = 'true';
 
       // Refresh the shared carousel after async content replacement.
       window.MarketplaceCarousel?.refresh(root);
+      window.MarketplaceReveal?.refresh(root);
     } catch (error) {
       console.warn('[Related products]', error);
       delete root.dataset.relatedProductsLoading;

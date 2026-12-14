@@ -61,7 +61,7 @@
             aria-label="{{ 'products.media.previous' | t | escape }}"
             disabled
           >
-            <span aria-hidden="true">&#8249;</span>
+            {% render 'icon-direction', direction: 'previous' %}
           </button>
 
           <button
@@ -70,7 +70,7 @@
             data-gallery-next
             aria-label="{{ 'products.media.next' | t | escape }}"
           >
-            <span aria-hidden="true">&#8250;</span>
+            {% render 'icon-direction', direction: 'next' %}
           </button>
         </div>
       {% endif %}

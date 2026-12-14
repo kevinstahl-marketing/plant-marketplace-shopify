@@ -38,8 +38,35 @@
     observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
+        if (revealed.has(entry.target)) continue;
 
         const element = entry.target;
+
+        const track = element.closest('[data-carousel-track]');
+
+        if (track) {
+          const bounds = track.getBoundingClientRect();
+
+          const horizontalCarousel =
+            track.scrollWidth > track.clientWidth + 2;
+
+          if (horizontalCarousel) {
+            for (const item of track.querySelectorAll('[data-reveal]')) {
+              if (item === element) continue;
+
+              const rect = item.getBoundingClientRect();
+
+              if (
+                rect.right <= bounds.left ||
+                rect.left >= bounds.right
+              ) {
+                observer.unobserve(item);
+                observed.delete(item);
+                revealed.add(item);
+              }
+            }
+          }
+        }
 
         observer.unobserve(element);
         observed.delete(element);
@@ -51,7 +78,7 @@
       }
     }, {
       threshold: 0.01,
-      rootMargin: '0px 0px -24px 0px'
+      rootMargin: '0px 0px 24px 0px'
     });
 
     return observer;
@@ -141,6 +168,15 @@
       }
     }
   }
+
+  window.MarketplaceReveal = Object.freeze({
+    refresh(scope = document) {
+      initialize(scope);
+    },
+    dispose(scope) {
+      dispose(scope);
+    }
+  });
 
   function finishReveal(event) {
     if (event.animationName.startsWith('botanical-')) {

@@ -99,7 +99,7 @@
           %}
 
           {% if search.results_count > 0 %}
-          <div class="layout-grid">
+          <div class="layout-grid" data-reveal-children="inherit">
             {% for result in search.results %}
               <div class="marketplace-search__item{% if section.settings.use_card_color_scheme %} color-{{ section.settings.card_color_scheme }}{% endif %}">
                 {% if result.object_type == 'product' %}

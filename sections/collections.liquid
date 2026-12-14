@@ -33,7 +33,9 @@
     --grid-gap: {{ section.settings.grid_gap }}px;
     --featured-image-ratio: {{ section.settings.image_ratio }};
     --featured-card-radius: {{ section.settings.card_radius }}px;
+    {% unless section.settings.inherit_photo_settings %}
     --featured-overlay-darkness: {{ section.settings.overlay_darkness | divided_by: 100.0 }};
+    {% endunless %}
   "
 >
   <div class="{% if section.settings.full_width %}container-fluid{% else %}container{% endif %}">
@@ -50,7 +52,7 @@
 
       {% if collections.size > 0 %}
 
-        <div class="layout-grid">
+        <div class="layout-grid" data-reveal-children="inherit">
           {% for collection in collections %}
 
             {% liquid
@@ -331,6 +333,12 @@
       "step": 2,
       "default": 16,
       "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "inherit_photo_settings",
+      "label": "Use global photographic settings",
+      "default": false
     },
     {
       "type": "range",

@@ -16,7 +16,7 @@
         href="{{ paginate.previous.url }}"
         aria-label="{{ 'general.pagination.previous' | t | escape }}"
       >
-        <span aria-hidden="true">&#8249;</span>
+        {% render 'icon-direction', direction: 'previous' %}
       </a>
     {% endif %}
 
@@ -49,7 +49,7 @@
         href="{{ paginate.next.url }}"
         aria-label="{{ 'general.pagination.next' | t | escape }}"
       >
-        <span aria-hidden="true">&#8250;</span>
+        {% render 'icon-direction', direction: 'next' %}
       </a>
     {% endif %}
   </nav>

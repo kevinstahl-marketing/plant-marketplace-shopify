@@ -75,7 +75,7 @@
           %}
 
       {% if collection.products.size > 0 %}
-        <div class="layout-grid">
+        <div class="layout-grid" data-reveal-children="inherit">
           {% for product in collection.products %}
             <div class="collection-products__item{% if section.settings.use_card_color_scheme %} color-{{ section.settings.card_color_scheme }}{% endif %}">
               {% render 'listing-product-card',
