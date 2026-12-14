@@ -8,7 +8,11 @@
   | default: 'pills'
 %}
 
-{% unless product.has_only_default_variant %}
+{%- capture show_product_options -%}
+  {%- render 'product-show-options', product: product -%}
+{%- endcapture -%}
+
+{% if show_product_options == 'true' %}
   <div class="product-purchase__field" {{ block.shopify_attributes }}>
     <div data-product-options>
       {% for option in product.options_with_values %}
@@ -31,4 +35,4 @@
       hidden
     ></p>
   </div>
-{% endunless %}
+{% endif %}

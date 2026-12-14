@@ -1,0 +1,25 @@
+{%- doc -%}
+  Determines whether a product has meaningful customer-facing options.
+
+  Returns the literal string true or false.
+  Does not modify the selected variant or purchase state.
+
+  @param {product} product - Product being evaluated
+{%- enddoc -%}
+
+{%- liquid
+  assign show_options = true
+
+  if product.has_only_default_variant
+    assign show_options = false
+  elsif product.variants.size == 1 and product.options_with_values.size == 1
+    assign only_option = product.options_with_values.first
+    assign option_name = only_option.name | strip | downcase
+
+    if option_name == 'title' and only_option.values.size == 1
+      assign show_options = false
+    endif
+  endif
+
+  echo show_options
+-%}
