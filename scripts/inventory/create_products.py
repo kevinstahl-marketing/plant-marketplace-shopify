@@ -164,7 +164,10 @@ def selected_inventory(rows):
     for row in rows:
         action = row.get("sync_action", "")
 
-        if action not in ("", "skip", "create"):
+        if action not in (
+            "", "skip", "create",
+            "update-price", "update-stock",
+        ):
             raise ValueError(
                 f"Unsupported inventory action: {action}"
             )

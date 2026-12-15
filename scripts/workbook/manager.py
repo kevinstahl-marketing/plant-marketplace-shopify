@@ -252,7 +252,20 @@ def format_sheet(ws):
 
         ws.add_table(table)
 
-    dropdown(ws, "sync_action", ["skip", "update"])
+    if ws.title == "Inventory":
+        dropdown(ws, "sync_action", [
+            "skip", "create",
+            "update-price", "update-stock",
+        ])
+        dropdown(ws, "availability_status", [
+            "available", "unavailable",
+            "unknown", "not-for-sale",
+        ])
+        dropdown(ws, "weight_unit", [
+            "lb", "oz", "kg", "g",
+        ])
+    else:
+        dropdown(ws, "sync_action", ["skip", "update"])
     dropdown(ws, "review_status", REVIEW_STATES)
     dropdown(ws, "product_form", VOCABULARY["product_forms"])
     dropdown(ws, "partner_type", VOCABULARY["partner_types"])

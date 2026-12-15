@@ -10,6 +10,10 @@ from scripts.shared.console import Console
 ROOT = Path(__file__).resolve().parents[2]
 
 COMMANDS = {
+    "maintain": (
+        "scripts/inventory/maintain.py",
+        "Maintain approved supplier prices and stock",
+    ),
     "intake": (
         "scripts/inventory/intake.py",
         "Import supplier availability into the workbook",
