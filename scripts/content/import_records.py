@@ -58,6 +58,87 @@ mutation Create($metaobject: MetaobjectCreateInput!) {
 """
 
 
+
+UPDATE = """
+mutation UpdateRecord($id: ID!, $input: MetaobjectUpdateInput!) {
+  metaobjectUpdate(id: $id, metaobject: $input) {
+    metaobject { id handle fields { key value } }
+    userErrors { field message }
+  }
+}
+"""
+
+
+def equivalent(field, current, desired):
+    if current == desired:
+        return True
+
+    if current is None:
+        return False
+
+    kind = field["type"]
+
+    if kind.startswith("list.") or kind == "rich_text_field":
+        try:
+            return json.loads(current) == json.loads(desired)
+        except (ValueError, TypeError):
+            return False
+
+    return False
+
+
+def prepare_updates(admin, definition, row, current, overwrite=False):
+    existing = {
+        field["key"]: field["value"]
+        for field in current["fields"]
+    }
+
+    protected = {
+        definition["display_name_key"],
+        "species",
+        "genus",
+    }
+
+    changes = []
+
+    for field in definition["fields"]:
+        key = field["key"]
+
+        column = (
+            f"{key}_handle"
+            if field["type"] == "metaobject_reference"
+            else key
+        )
+
+        raw = (row.get(column) or "").strip()
+
+        if not raw:
+            continue
+
+        desired = convert_value(admin, field, raw)
+        previous = existing.get(key)
+
+        if equivalent(field, previous, desired):
+            continue
+
+        if key in protected:
+            raise ValueError(
+                f"Protected identity field: {key}"
+            )
+
+        if previous not in (None, "") and not overwrite:
+            raise ValueError(
+                f"Populated field requires --overwrite: {key}"
+            )
+
+        changes.append({
+            "key": key,
+            "value": desired,
+        })
+
+    return changes
+
+
 def lookup(admin, kind, handle):
     return admin.graphql(
         LOOKUP,
@@ -191,7 +272,12 @@ def main():
         action="store_true",
     )
 
+    parser.add_argument("--update", action="store_true")
+    parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
+
+    if args.overwrite and not args.update:
+        parser.error("--overwrite requires --update")
 
     admin = ShopifyAdmin(
         store=os.environ.get("SHOPIFY_FLAG_STORE")
@@ -211,6 +297,7 @@ def main():
     errors = []
     skipped = 0
     existing = 0
+    updates = []
     selected = set()
 
     print("Mode:", "APPLY" if args.apply else "DRY RUN")
@@ -242,7 +329,9 @@ def main():
                 row.get("review_status") or ""
             ).strip().lower() == "approved"
 
-            if not approved and handle not in args.handle:
+            if not approved and (
+                args.update or handle not in args.handle
+            ):
                 skipped += 1
                 continue
 
@@ -251,9 +340,28 @@ def main():
             )
 
             if current:
-                existing += 1
-                print("EXISTS", handle)
+                if args.update:
+                    fields = prepare_updates(
+                        admin, definition, row,
+                        current, args.overwrite
+                    )
+
+                    if fields:
+                        updates.append({
+                            "id": current["id"],
+                            "handle": handle,
+                            "fields": fields,
+                        })
+                        print("UPDATE", handle, len(fields), "fields")
+                    else:
+                        print("UNCHANGED", handle)
+                else:
+                    existing += 1
+                    print("EXISTS", handle)
                 continue
+
+            if args.update:
+                raise ValueError("Record does not exist")
 
             fields = prepare_fields(
                 admin, definition, row
@@ -283,6 +391,10 @@ def main():
 
     print("\n=== SUMMARY ===")
     print("Create:", len(plan))
+    print("Update:", len(updates))
+    print("Fields to update:", sum(
+        len(item["fields"]) for item in updates
+    ))
     print("Existing:", existing)
     print("Unapproved skipped:", skipped)
     print("Errors:", len(errors))
@@ -313,6 +425,53 @@ def main():
             result["metaobject"]["id"],
             flush=True,
         )
+
+    for item in updates:
+        current = lookup(admin, args.type, item["handle"])
+
+        if not current or current["id"] != item["id"]:
+            raise RuntimeError("Record identity changed")
+
+        row = next(
+            r for r in rows
+            if r["handle"].strip() == item["handle"]
+        )
+
+        fields = prepare_updates(
+            admin, definition, row, current, args.overwrite
+        )
+
+        if fields != item["fields"]:
+            raise RuntimeError(
+                "Record changed after planning; rerun dry run"
+            )
+
+        result = admin.graphql(UPDATE, {
+            "id": item["id"],
+            "input": {"fields": fields},
+        })["metaobjectUpdate"]
+
+        if result["userErrors"]:
+            raise RuntimeError(json.dumps(result["userErrors"]))
+
+        actual = {
+            f["key"]: f["value"]
+            for f in result["metaobject"]["fields"]
+        }
+
+        definitions = {
+            f["key"]: f for f in definition["fields"]
+        }
+
+        for field in fields:
+            if not equivalent(
+                definitions[field["key"]],
+                actual.get(field["key"]),
+                field["value"],
+            ):
+                raise RuntimeError("Update verification failed")
+
+        print("UPDATED", item["handle"], flush=True)
 
     print("Import complete.")
 
