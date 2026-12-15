@@ -10,6 +10,10 @@ from scripts.shared.console import Console
 ROOT = Path(__file__).resolve().parents[2]
 
 COMMANDS = {
+    "media": (
+        "scripts/media/manage.py",
+        "Upload and assign approved catalog images",
+    ),
     "maintain": (
         "scripts/inventory/maintain.py",
         "Maintain approved supplier prices and stock",

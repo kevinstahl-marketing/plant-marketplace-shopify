@@ -264,6 +264,18 @@ def format_sheet(ws):
         dropdown(ws, "weight_unit", [
             "lb", "oz", "kg", "g",
         ])
+    elif ws.title == "Media":
+        dropdown(ws, "sync_action", [
+            "skip", "upload", "assign",
+        ])
+        dropdown(ws, "target_field", [
+            "image", "logo",
+        ])
+        dropdown(ws, "license", [
+            "owned", "supplier-permission",
+            "cc0", "public-domain",
+            "cc-by", "cc-by-sa",
+        ])
     else:
         dropdown(ws, "sync_action", ["skip", "update"])
     dropdown(ws, "review_status", REVIEW_STATES)
