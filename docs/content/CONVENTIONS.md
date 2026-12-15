@@ -27,7 +27,7 @@ distinct ownership or functional requirement.
 plant_species:
   Taxonomy and shared species-level characteristics.
 
-plant_cultivar (planned):
+plant_cultivar:
   Cultivar-specific characteristics and species relationship.
 
 grower:

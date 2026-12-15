@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "namespace": "botanical",
   "metaobjects": [
     {
@@ -181,6 +181,121 @@
           "required": false
         }
       ]
+    },
+    {
+      "type": "plant_cultivar",
+      "name": "Plant cultivar",
+      "display_name_key": "name",
+      "capabilities": {
+        "publishable": true,
+        "renderable": true,
+        "online_store": true
+      },
+      "fields": [
+        {
+          "key": "name",
+          "name": "Cultivar name",
+          "type": "single_line_text_field",
+          "required": true
+        },
+        {
+          "key": "species",
+          "name": "Plant species",
+          "type": "metaobject_reference",
+          "required": false,
+          "reference_definition": "plant_species"
+        },
+        {
+          "key": "genus",
+          "name": "Genus",
+          "type": "single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "alternative_names",
+          "name": "Alternative names",
+          "type": "list.single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "description",
+          "name": "Description",
+          "type": "rich_text_field",
+          "required": false
+        },
+        {
+          "key": "characteristics",
+          "name": "Distinguishing characteristics",
+          "type": "rich_text_field",
+          "required": false
+        },
+        {
+          "key": "parentage",
+          "name": "Parentage",
+          "type": "single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "image",
+          "name": "Featured image",
+          "type": "file_reference",
+          "required": false
+        },
+        {
+          "key": "growth_habit",
+          "name": "Growth habit",
+          "type": "single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "light",
+          "name": "Light requirements",
+          "type": "single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "watering",
+          "name": "Watering",
+          "type": "rich_text_field",
+          "required": false
+        },
+        {
+          "key": "soil",
+          "name": "Soil requirements",
+          "type": "rich_text_field",
+          "required": false
+        },
+        {
+          "key": "humidity",
+          "name": "Humidity requirements",
+          "type": "single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "temperature",
+          "name": "Temperature requirements",
+          "type": "single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "hardiness_zones",
+          "name": "USDA hardiness zones",
+          "type": "single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "difficulty",
+          "name": "Growing difficulty",
+          "type": "single_line_text_field",
+          "required": false
+        },
+        {
+          "key": "propagation",
+          "name": "Propagation",
+          "type": "rich_text_field",
+          "required": false
+        }
+      ]
     }
   ],
   "metafields": [
@@ -222,6 +337,22 @@
       "key": "related_collections",
       "name": "Related collections",
       "type": "list.collection_reference"
+    },
+    {
+      "owner_type": "PRODUCT",
+      "namespace": "botanical",
+      "key": "cultivar",
+      "name": "Plant cultivar",
+      "type": "metaobject_reference",
+      "reference_definition": "plant_cultivar"
+    },
+    {
+      "owner_type": "ARTICLE",
+      "namespace": "botanical",
+      "key": "cultivars",
+      "name": "Related plant cultivars",
+      "type": "list.metaobject_reference",
+      "reference_definition": "plant_cultivar"
     }
   ]
 }

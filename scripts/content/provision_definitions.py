@@ -52,6 +52,7 @@ def get_metaobject(kind):
             key
             required
             type { name }
+            validations { name value }
           }
         }
       }
@@ -107,7 +108,26 @@ def get_metafield(item):
         cursor = connection["pageInfo"]["endCursor"]
 
 
-def metaobject_input(item):
+def metaobject_field_input(field, ids):
+    definition = {
+        "key": field["key"],
+        "name": field["name"],
+        "type": field["type"],
+        "required": field.get("required", False),
+    }
+
+    reference = field.get("reference_definition")
+
+    if reference:
+        definition["validations"] = [{
+            "name": "metaobject_definition_id",
+            "value": ids[reference],
+        }]
+
+    return definition
+
+
+def metaobject_input(item, ids):
     return {
         "name": item["name"],
         "type": item["type"],
@@ -121,12 +141,7 @@ def metaobject_input(item):
             }
         },
         "fieldDefinitions": [
-            {
-                "key": field["key"],
-                "name": field["name"],
-                "type": field["type"],
-                "required": field.get("required", False),
-            }
+            metaobject_field_input(field, ids)
             for field in item["fields"]
         ],
     }
@@ -152,7 +167,7 @@ def metafield_input(item, ids):
     return definition
 
 
-def create_metaobject(item):
+def create_metaobject(item, ids):
     data = graphql("""
       mutation Create($definition: MetaobjectDefinitionCreateInput!) {
         metaobjectDefinitionCreate(definition: $definition) {
@@ -166,7 +181,7 @@ def create_metaobject(item):
           }
         }
       }
-    """, {"definition": metaobject_input(item)})
+    """, {"definition": metaobject_input(item, ids)})
 
     result = data["metaobjectDefinitionCreate"]
 
@@ -207,7 +222,7 @@ def create_metafield(item, ids):
     return result["createdDefinition"]["id"]
 
 
-def inspect_metaobject(item, existing):
+def inspect_metaobject(item, existing, ids):
     problems = []
 
     fields = {
@@ -233,6 +248,23 @@ def inspect_metaobject(item, existing):
             problems.append(
                 f"Required mismatch: {expected['key']}"
             )
+
+        reference = expected.get("reference_definition")
+
+        if reference:
+            validations = {
+                value["name"]: value["value"]
+                for value in actual["validations"]
+            }
+
+            if (
+                reference not in ids
+                or validations.get("metaobject_definition_id")
+                != ids[reference]
+            ):
+                problems.append(
+                    f"Reference mismatch: {expected['key']}"
+                )
 
     if existing["displayNameKey"] != item["display_name_key"]:
         problems.append("Display name field mismatch")
@@ -278,7 +310,7 @@ for item in schema["metaobjects"]:
         continue
 
     ids[kind] = existing["id"]
-    problems = inspect_metaobject(item, existing)
+    problems = inspect_metaobject(item, existing, ids)
 
     if problems:
         conflicts.extend(
@@ -351,7 +383,7 @@ if not args.apply:
     raise SystemExit(0)
 
 for item in missing_objects:
-    ids[item["type"]] = create_metaobject(item)
+    ids[item["type"]] = create_metaobject(item, ids)
     print(f"CREATED {item['type']}", flush=True)
 
 for item in missing_fields:
