@@ -84,3 +84,16 @@ Existing commercial data must not be silently overwritten.
 New supplier products should begin as drafts.
 
 Never interpret unknown supplier quantities as available stock.
+
+## Release completion
+
+See RELEASE.md for current scope and acceptance requirements.
+See OPERATIONS.md for the administrative workflow.
+
+Run infrastructure acceptance before further catalog changes:
+
+    python3 -m scripts.catalog acceptance --live
+
+Real supplier ingestion, live mutation acceptance, inventory
+activation, browser verification and publication are still
+required before commercial rollout.

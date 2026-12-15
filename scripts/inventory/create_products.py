@@ -115,9 +115,19 @@ def money(value, field):
 
 
 def stable_handle(row):
+    if not (
+        row.get("species_handle")
+        or row.get("cultivar_handle")
+    ):
+        raise ValueError("Unresolved botanical identity")
+
     explicit = row.get("product_handle", "")
 
     if explicit:
+        if not explicit.startswith("rr-"):
+            raise ValueError(
+                "Managed product handles must start with rr-"
+            )
         if explicit != slug(explicit):
             raise ValueError("Invalid explicit product handle")
         return explicit
@@ -140,6 +150,11 @@ def stable_sku(row, handle):
     explicit = row.get("variant_sku", "")
 
     if explicit:
+        if not explicit.startswith("RR-"):
+            raise ValueError(
+                "Managed variant SKUs must start with RR-"
+            )
+
         if len(explicit) > 64 or not re.fullmatch(
             r"[A-Za-z0-9._-]+", explicit
         ):

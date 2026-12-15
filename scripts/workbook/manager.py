@@ -431,6 +431,58 @@ def workbook_data(path):
 def validate(data):
     errors = []
 
+    # Require canonical template columns.
+    for name, template in SHEETS.items():
+        required, _ = read_csv(
+            TEMPLATES / f"{template}.csv"
+        )
+
+        fields, rows = data[name]
+
+        missing = set(required) - set(fields)
+
+        if missing:
+            errors.append(
+                f"{name}: missing columns {sorted(missing)}"
+            )
+
+    # Prevent duplicate supplier source identities.
+    inventory_keys = set()
+
+    for row in data["Inventory"][1]:
+        key = (
+            row.get("supplier_handle", ""),
+            row.get("source_row_id", ""),
+        )
+
+        if not all(key):
+            errors.append("Inventory: missing source identity")
+            continue
+
+        if key in inventory_keys:
+            errors.append(
+                f"Inventory: duplicate source identity {key}"
+            )
+
+        inventory_keys.add(key)
+
+    # Detect duplicate mapped Shopify variants.
+    mapped_variants = set()
+
+    for row in data["Inventory"][1]:
+        identifier = row.get("shopify_variant_id", "")
+
+        if not identifier:
+            continue
+
+        if identifier in mapped_variants:
+            errors.append(
+                "Inventory: duplicate Shopify variant mapping"
+            )
+
+        mapped_variants.add(identifier)
+
+
     identities = {}
 
     for name in ["Species", "Cultivars", "Suppliers"]:

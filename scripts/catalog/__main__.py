@@ -10,6 +10,10 @@ from scripts.shared.console import Console
 ROOT = Path(__file__).resolve().parents[2]
 
 COMMANDS = {
+    "acceptance": (
+        "scripts/catalog/acceptance.py",
+        "Run catalog infrastructure acceptance checks",
+    ),
     "refresh": (
         "scripts/workbook/refresh.py",
         "Refresh live Shopify records without overwriting local edits",
