@@ -10,6 +10,18 @@ from scripts.shared.console import Console
 ROOT = Path(__file__).resolve().parents[2]
 
 COMMANDS = {
+    "intake": (
+        "scripts/inventory/intake.py",
+        "Import supplier availability into the workbook",
+    ),
+    "reconcile": (
+        "scripts/inventory/reconcile.py",
+        "Reconcile Shopify creation receipts",
+    ),
+    "inventory": (
+        "scripts/inventory/create_products.py",
+        "Validate and create approved supplier inventory",
+    ),
     "sync": (
         "scripts/workbook/sync.py",
         "Synchronize selected workbook records",
