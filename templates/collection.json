@@ -53,7 +53,7 @@
     "related_collections": {
       "type": "featured-collections",
       "settings": {
-        "collection_source": "manual",
+        "collection_source": "related",
         "collections": [
           "collector-plants",
           "edible-plants",

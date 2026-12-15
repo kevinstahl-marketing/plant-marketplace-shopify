@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "namespace": "botanical",
   "metaobjects": [
     {
@@ -179,6 +179,12 @@
           "name": "Storefront collection",
           "type": "collection_reference",
           "required": false
+        },
+        {
+          "key": "partner_type",
+          "name": "Partner type",
+          "type": "single_line_text_field",
+          "required": false
         }
       ]
     },
@@ -353,6 +359,13 @@
       "name": "Related plant cultivars",
       "type": "list.metaobject_reference",
       "reference_definition": "plant_cultivar"
+    },
+    {
+      "owner_type": "PRODUCT",
+      "namespace": "botanical",
+      "key": "product_form",
+      "name": "Product form",
+      "type": "single_line_text_field"
     }
   ]
 }

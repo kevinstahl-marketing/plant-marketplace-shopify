@@ -1,0 +1,169 @@
+{
+  "rare-collectible": [
+    "collector-plants",
+    "variegated-plants",
+    "rare-aroids",
+    "tropical-plants"
+  ],
+  "collector-plants": [
+    "rare-collectible",
+    "variegated-plants",
+    "rare-aroids"
+  ],
+  "variegated-plants": [
+    "collector-plants",
+    "monstera",
+    "philodendron"
+  ],
+  "tropical-plants": [
+    "rare-aroids",
+    "orchids",
+    "palms",
+    "tropical-fruits"
+  ],
+  "rare-aroids": [
+    "anthurium",
+    "philodendron",
+    "monstera",
+    "alocasia"
+  ],
+  "anthurium": [
+    "philodendron",
+    "alocasia",
+    "rare-aroids"
+  ],
+  "philodendron": [
+    "monstera",
+    "anthurium",
+    "rare-aroids"
+  ],
+  "monstera": [
+    "philodendron",
+    "variegated-plants",
+    "rare-aroids"
+  ],
+  "alocasia": [
+    "anthurium",
+    "philodendron",
+    "rare-aroids"
+  ],
+  "hoya": [
+    "collector-plants",
+    "flowering-plants",
+    "tropical-plants"
+  ],
+  "orchids": [
+    "bromeliads",
+    "flowering-plants",
+    "tropical-plants"
+  ],
+  "bromeliads": [
+    "orchids",
+    "ferns",
+    "tropical-plants"
+  ],
+  "ferns": [
+    "bromeliads",
+    "tropical-plants"
+  ],
+  "edible-plants": [
+    "fruit-trees",
+    "tropical-fruits",
+    "herbs",
+    "vegetables"
+  ],
+  "fruit-trees": [
+    "tropical-fruits",
+    "citrus",
+    "figs",
+    "edible-plants"
+  ],
+  "tropical-fruits": [
+    "fruit-trees",
+    "edible-plants",
+    "tropical-plants"
+  ],
+  "citrus": [
+    "fruit-trees",
+    "edible-plants"
+  ],
+  "figs": [
+    "fruit-trees",
+    "cuttings",
+    "edible-plants"
+  ],
+  "herbs": [
+    "vegetables",
+    "edible-plants",
+    "seeds"
+  ],
+  "vegetables": [
+    "herbs",
+    "seeds",
+    "edible-plants"
+  ],
+  "native-plants": [
+    "texas-natives",
+    "pollinator-plants",
+    "flowering-plants"
+  ],
+  "texas-natives": [
+    "native-plants",
+    "pollinator-plants"
+  ],
+  "flowering-plants": [
+    "pollinator-plants",
+    "orchids",
+    "native-plants"
+  ],
+  "pollinator-plants": [
+    "flowering-plants",
+    "native-plants",
+    "texas-natives"
+  ],
+  "succulents": [
+    "cacti",
+    "collector-plants",
+    "pots-planters"
+  ],
+  "cacti": [
+    "succulents",
+    "pots-planters"
+  ],
+  "palms": [
+    "tropical-plants",
+    "collector-plants"
+  ],
+  "seeds-cuttings": [
+    "seeds",
+    "cuttings",
+    "rooted-cuttings"
+  ],
+  "seeds": [
+    "cuttings",
+    "rooted-cuttings",
+    "soil-growing-media"
+  ],
+  "cuttings": [
+    "rooted-cuttings",
+    "seeds",
+    "soil-growing-media"
+  ],
+  "rooted-cuttings": [
+    "cuttings",
+    "seeds-cuttings",
+    "pots-planters"
+  ],
+  "plant-care-supplies": [
+    "soil-growing-media",
+    "pots-planters"
+  ],
+  "soil-growing-media": [
+    "pots-planters",
+    "plant-care-supplies"
+  ],
+  "pots-planters": [
+    "soil-growing-media",
+    "plant-care-supplies"
+  ]
+}

@@ -1,7 +1,7 @@
 """Provision merchant-owned botanical content definitions.
 
 Dry run by default.
-Never updates or deletes existing definitions.
+Supports explicit optional field additions. Never deletes definitions.
 """
 
 import argparse
@@ -222,6 +222,44 @@ def create_metafield(item, ids):
     return result["createdDefinition"]["id"]
 
 
+
+def add_metaobject_fields(identifier, fields, ids):
+    operations = [
+        {"create": metaobject_field_input(field, ids)}
+        for field in fields
+    ]
+
+    data = graphql("""
+      mutation AddFields(
+        $id: ID!,
+        $definition: MetaobjectDefinitionUpdateInput!
+      ) {
+        metaobjectDefinitionUpdate(
+          id: $id,
+          definition: $definition
+        ) {
+          metaobjectDefinition { id type }
+          userErrors { field message }
+        }
+      }
+    """, {
+        "id": identifier,
+        "definition": {
+            "fieldDefinitions": operations,
+        },
+    })
+
+    result = data["metaobjectDefinitionUpdate"]
+
+    if result["userErrors"]:
+        raise RuntimeError(
+            json.dumps(result["userErrors"], indent=2)
+        )
+
+    if not result["metaobjectDefinition"]:
+        raise RuntimeError("Definition update not returned")
+
+
 def inspect_metaobject(item, existing, ids):
     problems = []
 
@@ -285,6 +323,7 @@ parser.add_argument(
 )
 parser.add_argument("--version", default="2026-07")
 parser.add_argument("--apply", action="store_true")
+parser.add_argument("--allow-additions", action="store_true")
 args = parser.parse_args()
 
 schema = json.loads(SCHEMA.read_text())
@@ -296,6 +335,7 @@ print(f"Mode: {'APPLY' if args.apply else 'DRY RUN'}")
 ids = {}
 missing_objects = []
 missing_fields = []
+additions = []
 conflicts = []
 
 print("\n=== METAOBJECT DEFINITIONS ===")
@@ -312,13 +352,40 @@ for item in schema["metaobjects"]:
     ids[kind] = existing["id"]
     problems = inspect_metaobject(item, existing, ids)
 
+    existing_keys = {
+        field["key"]
+        for field in existing["fieldDefinitions"]
+    }
+
+    optional_additions = [
+        field for field in item["fields"]
+        if field["key"] not in existing_keys
+        and not field.get("required", False)
+    ]
+
+    if args.allow_additions and optional_additions:
+        permitted = {
+            f"Missing field: {field['key']}"
+            for field in optional_additions
+        }
+
+        problems = [
+            problem for problem in problems
+            if problem not in permitted
+        ]
+
+        additions.append((item, optional_additions))
+
+        for field in optional_additions:
+            print(f"ADD     {kind}.{field['key']}")
+
     if problems:
         conflicts.extend(
             f"{kind}: {problem}"
             for problem in problems
         )
         print(f"CONFLICT {kind}")
-    else:
+    elif not (args.allow_additions and optional_additions):
         print(f"EXISTS  {kind}")
 
 print("\n=== METAFIELD DEFINITIONS ===")
@@ -368,6 +435,9 @@ for item in schema["metafields"]:
 print("\n=== PROVISIONING SUMMARY ===")
 print(f"Missing metaobjects: {len(missing_objects)}")
 print(f"Missing metafields: {len(missing_fields)}")
+print("Optional field additions:", sum(
+    len(fields) for _, fields in additions
+))
 print(f"Conflicts: {len(conflicts)}")
 
 if conflicts:
@@ -385,6 +455,34 @@ if not args.apply:
 for item in missing_objects:
     ids[item["type"]] = create_metaobject(item, ids)
     print(f"CREATED {item['type']}", flush=True)
+
+for item, fields in additions:
+    identifier = ids[item["type"]]
+
+    current = get_metaobject(item["type"])
+
+    if not current or current["id"] != identifier:
+        raise RuntimeError("Definition identity changed")
+
+    existing_keys = {
+        field["key"]
+        for field in current["fieldDefinitions"]
+    }
+
+    if any(f["key"] in existing_keys for f in fields):
+        raise RuntimeError(
+            "Definition changed after planning; rerun"
+        )
+
+    add_metaobject_fields(identifier, fields, ids)
+
+    verified = get_metaobject(item["type"])
+    problems = inspect_metaobject(item, verified, ids)
+
+    if problems:
+        raise RuntimeError(str(problems))
+
+    print(f"ADDED {item['type']}: {len(fields)} fields")
 
 for item in missing_fields:
     identifier = create_metafield(item, ids)

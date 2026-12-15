@@ -174,6 +174,14 @@ def rich_text(value):
 def convert_value(admin, field, value):
     kind = field["type"]
 
+    if field["key"] == "partner_type":
+        vocabulary = json.loads(
+            (ROOT / "scripts/catalog/vocabulary.json").read_text()
+        )
+
+        if value not in vocabulary["partner_types"]:
+            raise ValueError(f"Invalid partner type: {value}")
+
     if kind == "rich_text_field":
         return rich_text(value)
 

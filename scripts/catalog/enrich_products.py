@@ -15,6 +15,10 @@ from scripts.shared.shopify_admin import ShopifyAdmin
 from scripts.content.import_records import lookup
 
 
+VOCABULARY = json.loads(
+    (ROOT / "scripts/catalog/vocabulary.json").read_text()
+)
+
 TYPES = {
     "species": "plant_species",
     "cultivar": "plant_cultivar",
@@ -36,6 +40,11 @@ query Products($ids: [ID!]!) {
       value
     }
     grower: metafield(namespace: "botanical", key: "grower") {
+      value
+    }
+    product_form: metafield(
+      namespace: "botanical", key: "product_form"
+    ) {
       value
     }
     }
@@ -205,6 +214,27 @@ def prepare(admin, row, permitted, cache, products):
             raise ValueError(
                 "Include existing cultivar when assigning species"
             )
+
+    form = (row.get("product_form") or "").strip()
+
+    if form:
+        if form not in VOCABULARY["product_forms"]:
+            raise ValueError(f"Invalid product form: {form}")
+
+        current_form = product.get("product_form")
+
+        if current_form:
+            if current_form["value"] != form:
+                raise ValueError("Existing product form conflicts")
+        else:
+            fields.append({
+                "ownerId": product_id,
+                "namespace": "botanical",
+                "key": "product_form",
+                "type": "single_line_text_field",
+                "value": form,
+                "compareDigest": None,
+            })
 
     tags = parse_tags(
         row.get("classification_tags") or ""

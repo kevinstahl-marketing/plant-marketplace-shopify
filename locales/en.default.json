@@ -203,6 +203,7 @@
     "meet_grower": "Meet the supplier",
     "explore_grower": "Explore their products",
     "no_grower": "Assign a grower to display this profile.",
-    "cultivar": "Cultivar"
+    "cultivar": "Cultivar",
+    "meet_verified_grower": "Meet the grower"
   }
 }

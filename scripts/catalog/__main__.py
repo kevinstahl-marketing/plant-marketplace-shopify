@@ -10,6 +10,10 @@ from scripts.shared.console import Console
 ROOT = Path(__file__).resolve().parents[2]
 
 COMMANDS = {
+    "relate": (
+        "scripts/catalog/relate_collections.py",
+        "Synchronize related collection references",
+    ),
     "export": (
         "scripts/catalog/export_products.py",
         "Export the current Shopify product catalog",

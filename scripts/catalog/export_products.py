@@ -21,6 +21,11 @@ query ExportProducts($after: String) {
       handle
       vendor
       productType
+      product_form: metafield(
+        namespace: "botanical", key: "product_form"
+      ) {
+        value
+      }
       status
       tags
       species: metafield(
@@ -159,7 +164,9 @@ def main():
                 "grower_handle": reference_handle(
                     product, "grower"
                 ),
-                "product_form": "",
+                "product_form": (
+                    product.get("product_form") or {}
+                ).get("value", ""),
                 "classification_tags": "",
                 "review_status": "pending",
             })
