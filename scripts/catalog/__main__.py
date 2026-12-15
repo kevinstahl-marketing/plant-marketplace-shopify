@@ -10,6 +10,14 @@ from scripts.shared.console import Console
 ROOT = Path(__file__).resolve().parents[2]
 
 COMMANDS = {
+    "sync": (
+        "scripts/workbook/sync.py",
+        "Synchronize selected workbook records",
+    ),
+    "workbook": (
+        "scripts/workbook/manager.py",
+        "Build, validate and stage the master Excel workbook",
+    ),
     "relate": (
         "scripts/catalog/relate_collections.py",
         "Synchronize related collection references",

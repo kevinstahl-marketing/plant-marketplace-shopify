@@ -1,60 +1,86 @@
-# Botanical marketplace development handoff
+# Rare and Rooted catalog development handoff
 
 ## Implemented
 
-- Shared variant visibility policy.
-- Botanical metaobject and metafield schema.
-- Reusable species facts renderer.
-- Reusable species care renderer.
-- Product grower attribution.
-- Related collection metafield support.
-- Definition provisioning script.
-- Theme editor configurable product editorial blocks.
+- Native Shopify botanical schema v3.
+- Species, cultivar and supplier relationships.
+- Cultivar-aware storefront inheritance.
+- Product form classification.
+- Supplier role-aware attribution.
+- Managed smart collections and related collections.
+- Authenticated Shopify Admin API client.
+- Unified administrative CLI.
+- Compact console output.
+- Batched product retrieval.
+- Record creation, activation and safe updates.
+- Additive schema migrations.
+- Excel workbook generation and validation.
+- Explicit workbook synchronization selection.
+- Initial automated regression tests.
 
-## Architecture
+## Verified catalog baseline
 
-Shopify owns commerce and storefront content.
+- 65 enriched Shopify products.
+- 24 active species records.
+- 14 active cultivar records.
+- 7 active supplier records.
+- 35 managed collection configurations.
+- 34 related collection configurations.
+- Schema v3 provisioned with no conflicts.
 
-The theme renders native Shopify metaobjects and metafields.
+## Administrative commands
 
-Administrative scripts are development tooling, not a hosted app.
+Install dependencies:
 
-Drupal remains responsible for the independent seller marketplace,
-auctions and Stripe Connect payments.
+    python3 -m pip install -r requirements-catalog.txt
 
-## Outstanding provisioning blocker
+Inspect commands:
 
-Shopify CLI app execute requires an app configuration.
+    python3 -m scripts.catalog --help
 
-The definition discovery dry run stopped before querying the store.
-No definitions or records were created.
+Validate workbook:
 
-Do not assume the provisioning script has been integration tested.
+    python3 -m scripts.catalog workbook validate
 
-Resolve authenticated Admin API access before applying definitions.
-Alternatively, create definitions manually through Shopify admin.
+Preview selected updates:
 
-## Next development session
+    python3 -m scripts.catalog sync
 
-1. Resolve definition provisioning access.
-2. Create and verify botanical definitions.
-3. Create one real species record.
-4. Create one real grower record.
-5. Assign both records to a test product.
-6. Configure the new product editorial blocks.
-7. Verify custom.related_collections.
-8. Implement dedicated species and grower pages.
+Apply selected updates:
 
-## Outstanding storefront acceptance
+    python3 -m scripts.catalog sync --apply
 
-- Collection card appearance.
-- Gallery arrow spacing.
-- Single imported variant suppression.
-- Multi-variant selection.
-- Quick Shop and cart purchasing.
-- Responsive layouts and motion.
-- Glass material contrast.
+## Ownership
 
-See docs/storefront-polish.md for the original checklist.
+Shopify owns storefront commerce and structured content.
 
-Do not publish before completing browser acceptance.
+Drupal owns independent marketplace sellers, auctions,
+settlements and Stripe Connect payment relationships.
+
+The private workbook is the human-facing catalog management
+interface. Generated CSV files are internal interchange data.
+
+Never commit supplier costs, private inventory files,
+credentials or the operational workbook.
+
+## Remaining work
+
+- Bulk supplier inventory ingestion.
+- Product and variant creation.
+- Inventory location and quantity synchronization.
+- Pricing and shipping policies.
+- Media management.
+- Additional synchronization reliability tests.
+- Browser acceptance and collection publication.
+
+## Safety
+
+Dry runs are the default.
+
+Blank cells preserve existing content.
+
+Existing commercial data must not be silently overwritten.
+
+New supplier products should begin as drafts.
+
+Never interpret unknown supplier quantities as available stock.
