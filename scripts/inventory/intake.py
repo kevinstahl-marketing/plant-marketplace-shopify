@@ -46,7 +46,7 @@ def worksheet_rows(ws):
 
     return [
         {
-            key: str(value or "").strip()
+            key: str(value if value is not None else "").strip()
             for key, value in zip(headers, row)
         }
         for row in ws.iter_rows(
@@ -100,6 +100,9 @@ def prepare(rows, existing, aliases, margin=None):
 
     for source in rows:
         row = dict(source)
+        row["availability_status"] = (
+            row.get("availability_status") or "unknown"
+        )
 
         for field in [
             "supplier_handle",
@@ -124,7 +127,10 @@ def prepare(rows, existing, aliases, margin=None):
         incoming.add(key)
 
         if key in indexed:
-            old = indexed[key]
+            old = dict(indexed[key])
+            old["availability_status"] = (
+                old.get("availability_status") or "unknown"
+            )
 
             raw_fields = [
                 "raw_plant_name",
