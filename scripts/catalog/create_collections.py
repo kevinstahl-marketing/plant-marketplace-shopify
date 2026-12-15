@@ -1,23 +1,10 @@
+"""Provision native Shopify collection classification sources."""
+
 import argparse
 import json
 import os
 import sys
 from pathlib import Path
-
-STORE = os.environ.get(
-    "SHOPIFY_FLAG_STORE",
-    "unhg0x-fm.myshopify.com"
-)
-
-VERSION = "2026-07"
-
-parser = argparse.ArgumentParser()
-parser.add_argument("--apply", action="store_true")
-args = parser.parse_args()
-
-collections = json.loads(
-    Path(__file__).with_name("collections.json").read_text()
-)
 
 sys.path.insert(
     0, str(Path(__file__).resolve().parents[2])
@@ -26,19 +13,33 @@ sys.path.insert(
 from scripts.shared.shopify_admin import ShopifyAdmin
 
 
-_admin = None
+SOURCE_TITLE = "Rare and Rooted classification"
 
+parser = argparse.ArgumentParser()
+parser.add_argument("--apply", action="store_true")
+parser.add_argument("--handle", action="append")
+args = parser.parse_args()
 
-def graphql(query, variables=None):
-    global _admin
+admin = ShopifyAdmin(
+    store=os.environ.get(
+        "SHOPIFY_FLAG_STORE",
+        "unhg0x-fm.myshopify.com"
+    ),
+    version="2026-07",
+)
 
-    if _admin is None:
-        _admin = ShopifyAdmin(
-            store=STORE,
-            version=VERSION,
-        )
+registry = json.loads(
+    Path(__file__).with_name("collections.json").read_text()
+)
 
-    return _admin.graphql(query, variables)
+if args.handle:
+    registry = [
+        item for item in registry
+        if item["handle"] in args.handle
+    ]
+
+    if len(registry) != len(set(args.handle)):
+        raise SystemExit("Unknown collection handle")
 
 
 def existing_collections():
@@ -46,20 +47,39 @@ def existing_collections():
     cursor = None
 
     while True:
-        data = graphql("""
-            query Collections($after: String) {
-              collections(first: 100, after: $after) {
-                nodes {
-                  id
-                  title
-                  handle
-                }
-                pageInfo {
-                  hasNextPage
-                  endCursor
+        data = admin.graphql("""
+        query Collections($after: String) {
+          collections(first: 100, after: $after) {
+            nodes {
+              id
+              title
+              handle
+              sources {
+                __typename
+                id
+                title
+                ... on CollectionConditionsSource {
+                  targetType
+                  inclusion {
+                    matchType
+                    conditions {
+                      __typename
+                      ... on CollectionSourceInclusionConditionProductTag {
+                        relation
+                        values
+                        matchType
+                      }
+                    }
+                  }
                 }
               }
             }
+            pageInfo {
+              hasNextPage
+              endCursor
+            }
+          }
+        }
         """, {"after": cursor})
 
         connection = data["collections"]
@@ -72,80 +92,186 @@ def existing_collections():
 
         cursor = connection["pageInfo"]["endCursor"]
 
-def create_collection(item):
+
+def desired_source(item):
     tags = item.get("tags") or [item["tag"]]
 
-    collection_input = {
-        "title": item["title"],
-        "handle": item["handle"],
-        "sortOrder": item.get("sort", "BEST_SELLING"),
-        "ruleSet": {
-            "appliedDisjunctively": item.get("any", False),
-            "rules": [
-                {
-                    "column": "TAG",
-                    "relation": "EQUALS",
-                    "condition": tag
-                }
-                for tag in tags
-            ]
+    return {
+        "source": {
+            "title": SOURCE_TITLE,
+            "targetType": "PRODUCTS",
+            "inclusion": {
+                "matchType": "ANY" if item.get("any") else "ALL",
+                "conditions": [
+                    {
+                        "productTag": {
+                            "relation": "TAGGED_WITH",
+                            "values": [tag],
+                            "matchType": "ANY",
+                        }
+                    }
+                    for tag in tags
+                ],
+            },
         }
     }
 
-    data = graphql("""
-        mutation CreateCollection($input: CollectionInput!) {
-          collectionCreate(input: $input) {
-            collection {
-              id
-              title
-              handle
-            }
-            userErrors {
-              field
-              message
-            }
-          }
+
+def source_matches(source, item):
+    expected = desired_source(item)["source"]["inclusion"]
+
+    if source.get("targetType") != "PRODUCTS":
+        return False
+
+    inclusion = source.get("inclusion") or {}
+
+    if inclusion.get("matchType") != expected["matchType"]:
+        return False
+
+    actual = []
+
+    for condition in inclusion.get("conditions", []):
+        if (
+            condition["__typename"]
+            != "CollectionSourceInclusionConditionProductTag"
+        ):
+            return False
+
+        if condition.get("relation") != "TAGGED_WITH":
+            return False
+
+        if condition.get("matchType") != "ANY":
+            return False
+
+        if len(condition.get("values", [])) != 1:
+            return False
+
+        actual.extend(condition["values"])
+
+    tags = item.get("tags") or [item["tag"]]
+
+    return sorted(actual) == sorted(tags)
+
+
+def create_collection(item):
+    data = admin.graphql("""
+    mutation Create($collection: CollectionCreateInput!) {
+      collectionCreate(collection: $collection) {
+        collection {
+          id
+          title
+          handle
         }
-    """, {"input": collection_input})
+        userErrors {
+          field
+          message
+        }
+      }
+    }
+    """, {
+        "collection": {
+            "title": item["title"],
+            "handle": item["handle"],
+            "sortOrder": item.get("sort", "BEST_SELLING"),
+            "sources": [desired_source(item)],
+        }
+    })
 
-    result = data["collectionCreate"]
+    return check_result(data["collectionCreate"])
 
+
+def add_source(collection, item):
+    data = admin.graphql("""
+    mutation Update($collection: CollectionUpdateInput!) {
+      collectionUpdate(collection: $collection) {
+        collection {
+          id
+          title
+          handle
+        }
+        userErrors {
+          field
+          message
+        }
+      }
+    }
+    """, {
+        "collection": {
+            "id": collection["id"],
+            "sourcesToCreate": [desired_source(item)],
+        }
+    })
+
+    return check_result(data["collectionUpdate"])
+
+
+def check_result(result):
     if result["userErrors"]:
         raise RuntimeError(
             json.dumps(result["userErrors"], indent=2)
         )
 
+    if not result.get("collection"):
+        raise RuntimeError("No collection returned")
+
     return result["collection"]
 
-print(f"Store: {STORE}")
-print(f"Configured collections: {len(collections)}")
-print(f"Mode: {'APPLY' if args.apply else 'DRY RUN'}")
 
 existing = existing_collections()
-created = 0
-skipped = 0
-planned = 0
+plan = []
+conflicts = []
 
-for item in collections:
-    handle = item["handle"]
+print("Mode:", "APPLY" if args.apply else "DRY RUN")
 
-    if handle in existing:
-        print(f"SKIP   {item['title']}")
-        skipped += 1
+for item in registry:
+    collection = existing.get(item["handle"])
+
+    if collection is None:
+        plan.append(("CREATE", item, None))
+        print("CREATE   ", item["title"])
         continue
 
-    if not args.apply:
-        print(f"PLAN   {item['title']}")
-        planned += 1
+    managed = [
+        source for source in collection["sources"]
+        if source["title"] == SOURCE_TITLE
+    ]
+
+    if managed:
+        if len(managed) == 1 and source_matches(managed[0], item):
+            print("EXISTS   ", item["title"])
+        else:
+            conflicts.append(item["handle"])
+            print("CONFLICT ", item["title"])
+
         continue
 
-    collection = create_collection(item)
-    existing[handle] = collection
+    if len(collection["sources"]) >= 10:
+        conflicts.append(item["handle"])
+        print("LIMIT    ", item["title"])
+        continue
 
-    print(f"CREATE {collection['title']}", flush=True)
-    created += 1
+    plan.append(("ADD SOURCE", item, collection))
+    print("ADD SOURCE", item["title"])
+
 
 print("\n=== SUMMARY ===")
-print(f"Created: {created}")
-print(f"Existing: {skipped}")
-print(f"Planned: {planned}")
+print("Create:", sum(p[0] == "CREATE" for p in plan))
+print("Add source:", sum(p[0] == "ADD SOURCE" for p in plan))
+print("Conflicts:", len(conflicts))
+
+if conflicts:
+    raise SystemExit("Resolve conflicts before applying.")
+
+if not args.apply:
+    print("Dry run complete. No store changes made.")
+    raise SystemExit(0)
+
+for action, item, collection in plan:
+    if action == "CREATE":
+        result = create_collection(item)
+    else:
+        result = add_source(collection, item)
+
+    print("COMPLETE", result["title"], flush=True)
+
+print("Collection provisioning complete.")
