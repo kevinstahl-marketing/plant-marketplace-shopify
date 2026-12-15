@@ -30,6 +30,8 @@
                 product: product %}
               {% endif %}
             {% when 'species-care' %}
+              {% assign botanical_form = product.metafields.botanical.product_form.value %}
+              {% unless botanical_form == 'seed' or botanical_form == 'fresh-fruit' or botanical_form == 'supply' %}
               {% if block.settings.collapsible and block.settings.show_heading %}
                 {% assign disclosure_heading = block.settings.heading %}
                 {% if disclosure_heading == blank %}
@@ -50,11 +52,14 @@
                 block: block,
                 product: product %}
               {% endif %}
+            {% endunless %}
             {% when 'product-grower' %}
               {% if block.settings.collapsible %}
                 {% assign disclosure_heading = block.settings.heading %}
                 {% if disclosure_heading == blank %}
-                  {% assign disclosure_heading = 'botanical.meet_grower' | t %}
+                  {% capture disclosure_heading %}
+                    {% render 'supplier-heading', product: product %}
+                  {% endcapture %}
                 {% endif %}
                 {% capture disclosure_body %}
                   {% render 'product-grower',

@@ -2,7 +2,9 @@
   assign grower = product.metafields.botanical.grower.value
   assign heading = block.settings.heading
   if heading == blank
-    assign heading = 'botanical.meet_grower' | t
+    capture heading
+      render 'supplier-heading', product: product
+    endcapture
   endif
 %}
 

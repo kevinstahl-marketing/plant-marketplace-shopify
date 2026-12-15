@@ -1,10 +1,27 @@
 {% liquid
   assign species = blank
+  assign cultivar = blank
 
-  if metaobject.type == 'plant_species'
+  if metaobject.system.type == 'plant_species'
     assign species = metaobject
+  elsif metaobject.system.type == 'plant_cultivar'
+    assign cultivar = metaobject
+    assign species = cultivar.species.value
   elsif product != blank
     assign species = product.metafields.botanical.species.value
+    assign cultivar = product.metafields.botanical.cultivar.value
+  endif
+
+  if cultivar != blank
+    assign parent_species = cultivar.species.value
+
+    if species == blank
+      assign species = parent_species
+    elsif parent_species != blank
+      if species.system.id != parent_species.system.id
+        assign cultivar = blank
+      endif
+    endif
   endif
 
   assign heading = block.settings.heading
@@ -15,10 +32,14 @@
   assign fields = 'light,watering,soil,propagation' | split: ','
 %}
 
-{% if species != blank %}
+{% if species != blank or cultivar != blank %}
   {% capture care_items %}
     {% for field in fields %}
       {% assign care_field = species[field] %}
+
+      {% if cultivar[field].value != blank %}
+        {% assign care_field = cultivar[field] %}
+      {% endif %}
 
       {% if care_field.value != blank %}
         {% assign label_key = 'botanical.' | append: field %}

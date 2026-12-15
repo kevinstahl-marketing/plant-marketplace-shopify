@@ -1,0 +1,17 @@
+{
+  "product_forms": [
+    "live-plant",
+    "seed",
+    "cutting",
+    "rooted-cutting",
+    "fresh-fruit",
+    "supply"
+  ],
+  "partner_types": [
+    "grower",
+    "nursery",
+    "retailer",
+    "distributor",
+    "unspecified"
+  ]
+}

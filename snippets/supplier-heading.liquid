@@ -1,0 +1,10 @@
+{%- liquid
+  assign supplier = product.metafields.botanical.grower.value
+  assign role = supplier.partner_type.value
+
+  if role == 'grower'
+    echo 'botanical.meet_verified_grower' | t
+  else
+    echo 'botanical.meet_grower' | t
+  endif
+-%}

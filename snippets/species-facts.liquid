@@ -1,10 +1,27 @@
 {% liquid
   assign species = blank
+  assign cultivar = blank
 
-  if metaobject.type == 'plant_species'
+  if metaobject.system.type == 'plant_species'
     assign species = metaobject
+  elsif metaobject.system.type == 'plant_cultivar'
+    assign cultivar = metaobject
+    assign species = cultivar.species.value
   elsif product != blank
     assign species = product.metafields.botanical.species.value
+    assign cultivar = product.metafields.botanical.cultivar.value
+  endif
+
+  if cultivar != blank
+    assign parent_species = cultivar.species.value
+
+    if species == blank
+      assign species = parent_species
+    elsif parent_species != blank
+      if species.system.id != parent_species.system.id
+        assign cultivar = blank
+      endif
+    endif
   endif
 
   assign heading = block.settings.heading
@@ -13,7 +30,7 @@
   endif
 %}
 
-{% if species != blank %}
+{% if species != blank or cultivar != blank %}
 
   {% capture fact_items %}
 
@@ -34,11 +51,21 @@
         value: common_names
       %}
 
+      {% if cultivar.name.value != blank %}
+        {% assign label = 'botanical.cultivar' | t %}
+
+        {% render 'content-fact',
+          label: label,
+          value: cultivar.name.value
+        %}
+      {% endif %}
+
+      {% assign genus = species.genus.value | default: cultivar.genus.value %}
       {% assign label = 'botanical.genus' | t %}
 
       {% render 'content-fact',
         label: label,
-        value: species.genus.value
+        value: genus
       %}
 
       {% assign label = 'botanical.family' | t %}
@@ -56,6 +83,10 @@
       {% assign label_key = 'botanical.' | append: field %}
       {% assign label = label_key | t %}
       {% assign field_value = species[field].value %}
+
+      {% if cultivar != blank and field != 'native_region' %}
+        {% assign field_value = cultivar[field].value | default: field_value %}
+      {% endif %}
 
       {% render 'content-fact',
         label: label,
