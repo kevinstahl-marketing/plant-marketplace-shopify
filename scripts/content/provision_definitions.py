@@ -7,7 +7,7 @@ Never updates or deletes existing definitions.
 import argparse
 import json
 import os
-import subprocess
+import sys
 from pathlib import Path
 
 
@@ -15,44 +15,26 @@ ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = ROOT / "docs/content/schema.json"
 
 
+sys.path.insert(
+    0, str(Path(__file__).resolve().parents[2])
+)
+
+from scripts.shared.shopify_admin import ShopifyAdmin
+
+
+_admin = None
+
+
 def graphql(query, variables=None):
-    command = [
-        "shopify", "app", "execute",
-        "--store", args.store,
-        "--version", args.version,
-        "--query", query,
-        "--json",
-        "--no-input",
-    ]
+    global _admin
 
-    if variables is not None:
-        command.extend([
-            "--variables",
-            json.dumps(variables),
-        ])
-
-    result = subprocess.run(
-        command,
-        capture_output=True,
-        text=True,
-    )
-
-    if result.returncode:
-        raise RuntimeError(
-            result.stderr or result.stdout
+    if _admin is None:
+        _admin = ShopifyAdmin(
+            store=args.store,
+            version=args.version,
         )
 
-    payload = json.loads(result.stdout)
-
-    if payload.get("errors"):
-        raise RuntimeError(
-            json.dumps(payload["errors"], indent=2)
-        )
-
-    if "data" not in payload:
-        raise RuntimeError("Unexpected Shopify response")
-
-    return payload["data"]
+    return _admin.graphql(query, variables)
 
 
 def get_metaobject(kind):

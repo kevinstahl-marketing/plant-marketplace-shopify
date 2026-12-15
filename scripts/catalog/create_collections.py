@@ -1,7 +1,7 @@
 import argparse
 import json
 import os
-import subprocess
+import sys
 from pathlib import Path
 
 STORE = os.environ.get(
@@ -19,42 +19,27 @@ collections = json.loads(
     Path(__file__).with_name("collections.json").read_text()
 )
 
+sys.path.insert(
+    0, str(Path(__file__).resolve().parents[2])
+)
+
+from scripts.shared.shopify_admin import ShopifyAdmin
+
+
+_admin = None
+
+
 def graphql(query, variables=None):
-    command = [
-        "shopify", "app", "execute",
-        "--store", STORE,
-        "--version", VERSION,
-        "--query", query,
-        "--json",
-        "--no-input"
-    ]
+    global _admin
 
-    if variables is not None:
-        command.extend([
-            "--variables",
-            json.dumps(variables)
-        ])
-
-    result = subprocess.run(
-        command,
-        capture_output=True,
-        text=True
-    )
-
-    if result.returncode:
-        raise RuntimeError(result.stderr or result.stdout)
-
-    payload = json.loads(result.stdout)
-
-    if payload.get("errors"):
-        raise RuntimeError(json.dumps(payload["errors"], indent=2))
-
-    if "data" not in payload:
-        raise RuntimeError(
-            "Unexpected CLI response: " + result.stdout
+    if _admin is None:
+        _admin = ShopifyAdmin(
+            store=STORE,
+            version=VERSION,
         )
 
-    return payload["data"]
+    return _admin.graphql(query, variables)
+
 
 def existing_collections():
     found = {}
