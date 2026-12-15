@@ -289,6 +289,21 @@ def build_workbook(path, overwrite=False):
             "Workbook exists. Use --overwrite explicitly."
         )
 
+    if path.exists() and overwrite:
+        import shutil
+        from datetime import datetime
+
+        stamp = datetime.now().strftime(
+            "%Y%m%d-%H%M%S-%f"
+        )
+
+        backup = path.with_name(
+            f"{path.stem}-before-rebuild-{stamp}.xlsx"
+        )
+
+        shutil.copy2(path, backup)
+        print("Previous workbook backed up:", backup)
+
     data = source_data()
     wb = Workbook()
 

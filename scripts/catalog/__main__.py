@@ -10,6 +10,10 @@ from scripts.shared.console import Console
 ROOT = Path(__file__).resolve().parents[2]
 
 COMMANDS = {
+    "refresh": (
+        "scripts/workbook/refresh.py",
+        "Refresh live Shopify records without overwriting local edits",
+    ),
     "media": (
         "scripts/media/manage.py",
         "Upload and assign approved catalog images",
