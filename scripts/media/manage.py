@@ -159,9 +159,9 @@ def destination(row):
 def filename(row):
     parsed = urlparse(row["image_url"])
 
-    suffix = Path(parsed.path).suffix.lower()
+    suffix = Path(parsed.path).suffix
 
-    if suffix not in (".jpg", ".jpeg", ".png", ".webp"):
+    if suffix.lower() not in (".jpg", ".jpeg", ".png", ".webp"):
         raise ValueError(
             "Image URL must identify a supported image format"
         )
