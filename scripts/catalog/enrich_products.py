@@ -22,8 +22,9 @@ TYPES = {
 }
 
 PRODUCT_QUERY = """
-query Product($id: ID!) {
-  product(id: $id) {
+query Products($ids: [ID!]!) {
+  nodes(ids: $ids) {
+    ... on Product {
     id
     title
     handle
@@ -36,6 +37,7 @@ query Product($id: ID!) {
     }
     grower: metafield(namespace: "botanical", key: "grower") {
       value
+    }
     }
   }
 }
@@ -100,12 +102,33 @@ def check_result(result):
         )
 
 
-def prepare(admin, row, permitted, cache):
-    product_id = row["product_id"]
+def fetch_products(admin, ids, batch_size=50):
+    products = {}
+    ids = list(dict.fromkeys(ids))
 
-    product = admin.graphql(
-        PRODUCT_QUERY, {"id": product_id}
-    )["product"]
+    for offset in range(0, len(ids), batch_size):
+        batch = ids[offset:offset + batch_size]
+
+        nodes = admin.graphql(
+            PRODUCT_QUERY, {"ids": batch}
+        )["nodes"]
+
+        for node in nodes:
+            if node and node.get("id"):
+                products[node["id"]] = node
+
+        print(
+            f"Fetched products: "
+            f"{min(offset + batch_size, len(ids))}/{len(ids)}",
+            flush=True,
+        )
+
+    return products
+
+
+def prepare(admin, row, permitted, cache, products):
+    product_id = row["product_id"]
+    product = products.get(product_id)
 
     if not product:
         raise ValueError("Product not found")
@@ -237,6 +260,23 @@ def main():
 
     print("Mode:", "APPLY" if args.apply else "DRY RUN")
 
+    product_ids = [
+        row["product_id"]
+        for row in rows
+        if row.get("product_id")
+        and (
+            not args.handle
+            or row.get("product_handle") in args.handle
+        )
+        and (
+            (row.get("review_status") or "").strip().lower()
+            == "approved"
+            or (args.handle and not args.apply)
+        )
+    ]
+
+    products = fetch_products(admin, product_ids)
+
     for row in rows:
         handle = row.get("product_handle", "")
 
@@ -267,7 +307,7 @@ def main():
 
             seen.add(row["product_id"])
 
-            plan = prepare(admin, row, permitted, cache)
+            plan = prepare(admin, row, permitted, cache, products)
 
             if plan["fields"] or plan["tags"]:
                 plans.append(plan)
