@@ -200,8 +200,8 @@
     "watering": "Watering",
     "soil": "Soil",
     "propagation": "Propagation",
-    "meet_grower": "Meet the grower",
-    "explore_grower": "Explore their plants",
+    "meet_grower": "Meet the supplier",
+    "explore_grower": "Explore their products",
     "no_grower": "Assign a grower to display this profile.",
     "cultivar": "Cultivar"
   }
