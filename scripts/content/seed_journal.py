@@ -327,7 +327,13 @@ def main():
             print("PRESERVE EXISTING:", entry["title"])
             continue
 
-        photo = select_photo(admin, entry, collections, media_rows)
+        try:
+            photo = select_photo(admin, entry, collections, media_rows)
+        except RuntimeError as exc:
+            if not str(exc).startswith("No appropriately credited image"):
+                raise
+            print("DEFERRED:", entry["title"])
+            continue
         destination = "/collections/" + entry["collection"]
 
         payload = {
