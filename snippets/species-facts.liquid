@@ -38,10 +38,40 @@
 
       {% assign label = 'botanical.scientific_name' | t %}
 
-      {% render 'content-fact',
-        label: label,
-        value: species.scientific_name.value
+      {% liquid
+        assign species_url = blank
+
+        if product != blank and species != blank
+          assign species_gid = species.system.id | prepend: 'gid://shopify/Metaobject/'
+
+          assign species_filter = collections['all'].filters | where: 'param_name', 'filter.p.m.botanical.species' | first
+
+          if species_filter != blank
+            assign species_filter_value = species_filter.values | where: 'value', species_gid | first
+
+            if species_filter_value != blank
+              assign encoded_species = species_gid | url_encode
+              assign species_url = routes.all_products_collection_url | append: '?filter.p.m.botanical.species=' | append: encoded_species
+            endif
+          endif
+        endif
       %}
+
+      {% if species_url != blank %}
+        <div class="content-facts__item">
+          <dt class="content-facts__label">{{ label | escape }}</dt>
+          <dd class="content-facts__value">
+            <a href="{{ species_url | escape }}">
+              {{ species.scientific_name.value | escape }}
+            </a>
+          </dd>
+        </div>
+      {% else %}
+        {% render 'content-fact',
+          label: label,
+          value: species.scientific_name.value
+        %}
+      {% endif %}
 
       {% assign common_names = species.common_names.value | join: ', ' %}
       {% assign label = 'botanical.common_names' | t %}

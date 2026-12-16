@@ -48,33 +48,20 @@
       heading_level: 'h1'
     %}
 
-    {% paginate collections by section.settings.collections_per_page %}
+    {% if section.settings.directory_collections != blank %}
+      {% render 'collection-directory-grid',
+        source_collections: section.settings.directory_collections,
+        directory_settings: section.settings
+      %}
+    {% else %}
+      {% paginate collections by section.settings.collections_per_page %}
 
       {% if collections.size > 0 %}
 
-        <div class="layout-grid" data-reveal-children="inherit">
-          {% for collection in collections %}
-
-            {% liquid
-              assign card_subtitle = blank
-
-              if section.settings.show_description
-                assign card_subtitle = collection.description | strip_html | truncatewords: 18
-              endif
-            %}
-
-            {% render 'botanical-collection-card',
-              card_collection: collection,
-              subtitle: card_subtitle,
-              show_count: section.settings.show_count,
-              appearance: section.settings.card_appearance,
-              glass: section.settings.glass,
-              glass_material: section.settings.glass_material,
-              heading_level: 'h2'
-            %}
-
-          {% endfor %}
-        </div>
+        {% render 'collection-directory-grid',
+          source_collections: collections,
+          directory_settings: section.settings
+        %}
 
         {% if paginate.pages > 1 %}
           <div class="collection-directory__pagination">
@@ -91,6 +78,7 @@
       {% endif %}
 
     {% endpaginate %}
+    {% endif %}
 
   </div>
 </section>
@@ -105,6 +93,13 @@
 {
   "name": "Collection directory",
   "settings": [
+    {
+      "type": "collection_list",
+      "id": "directory_collections",
+      "label": "Curated collections",
+      "limit": 50,
+      "info": "Leave empty to display all collections."
+    },
     {
       "type": "text",
       "id": "heading",

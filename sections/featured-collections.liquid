@@ -9,6 +9,8 @@
     endif
   endif
 
+  assign source_collections = source_collections | reject: 'all_products_count', 0
+
   assign resolved_style = section.settings.card_appearance
   assign resolved_darkness = section.settings.overlay_darkness
   assign resolved_radius = section.settings.card_radius

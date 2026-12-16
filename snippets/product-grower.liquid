@@ -48,9 +48,17 @@
       </div>
     {% endif %}
 
-    {% if grower.collection.value != blank %}
+    {% liquid
+      assign grower_url = grower.collection.value.url
+
+      if grower_url == blank and product.vendor != blank
+        assign grower_url = product.vendor | url_for_vendor
+      endif
+    %}
+
+    {% if grower_url != blank %}
       <a class="showcase-heading__link"
-        href="{{ grower.collection.value.url }}">
+        href="{{ grower_url | escape }}">
         {{ 'botanical.explore_grower' | t }}
         <span aria-hidden="true">&rarr;</span>
       </a>

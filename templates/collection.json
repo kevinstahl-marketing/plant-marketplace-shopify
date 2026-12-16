@@ -54,17 +54,7 @@
       "type": "featured-collections",
       "settings": {
         "collection_source": "related",
-        "collections": [
-          "collector-plants",
-          "edible-plants",
-          "native-plants",
-          "plant-care-supplies",
-          "rare-collectible",
-          "rare-aroids",
-          "seeds-cuttings",
-          "tropical-plants-1",
-          "variegated-plants"
-        ],
+        "collections": [],
         "eyebrow": "",
         "heading": "Explore categories",
         "description": "",

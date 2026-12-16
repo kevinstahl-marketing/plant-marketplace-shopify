@@ -1,7 +1,8 @@
 <script src="{{ 'related-products.js' | asset_url }}" defer="defer"></script>
 
 {% liquid
-  assign related_count = recommendations.products_count
+  assign related_available = recommendations.products | where: 'available' | reject: 'id', product.id
+  assign related_count = related_available.size
   assign show_related = false
 
   if recommendations.performed and related_count > 0
@@ -14,7 +15,7 @@
   class="featured-products full-width color-{{ section.settings.color_scheme }}"
   data-carousel
   data-reveal-group="inherit"
-  data-related-products-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.product_limit }}&intent=related"
+  data-related-products-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=10&intent=related"
   data-heading-alignment="{{ section.settings.heading_alignment }}"
   data-desktop-layout="{{ section.settings.desktop_layout }}"
   data-mobile-layout="{{ section.settings.mobile_layout }}"
@@ -68,7 +69,7 @@
           data-carousel-track
           aria-label="Related products"
         >
-          {% for related_product in recommendations.products %}
+          {% for related_product in related_available limit: section.settings.product_limit %}
             {% if related_product.id != product.id %}
               {% render 'product-showcase-card',
                 product: related_product,

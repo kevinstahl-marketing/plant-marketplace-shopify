@@ -11,7 +11,34 @@
   "sections": {
     "main": {
       "type": "collections",
-      "settings": {}
+      "settings": {
+        "heading": "Explore the greenhouse.",
+        "eyebrow": "FIND YOUR KIND OF GREEN",
+        "directory_collections": [
+          "new-arrivals",
+          "tropical-plants",
+          "flowering-plants",
+          "edible-plants",
+          "rare-collectible",
+          "native-plants",
+          "succulents",
+          "seeds-cuttings",
+          "texas-natives",
+          "philodendron",
+          "variegated-plants",
+          "fruit-trees",
+          "tropical-fruits",
+          "figs",
+          "herbs",
+          "pollinator-plants",
+          "hibiscus",
+          "ficus",
+          "palms",
+          "oleanders",
+          "duranta",
+          "seeds"
+        ]
+      }
     }
   },
   "order": [

@@ -42,34 +42,6 @@
             "blur": 16
           },
           "blocks": {
-            "category_chip_QdfnzX": {
-              "type": "category-chip",
-              "name": "Category Chip",
-              "settings": {
-                "collection": "",
-                "label": "",
-                "link": "",
-                "style": "image",
-                "image_size": 36,
-                "radius": 48,
-                "show_arrow": false
-              },
-              "blocks": {}
-            },
-            "category_chip_TARF6P": {
-              "type": "category-chip",
-              "name": "Category Chip",
-              "settings": {
-                "collection": "",
-                "label": "",
-                "link": "",
-                "style": "image",
-                "image_size": 36,
-                "radius": 48,
-                "show_arrow": false
-              },
-              "blocks": {}
-            },
             "eyebrow_aRkHcE": {
               "type": "eyebrow",
               "name": "Eyebrow",
@@ -174,8 +146,8 @@
                   "type": "category-chip",
                   "name": "Category Chip",
                   "settings": {
-                    "collection": "edible-plants",
-                    "label": "Edible",
+                    "collection": "tropical-plants",
+                    "label": "",
                     "link": "",
                     "style": "image",
                     "image_size": 36,
@@ -188,8 +160,8 @@
                   "type": "category-chip",
                   "name": "Category Chip",
                   "settings": {
-                    "collection": "native-plants",
-                    "label": "Native",
+                    "collection": "flowering-plants",
+                    "label": "",
                     "link": "",
                     "style": "image",
                     "image_size": 36,
@@ -202,8 +174,8 @@
                   "type": "category-chip",
                   "name": "Category Chip",
                   "settings": {
-                    "collection": "native-plants",
-                    "label": "Native",
+                    "collection": "edible-plants",
+                    "label": "",
                     "link": "",
                     "style": "image",
                     "image_size": 36,
@@ -216,8 +188,8 @@
                   "type": "category-chip",
                   "name": "Category Chip",
                   "settings": {
-                    "collection": "plant-care-supplies",
-                    "label": "Supplies",
+                    "collection": "rare-collectible",
+                    "label": "",
                     "link": "",
                     "style": "image",
                     "image_size": 36,
@@ -231,7 +203,7 @@
                   "name": "Category Chip",
                   "settings": {
                     "collection": "seeds-cuttings",
-                    "label": "Seeds/Cuttings",
+                    "label": "",
                     "link": "",
                     "style": "image",
                     "image_size": 36,
@@ -251,8 +223,6 @@
             }
           },
           "block_order": [
-            "category_chip_QdfnzX",
-            "category_chip_TARF6P",
             "eyebrow_aRkHcE",
             "hero_heading",
             "hero_text",
@@ -286,15 +256,13 @@
       "settings": {
         "collection_source": "manual",
         "collections": [
-          "collector-plants",
+          "tropical-plants",
+          "flowering-plants",
           "edible-plants",
-          "native-plants",
-          "plant-care-supplies",
           "rare-collectible",
-          "rare-aroids",
-          "seeds-cuttings",
-          "tropical-plants-1",
-          "variegated-plants"
+          "native-plants",
+          "succulents",
+          "seeds-cuttings"
         ],
         "eyebrow": "EXPLORE THE GREENHOUSE",
         "heading": "Find your kind of green.",
@@ -306,7 +274,7 @@
         "use_card_color_scheme": false,
         "card_color_scheme": "",
         "button_label": "Explore all",
-        "button_link": "",
+        "button_link": "shopify://collections",
         "full_width": true,
         "padding_top": 80,
         "padding_bottom": 80,
@@ -341,24 +309,12 @@
       "name": "Featured products",
       "settings": {
         "product_source": "collection",
-        "collection": "edible-plants",
-        "products": [
-          "grow-your-own-jungle-houseplant-seed-collection",
-          "1-live-pawpaw-tree-asimina-triloba-1-2-ft-bareroot-rare-native-fruit-tree-exotic-tropical-taste-ready-to-plant",
-          "1-musa-ice-cream-blue-java-banana-tree-small-live-rooted-starter-plant-tropical-blue-bananas-unique-fruit-home-garden-or-containers",
-          "1-starter-plant-avocado-long-neck-persea-americana-tropical-big-fruit-tree-2-3",
-          "10-banana-passionfruit-seeds-passiflora-mollissima-rare-tropical-vine-fast-growing-sweet-fruits",
-          "10-seeds-lychee-tropical-fruit-heirloom-non-gmo-litchi-chinensis-sweet-juicy-exotic-fruit-tree-easy-to-grow-in-warm-climates",
-          "25-kamiya-papaya-seeds-for-gardening-tropical-fruit-seeds-carica-papaya-fast-shipping-usa",
-          "african-baobab-seeds-adansonia-digitata-drought-tolerant-tree-seeds-unique-ornamental-plant-seeds",
-          "african-baobab-seeds-10-count-adansonia-digitata-drought-tolerant-tree-unique-landscape-plant",
-          "annona-muricata-10-seeds-soursop-graviola-guyabano-sirsak-non-gmo-fruit-seeds-tasty-tropical",
-          "annona-squamosa-tropical-fruit-tree-25-seeds-sugar-apple-sweetsop"
-        ],
+        "collection": "new-arrivals",
+        "products": [],
         "product_limit": 8,
-        "eyebrow": "STRAIGHT FROM THE GROWERS",
+        "eyebrow": "A WORLD WORTH GROWING",
         "heading": "Fresh arrivals.",
-        "description": "<p>Something new is always growing.</p>",
+        "description": "<p>Discover tropical plants worth growing.</p>",
         "heading_alignment": "left",
         "color_scheme": "scheme-1",
         "use_heading_color_scheme": false,
@@ -549,7 +505,7 @@
                   "type": "button",
                   "settings": {
                     "label": "Get to know us",
-                    "link": "",
+                    "link": "shopify://pages/our-story",
                     "style": "primary",
                     "block_width": "fit-content",
                     "block_position": "auto",
@@ -593,19 +549,7 @@
       "settings": {
         "product_source": "collection",
         "collection": "rare-collectible",
-        "products": [
-          "grow-your-own-jungle-houseplant-seed-collection",
-          "1-live-pawpaw-tree-asimina-triloba-1-2-ft-bareroot-rare-native-fruit-tree-exotic-tropical-taste-ready-to-plant",
-          "1-musa-ice-cream-blue-java-banana-tree-small-live-rooted-starter-plant-tropical-blue-bananas-unique-fruit-home-garden-or-containers",
-          "1-starter-plant-avocado-long-neck-persea-americana-tropical-big-fruit-tree-2-3",
-          "10-banana-passionfruit-seeds-passiflora-mollissima-rare-tropical-vine-fast-growing-sweet-fruits",
-          "10-seeds-lychee-tropical-fruit-heirloom-non-gmo-litchi-chinensis-sweet-juicy-exotic-fruit-tree-easy-to-grow-in-warm-climates",
-          "25-kamiya-papaya-seeds-for-gardening-tropical-fruit-seeds-carica-papaya-fast-shipping-usa",
-          "african-baobab-seeds-adansonia-digitata-drought-tolerant-tree-seeds-unique-ornamental-plant-seeds",
-          "african-baobab-seeds-10-count-adansonia-digitata-drought-tolerant-tree-unique-landscape-plant",
-          "annona-muricata-10-seeds-soursop-graviola-guyabano-sirsak-non-gmo-fruit-seeds-tasty-tropical",
-          "annona-squamosa-tropical-fruit-tree-25-seeds-sugar-apple-sweetsop"
-        ],
+        "products": [],
         "product_limit": 8,
         "eyebrow": "BEYOND THE ORDINARY",
         "heading": "The collector's corner.",
@@ -795,8 +739,8 @@
                 "button_tJwnCT": {
                   "type": "button",
                   "settings": {
-                    "label": "Explore more",
-                    "link": "",
+                    "label": "Grow with us",
+                    "link": "shopify://pages/grow-with-us",
                     "style": "secondary",
                     "block_width": "fit-content",
                     "block_position": "auto",

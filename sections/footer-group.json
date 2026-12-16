@@ -25,7 +25,7 @@
           "type": "menu",
           "settings": {
             "heading": "Explore",
-            "menu": "footer-explore"
+            "menu": "rare-and-rooted-explore"
           }
         },
         "text_6DWbkH": {
@@ -73,7 +73,7 @@
         "menu": "",
         "show_policies": true,
         "show_payment_icons": true,
-        "show_powered_by": true
+        "show_powered_by": false
       }
     }
   },

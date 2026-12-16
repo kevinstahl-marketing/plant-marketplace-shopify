@@ -28,7 +28,7 @@
           "type": "announcement",
           "settings": {
             "text": "Sell with us",
-            "link": "",
+            "link": "shopify://pages/grow-with-us",
             "position": "right",
             "weight": "500",
             "show_mobile": true
@@ -38,7 +38,7 @@
           "type": "announcement",
           "settings": {
             "text": "Our Story",
-            "link": "",
+            "link": "shopify://pages/our-story",
             "position": "right",
             "weight": "500",
             "show_mobile": true
@@ -48,7 +48,7 @@
           "type": "announcement",
           "settings": {
             "text": "Help & Support",
-            "link": "",
+            "link": "shopify://pages/contact",
             "position": "right",
             "weight": "500",
             "show_mobile": true
@@ -94,7 +94,7 @@
       "type": "category-navigation",
       "settings": {
         "color_scheme": "scheme-1",
-        "menu": "main-menu",
+        "menu": "rare-and-rooted-catalog",
         "show_images": true,
         "glass": true,
         "glass_material": "cloudlight",
@@ -106,7 +106,9 @@
         "drawer_color_scheme": "scheme-1",
         "drawer_material": "mist",
         "show_thumbnails": true,
-        "thumbnail_size": 28
+        "thumbnail_size": 28,
+        "mobile_featured_collection": "new-arrivals",
+        "mobile_merchandising": true
       }
     }
   },

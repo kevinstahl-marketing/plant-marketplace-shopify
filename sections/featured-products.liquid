@@ -8,8 +8,11 @@
   else
     assign showcase_collection = section.settings.collection
     assign showcase_products = showcase_collection.products
-    assign showcase_count = showcase_collection.products_count
   endif
+
+  assign showcase_products = showcase_products | where: 'available'
+
+  assign showcase_count = showcase_products.size
 %}
 
 {% if request.design_mode or showcase_count > 0 %}

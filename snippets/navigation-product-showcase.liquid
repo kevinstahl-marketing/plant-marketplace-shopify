@@ -5,7 +5,8 @@
 
 {% if source_collection != blank %}
   {% capture product_items %}
-    {% for featured_product in source_collection.products limit: 24 %}
+    {% assign available_products = source_collection.products | where: 'available', true %}
+    {% for featured_product in available_products %}
       {% if featured_product.available %}
         <div data-carousel-item>
           {% render 'product-card',

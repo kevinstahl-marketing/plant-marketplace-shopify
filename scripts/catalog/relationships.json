@@ -19,7 +19,10 @@
     "rare-aroids",
     "orchids",
     "palms",
-    "tropical-fruits"
+    "tropical-fruits",
+    "ficus",
+    "philodendron",
+    "variegated-plants"
   ],
   "rare-aroids": [
     "anthurium",
@@ -35,7 +38,10 @@
   "philodendron": [
     "monstera",
     "anthurium",
-    "rare-aroids"
+    "rare-aroids",
+    "tropical-plants",
+    "variegated-plants",
+    "rare-collectible"
   ],
   "monstera": [
     "philodendron",
@@ -109,12 +115,16 @@
   ],
   "texas-natives": [
     "native-plants",
-    "pollinator-plants"
+    "pollinator-plants",
+    "flowering-plants"
   ],
   "flowering-plants": [
     "pollinator-plants",
     "orchids",
-    "native-plants"
+    "native-plants",
+    "hibiscus",
+    "oleanders",
+    "duranta"
   ],
   "pollinator-plants": [
     "flowering-plants",
@@ -165,5 +175,25 @@
   "pots-planters": [
     "soil-growing-media",
     "plant-care-supplies"
+  ],
+  "hibiscus": [
+    "flowering-plants",
+    "tropical-plants",
+    "pollinator-plants"
+  ],
+  "oleanders": [
+    "flowering-plants"
+  ],
+  "duranta": [
+    "flowering-plants"
+  ],
+  "ficus": [
+    "tropical-plants"
+  ],
+  "new-arrivals": [
+    "tropical-plants",
+    "flowering-plants",
+    "edible-plants",
+    "native-plants"
   ]
 }

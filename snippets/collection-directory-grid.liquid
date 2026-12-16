@@ -1,0 +1,23 @@
+<div class="layout-grid" data-reveal-children="inherit">
+          {% for collection in source_collections %}
+
+            {% liquid
+              assign card_subtitle = blank
+
+              if directory_settings.show_description
+                assign card_subtitle = collection.description | strip_html | truncatewords: 18
+              endif
+            %}
+
+            {% render 'botanical-collection-card',
+              card_collection: collection,
+              subtitle: card_subtitle,
+              show_count: directory_settings.show_count,
+              appearance: directory_settings.card_appearance,
+              glass: directory_settings.glass,
+              glass_material: directory_settings.glass_material,
+              heading_level: 'h2'
+            %}
+
+          {% endfor %}
+        </div>

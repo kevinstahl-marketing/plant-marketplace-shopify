@@ -10,6 +10,26 @@ from scripts.shared.console import Console
 ROOT = Path(__file__).resolve().parents[2]
 
 COMMANDS = {
+    "navigation": (
+        "module:scripts.catalog.navigation",
+        "Manage native catalog navigation",
+    ),
+    "collection_images": (
+        "module:scripts.catalog.collection_images",
+        "Assign approved collection imagery",
+    ),
+    "recommendations": (
+        "module:scripts.catalog.recommendations",
+        "Manage botanical product recommendations",
+    ),
+    "publish_inventory": (
+        "module:scripts.catalog.publish_inventory",
+        "Publish verified supplier inventory",
+    ),
+    "classify_merchandise": (
+        "module:scripts.catalog.classify_merchandise",
+        "Repair storefront classifications",
+    ),
     "acceptance": (
         "scripts/catalog/acceptance.py",
         "Run catalog infrastructure acceptance checks",
@@ -111,7 +131,11 @@ def main():
         [
             sys.executable,
             "-u",
-            str(ROOT / script),
+            *(
+                ["-m", script.removeprefix("module:")]
+                if script.startswith("module:")
+                else [str(ROOT / script)]
+            ),
             *remaining,
         ],
         cwd=ROOT,
