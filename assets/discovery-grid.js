@@ -125,6 +125,12 @@
       return;
     }
 
+    // Reset previous discovery span before measuring
+    // the responsive grid's explicit columns.
+    if (existing) {
+      existing.style.gridColumn = 'auto';
+    }
+
     const tracks = computed.gridTemplateColumns;
 
     if (!tracks || tracks === 'none') {
