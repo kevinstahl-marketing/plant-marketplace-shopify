@@ -42,32 +42,6 @@
 
         const element = entry.target;
 
-        const track = element.closest('[data-carousel-track]');
-
-        if (track) {
-          const bounds = track.getBoundingClientRect();
-
-          const horizontalCarousel =
-            track.scrollWidth > track.clientWidth + 2;
-
-          if (horizontalCarousel) {
-            for (const item of track.querySelectorAll('[data-reveal]')) {
-              if (item === element) continue;
-
-              const rect = item.getBoundingClientRect();
-
-              if (
-                rect.right <= bounds.left ||
-                rect.left >= bounds.right
-              ) {
-                observer.unobserve(item);
-                observed.delete(item);
-                revealed.add(item);
-              }
-            }
-          }
-        }
-
         observer.unobserve(element);
         observed.delete(element);
         revealed.add(element);
@@ -104,6 +78,21 @@
 
       if (style === 'none') continue;
 
+      // Fade the rail once instead of animating cards during a swipe.
+      if (!isComposition && group.matches('[data-carousel]')) {
+        const track = group.querySelector('[data-carousel-track]');
+        const mobile = window.matchMedia('(max-width: 749px)').matches;
+        const layout = mobile ? group.dataset.mobileLayout : group.dataset.desktopLayout;
+
+        if (track && layout === 'carousel') {
+          if (!track.closest('[data-reveal]')) {
+            track.dataset.reveal = 'fade';
+          }
+
+          continue;
+        }
+      }
+
       const targets = isComposition
         ? Array.from(group.children)
         : Array.from(
@@ -120,7 +109,7 @@
           item.dataset.reveal = style;
           item.style.setProperty(
             '--reveal-delay',
-            `calc(var(--reveal-stagger) * ${Math.min(index, 3)})`
+            `calc(min(var(--reveal-stagger, 0ms), 35ms) * ${Math.min(index, 2)})`
           );
         });
     }

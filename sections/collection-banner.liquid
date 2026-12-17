@@ -30,22 +30,6 @@
               widths: '480, 750, 990, 1200, 1800',
               sizes: banner_image_sizes
           }}
-          {% if section.settings.image == blank and collection.metafields.custom.collection_image_credit.value != blank %}
-            <p class="collection-banner__credit">
-              {% assign credit_url = collection.metafields.custom.collection_image_source.value %}
-              {% if credit_url != blank %}
-                <a href="{{ credit_url | escape }}" rel="noopener noreferrer" target="_blank">
-                  {{ collection.metafields.custom.collection_image_credit.value | escape }}
-                </a>
-              {% else %}
-                {{ collection.metafields.custom.collection_image_credit.value | escape }}
-              {% endif %}
-              {% assign license_url = collection.metafields.custom.collection_image_license_url.value %}
-              {% if license_url != blank %}
-                · <a href="{{ license_url | escape }}" target="_blank" rel="noopener noreferrer">License</a>
-              {% endif %}
-            </p>
-          {% endif %}
         </div>
       {% endif %}
 

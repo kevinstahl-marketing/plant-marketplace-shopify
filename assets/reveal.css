@@ -9,12 +9,11 @@
 @media (prefers-reduced-motion: no-preference) {
   body[data-reveal-enabled="true"]
   [data-reveal].is-revealing {
-    animation-duration: var(--reveal-duration);
+    animation-duration: min(var(--reveal-duration, 320ms), 320ms);
     animation-delay: var(--reveal-delay);
     animation-timing-function:
       cubic-bezier(.22, 1, .36, 1);
     animation-fill-mode: backwards;
-    transform-origin: center bottom;
   }
 
   [data-reveal-style="grow"]
@@ -43,9 +42,7 @@
 @keyframes botanical-grow {
   from {
     opacity: .85;
-    transform:
-      translateY(var(--reveal-distance))
-      scale(.96, .92);
+    transform: translateY(min(var(--reveal-distance, 6px), 6px));
   }
 
   to {
@@ -57,7 +54,7 @@
 @keyframes botanical-rise {
   from {
     opacity: .85;
-    transform: translateY(var(--reveal-distance));
+    transform: translateY(min(var(--reveal-distance, 10px), 10px));
   }
 
   to {

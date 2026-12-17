@@ -171,6 +171,45 @@
           {% if section.settings.show_policies %}
             <nav aria-label="{{ 'footer.policies' | t | escape }}">
               <ul class="marketplace-footer__policies" role="list">
+
+                {% comment %}Customer service destinations{% endcomment %}
+
+                {% if shop.refund_policy == blank %}
+                  {% assign returns_page = pages['returns-and-refunds'] %}
+                  {% if returns_page != blank %}
+                    <li>
+                      <a href="{{ returns_page.url }}">
+                        Returns &amp; Refunds
+                      </a>
+                    </li>
+                  {% endif %}
+                {% endif %}
+
+                {% if shop.shipping_policy == blank %}
+                  {% assign shipping_page = pages['shipping-information'] %}
+                  {% if shipping_page != blank %}
+                    <li>
+                      <a href="{{ shipping_page.url }}">
+                        Shipping
+                      </a>
+                    </li>
+                  {% endif %}
+                {% endif %}
+
+                {% assign support_handles = 'faq,plant-arrival-care,contact' | split: ',' %}
+
+                {% for support_handle in support_handles %}
+                  {% assign support_page = pages[support_handle] %}
+
+                  {% if support_page != blank %}
+                    <li>
+                      <a href="{{ support_page.url }}">
+                        {{ support_page.title | escape }}
+                      </a>
+                    </li>
+                  {% endif %}
+                {% endfor %}
+
                 {% for policy in shop.policies %}
                   {% if policy != blank %}
                     <li>

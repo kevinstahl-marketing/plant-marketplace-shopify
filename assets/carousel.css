@@ -30,6 +30,16 @@
   min-width: 0;
 }
 
+[data-carousel-track] :is(a, img) {
+  -webkit-user-drag: none;
+}
+
+[data-carousel-track] img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 /* Scrolling presentation.
    Retain content alignment but let the rail reach the viewport edge. */
 
@@ -74,22 +84,26 @@
 @media (min-width: 750px) {
   [data-desktop-layout="carousel"] [data-carousel-track] {
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     overscroll-behavior-inline: contain;
     scrollbar-width: none;
-    margin-inline-end: calc(-1 * var(--layout-inset));
-    padding-inline-end: var(--layout-inset);
+    margin-inline: calc(-1 * var(--layout-inset));
+    padding-inline: var(--layout-inset);
+    scroll-padding-inline: var(--layout-inset);
   }
 }
 
 @media (max-width: 749px) {
   [data-mobile-layout="carousel"] [data-carousel-track] {
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     overscroll-behavior-inline: contain;
     scrollbar-width: none;
-    margin-inline-end: calc(-1 * var(--layout-inset));
-    padding-inline-end: var(--layout-inset);
+    margin-inline: calc(-1 * var(--layout-inset));
+    padding-inline: var(--layout-inset);
+    scroll-padding-inline: var(--layout-inset);
   }
 }
 
@@ -305,9 +319,31 @@
 }
 
 [data-carousel-contained] [data-carousel-track] {
-  margin-inline-end: 0;
-  padding-inline-end: 0;
+  margin-inline: 0;
+  padding-inline: 0;
+  scroll-padding-inline: 0;
   min-inline-size: 0;
   max-inline-size: 100%;
   overscroll-behavior-inline: contain;
+}
+
+/* Grid items fill their tracks.
+   Horizontal carousels retain their calculated sizing. */
+
+@media (min-width: 750px) {
+  [data-desktop-layout="grid"]
+  [data-carousel-track] > [data-carousel-item] {
+    max-inline-size: none;
+    width: 100%;
+  }
+}
+
+/* Full-page mobile showcases use their available width.
+   Constrained navigation carousels remain compact. */
+
+@media (max-width: 749px) {
+  [data-mobile-layout="carousel"]:not([data-carousel-contained])
+  [data-carousel-track] {
+    --carousel-maximum-width: 100%;
+  }
 }

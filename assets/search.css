@@ -300,3 +300,12 @@
     min-height: 44px;
   }
 }
+
+.site-search__results[popover] {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  overscroll-behavior: contain;
+}

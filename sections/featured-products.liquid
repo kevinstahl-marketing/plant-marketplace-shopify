@@ -12,6 +12,20 @@
 
   assign showcase_products = showcase_products | where: 'available'
 
+  # Secondary page inventory fallback
+  if request.page_type != 'index'
+    if showcase_products.size < section.settings.product_limit
+      assign additional_products = collections['all'].products | where: 'available', true
+
+      if product != blank
+        assign additional_products = additional_products | reject: 'id', product.id
+        assign showcase_products = showcase_products | reject: 'id', product.id
+      endif
+
+      assign showcase_products = showcase_products | concat: additional_products | uniq: 'id'
+    endif
+  endif
+
   assign showcase_count = showcase_products.size
 %}
 

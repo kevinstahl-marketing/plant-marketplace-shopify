@@ -70,6 +70,26 @@
       <span aria-hidden="true">/</span>
     {% endif %}
     <span aria-current="page">{{ item.title | escape }}</span>
+    <button
+      type="button"
+      class="ui-interactive"
+      data-menu-close
+    >
+      Close
+
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M6 6l12 12M18 6 6 18"/>
+      </svg>
+    </button>
   </nav>
 
   <div class="category-navigation__panel-inner">

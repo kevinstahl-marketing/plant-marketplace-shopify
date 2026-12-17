@@ -94,7 +94,7 @@
 
     {% if card_url != blank %}
       <span class="botanical-collection-card__arrow" aria-hidden="true">
-        &rarr;
+        {% render 'icon-direction', direction: 'next', inline: true %}
       </span>
     {% endif %}
   </div>

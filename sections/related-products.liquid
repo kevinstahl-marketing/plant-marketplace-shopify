@@ -1,7 +1,27 @@
 <script src="{{ 'related-products.js' | asset_url }}" defer="defer"></script>
 
 {% liquid
-  assign related_available = recommendations.products | where: 'available' | reject: 'id', product.id
+  assign related_available = recommendations.products | where: 'available', true | reject: 'id', product.id
+  assign target_count = section.settings.product_limit
+
+  if recommendations.performed
+    if related_available.size < target_count
+      for related_collection in product.collections limit: 6
+        assign candidates = related_collection.products | where: 'available', true | reject: 'id', product.id
+        assign related_available = related_available | concat: candidates | uniq: 'id'
+
+        if related_available.size >= target_count
+          break
+        endif
+      endfor
+    endif
+
+    if related_available.size < target_count
+      assign candidates = collections['all'].products | where: 'available', true | reject: 'id', product.id
+      assign related_available = related_available | concat: candidates | uniq: 'id'
+    endif
+  endif
+
   assign related_count = related_available.size
   assign show_related = false
 
@@ -262,6 +282,10 @@
       "label": "Arrow style",
       "options": [
         {
+          "value": "inherit",
+          "label": "Use global setting"
+        },
+        {
           "value": "outline",
           "label": "Outline"
         },
@@ -281,6 +305,10 @@
       "id": "arrow_shape",
       "label": "Arrow shape",
       "options": [
+        {
+          "value": "inherit",
+          "label": "Use global setting"
+        },
         {
           "value": "circle",
           "label": "Circle"

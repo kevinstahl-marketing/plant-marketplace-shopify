@@ -36,6 +36,18 @@ if (!customElements.get('category-navigation')) {
       }, { signal });
 
       this.addEventListener('click', event => {
+        const close = event.target.closest('[data-menu-close]');
+
+        if (close) {
+          const opener = this.triggers.find(
+            trigger => trigger.getAttribute('aria-expanded') === 'true'
+          );
+
+          this.closeDesktopMenus();
+          opener?.focus({ preventScroll: true });
+          return;
+        }
+
         const trigger = event.target.closest('[data-category-panel]');
 
         if (trigger) {
@@ -57,7 +69,11 @@ if (!customElements.get('category-navigation')) {
         const next = event.target.closest('[data-nav-next]');
         const back = event.target.closest('[data-nav-back]');
 
-        if (next) this.showView(next.dataset.navNext, true, false);
+        if (next) {
+          next.closest('[data-nav-view]')?.querySelector('[data-return-focus]')?.removeAttribute('data-return-focus');
+          next.setAttribute('data-return-focus', '');
+          this.showView(next.dataset.navNext);
+        }
         if (back) this.showView(back.dataset.navBack, true, true);
       }, { signal });
 
@@ -236,7 +252,13 @@ if (!customElements.get('category-navigation')) {
       const target = views.find(view => view.dataset.navView === name);
       if (!target) return;
 
-      const previous = views.find(view => !view.hidden);
+      const body = this.drawer.querySelector('[data-drawer-body]');
+      const prior = views.find(view => !view.hidden);
+
+      if (prior && body) {
+        prior.dataset.offset = body.scrollTop;
+      }
+
       views.forEach(view => {
         view.getAnimations().forEach(animation => animation.cancel());
         const active = view === target;
@@ -244,27 +266,22 @@ if (!customElements.get('category-navigation')) {
         view.classList.toggle('is-active', active);
       });
 
-      if (
-        previous !== target &&
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ) {
-        target.animate(
-          [
-            { opacity: 0, transform: `translateX(${backwards ? '-22px' : '22px'})` },
-            { opacity: 1, transform: 'translateX(0)' }
-          ],
-          {
-            duration: 260,
-            easing: 'cubic-bezier(.22, 1, .36, 1)'
-          }
-        );
+      const title = this.drawer.querySelector('.ui-drawer__title');
+      const toolbar = target.querySelector('[data-view-title]');
+
+      if (title && toolbar) {
+        title.textContent = toolbar.dataset.viewTitle;
       }
 
-      const body = this.drawer.querySelector('[data-drawer-body]');
-      if (body) body.scrollTop = 0;
+      if (body) {
+        body.scrollTop = backwards
+          ? Number(target.dataset.offset || 0)
+          : 0;
+      }
 
       if (focus && this.drawer.dialog?.open) {
-        target.querySelector('button, a')?.focus({
+        const previousLink = backwards && target.querySelector('[data-nav-next][data-return-focus]');
+        (previousLink || target.querySelector('button, a'))?.focus({
           preventScroll: true
         });
       }

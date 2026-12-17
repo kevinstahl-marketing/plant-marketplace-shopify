@@ -1,0 +1,32 @@
+<svg
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {% case field %}
+    {% when 'light' %}
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+    {% when 'humidity', 'water' %}
+      <path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/>
+      <path d="M8 15a4 4 0 0 0 4 4"/>
+    {% when 'temperature' %}
+      <path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0Z"/>
+      <path d="M12 8v9"/>
+    {% when 'hardiness_zones' %}
+      <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 5l3 3 3-3M9 19l3-3 3 3"/>
+    {% when 'native_region' %}
+      <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
+      <circle cx="12" cy="10" r="3"/>
+    {% when 'difficulty' %}
+      <path d="M4 20v-5h4v5M10 20V9h4v11M16 20V4h4v16"/>
+    {% when 'growth_habit' %}
+      <path d="M12 22V10M12 15C4 15 3 9 3 6c6 0 9 3 9 9ZM12 10c0-6 4-8 9-8 0 5-3 8-9 8Z"/>
+    {% else %}
+      <path d="M4 20 17 7M5 17C1 7 10 3 21 3c0 12-5 19-16 14Z"/>
+  {% endcase %}
+</svg>

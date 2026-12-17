@@ -69,6 +69,10 @@
             {% endif %}
           </div>
 
+          {% if has_filters %}
+            {% render 'quick-filters', results: collection %}
+          {% endif %}
+
           {% render 'active-filters',
             results: collection,
             clear_url: clear_url
@@ -107,6 +111,24 @@
         </div>
       </div>
     {% endpaginate %}
+
+    {% if collection.metafields.custom.collection_image_credit.value != blank %}
+            <details class="collection-banner__credit">
+              <summary>Photo credit</summary>
+              {% assign credit_url = collection.metafields.custom.collection_image_source.value %}
+              {% if credit_url != blank %}
+                <a href="{{ credit_url | escape }}" rel="noopener noreferrer" target="_blank">
+                  {{ collection.metafields.custom.collection_image_credit.value | escape }}
+                </a>
+              {% else %}
+                {{ collection.metafields.custom.collection_image_credit.value | escape }}
+              {% endif %}
+              {% assign license_url = collection.metafields.custom.collection_image_license_url.value %}
+              {% if license_url != blank %}
+                · <a href="{{ license_url | escape }}" target="_blank" rel="noopener noreferrer">License</a>
+              {% endif %}
+            </details>
+          {% endif %}
     </div>
   </div>
 </section>

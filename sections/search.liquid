@@ -93,6 +93,10 @@
             {% endif %}
           </div>
 
+          {% if has_filters %}
+            {% render 'quick-filters', results: search %}
+          {% endif %}
+
           {% render 'active-filters',
             results: search,
             clear_url: clear_url

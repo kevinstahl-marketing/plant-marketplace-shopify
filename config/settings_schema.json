@@ -705,6 +705,10 @@
         "label": "Search dropdown material",
         "options": [
           {
+            "value": "inherit",
+            "label": "Inherit global overlay"
+          },
+          {
             "value": "solid",
             "label": "Solid"
           },
@@ -1235,6 +1239,17 @@
           }
         ],
         "default": "scroll"
+      }
+    ]
+  },
+  {
+    "name": "Pinterest",
+    "settings": [
+      {
+        "type": "text",
+        "id": "pinterest_domain_token",
+        "label": "Domain verification code",
+        "info": "Optional. Paste only the content value from Pinterest's verification tag. Leave blank if your domain is already claimed."
       }
     ]
   }

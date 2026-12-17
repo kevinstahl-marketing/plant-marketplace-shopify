@@ -37,7 +37,9 @@
           "oleanders",
           "duranta",
           "seeds"
-        ]
+        ],
+        "grid_gap": 15,
+        "columns": "4"
       }
     }
   },

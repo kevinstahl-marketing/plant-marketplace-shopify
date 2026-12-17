@@ -67,7 +67,7 @@
           </span>
 
           {% unless block.settings.style == 'cards' %}
-            <span class="category-shortcuts__arrow" aria-hidden="true">↗</span>
+            <span class="category-shortcuts__arrow" aria-hidden="true">{% render 'icon-direction', direction: 'next', inline: true %}</span>
           {% endunless %}
         </a>
       {% endif %}

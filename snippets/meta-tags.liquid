@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
 {%- liquid
+  assign share_image = page_image
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
@@ -10,6 +11,9 @@
 
   if request.page_type == 'product'
     assign og_type = 'product'
+    assign share_variant = product.selected_or_first_available_variant
+    assign share_image = share_variant.featured_image | default: page_image | default: product.featured_image
+    assign share_currency = cart.currency.iso_code | default: shop.currency
   elsif request.page_type == 'article'
     assign og_type = 'article'
   elsif request.page_type == 'password'
@@ -19,7 +23,7 @@
 
 <meta
   property="og:site_name"
-  content="{{ shop.name }}"
+  content="{{ shop.name | escape }}"
 >
 <meta
   property="og:url"
@@ -38,37 +42,45 @@
   content="{{ og_description | escape }}"
 >
 
-{%- if page_image -%}
+{% if settings.pinterest_domain_token != blank %}
+  <meta name="p:domain_verify" content="{{ settings.pinterest_domain_token | strip | escape }}">
+{% endif %}
+
+{%- if share_image -%}
+  <meta property="og:image:alt" content="{{ share_image.alt | default: og_title | escape }}">
   <meta
     property="og:image"
-    content="http:{{ page_image | image_url }}"
+    content="https:{{ share_image | image_url: width: share_image.width }}"
   >
   <meta
     property="og:image:secure_url"
-    content="https:{{ page_image | image_url }}"
+    content="https:{{ share_image | image_url: width: share_image.width }}"
   >
   <meta
     property="og:image:width"
-    content="{{ page_image.width }}"
+    content="{{ share_image.width }}"
   >
   <meta
     property="og:image:height"
-    content="{{ page_image.height }}"
+    content="{{ share_image.height }}"
   >
 {%- endif -%}
 
 {%- if request.page_type == 'product' -%}
+  <meta property="product:price:amount" content="{{ share_variant.price | divided_by: 100.0 }}">
+  <meta property="product:price:currency" content="{{ share_currency }}">
+  <meta property="product:availability" content="{% if share_variant.available %}in stock{% else %}out of stock{% endif %}">
   <script type="application/ld+json">
     {{ product | structured_data }}
   </script>
 
   <meta
     property="og:price:amount"
-    content="{{ product.price | money_without_currency | strip_html }}"
+    content="{{ share_variant.price | divided_by: 100.0 }}"
   >
   <meta
     property="og:price:currency"
-    content="{{ cart.currency.iso_code }}"
+    content="{{ share_currency }}"
   >
 {%- endif -%}
 

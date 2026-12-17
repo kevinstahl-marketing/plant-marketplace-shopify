@@ -117,7 +117,13 @@
   }
 }
 
+.collection-banner__credit summary {
+  cursor: pointer;
+  padding-block: 6px;
+}
+
 .collection-banner__credit {
+  overflow-wrap: anywhere;
   margin: 8px 0 0;
   font-size: .75rem;
   color: var(--color-text-muted);

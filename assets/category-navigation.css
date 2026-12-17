@@ -257,7 +257,7 @@
 .category-navigation__group {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: var(--space-2);
   padding-block: var(--space-3);
   border-bottom: 1px solid var(--color-border);
@@ -278,7 +278,7 @@
   align-items: center;
   justify-content: flex-start;
   gap: var(--space-2);
-  width: auto;
+  width: 100%;
   padding: 0;
   border: 0;
   background: transparent;
@@ -289,6 +289,7 @@
 }
 
 .category-navigation__group-title.ui-interactive {
+  width: 100%;
   padding: var(--space-2);
 }
 
@@ -422,6 +423,15 @@
     border-radius: var(--radius-sm);
   }
 
+  .category-navigation__back svg,
+  .category-navigation__shop-all svg {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+    flex: none;
+  }
+
   .category-navigation__back {
     margin-bottom: var(--space-6);
     min-height: 44px;
@@ -504,4 +514,74 @@
 .navigation-product-showcase [data-carousel-track] {
   --carousel-minimum-width: 0px;
   --carousel-maximum-width: 180px;
+}
+
+/* Desktop navigation dismissal */
+
+.category-navigation__breadcrumbs [data-menu-close] {
+  margin-inline-start: auto;
+  min-height: 44px;
+  padding-inline: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--color-foreground);
+  white-space: nowrap;
+}
+
+/* Mobile navigation uses one vertical scroll container.
+   The drawer owns scrolling and the toolbar owns alignment. */
+
+.category-navigation__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.category-navigation__toolbar :is(button, a) {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+
+.category-navigation__toolbar strong {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* Mobile drawer product shelf */
+
+@media (max-width: 989px) {
+  #category-mobile-drawer
+  .navigation-product-showcase {
+    min-width: 0;
+    max-width: 100%;
+    overflow: visible;
+  }
+
+  #category-mobile-drawer
+  .navigation-product-showcase
+  [data-carousel-track] {
+    --shelf-inset: var(--space-6);
+    margin-inline: calc(-1 * var(--shelf-inset));
+    padding-inline: var(--shelf-inset);
+    scroll-padding-inline: var(--shelf-inset);
+    max-inline-size: none;
+    width: auto;
+    box-sizing: border-box;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  #category-mobile-drawer
+  .navigation-product-showcase
+  [data-carousel-track]::-webkit-scrollbar {
+    display: none;
+  }
 }

@@ -486,7 +486,22 @@
 
 /* Grower attribution */
 
+.product-detail-icon {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-inline-end: var(--space-2);
+  vertical-align: -0.16em;
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
 .product-grower {
+  padding: clamp(16px, 3vw, 24px);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
+  color: var(--color-foreground);
   display: grid;
   gap: var(--space-4);
   min-width: 0;
@@ -500,6 +515,8 @@
 
 .product-grower__logo {
   display: block;
+  padding: var(--space-2);
+  background: var(--color-surface);
   width: 72px;
   height: 72px;
   object-fit: contain;
@@ -591,4 +608,54 @@ details.product-disclosure {
   .product-disclosure__indicator {
     transition: none;
   }
+}
+
+/* Compact supplier identity */
+
+.product-grower .product-grower__profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.product-grower .product-grower__logo {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.product-grower .product-grower__name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.product-grower .product-grower__location {
+  margin: 4px 0 0;
+  font-size: .875rem;
+  color: var(--color-text-muted);
+}
+
+.product-grower .showcase-heading__link {
+  margin-top: 12px;
+  font-size: .875rem;
+}
+
+.content-facts__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.content-facts__label svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
 }

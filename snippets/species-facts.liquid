@@ -59,7 +59,10 @@
 
       {% if species_url != blank %}
         <div class="content-facts__item">
-          <dt class="content-facts__label">{{ label | escape }}</dt>
+          <dt class="content-facts__label">
+            {% render 'botanical-icon', field: 'taxonomy' %}
+            {{ label | escape }}
+          </dt>
           <dd class="content-facts__value">
             <a href="{{ species_url | escape }}">
               {{ species.scientific_name.value | escape }}
@@ -68,6 +71,7 @@
         </div>
       {% else %}
         {% render 'content-fact',
+        field: 'taxonomy',
           label: label,
           value: species.scientific_name.value
         %}
@@ -77,6 +81,7 @@
       {% assign label = 'botanical.common_names' | t %}
 
       {% render 'content-fact',
+        field: 'taxonomy',
         label: label,
         value: common_names
       %}
@@ -85,6 +90,7 @@
         {% assign label = 'botanical.cultivar' | t %}
 
         {% render 'content-fact',
+        field: 'taxonomy',
           label: label,
           value: cultivar.name.value
         %}
@@ -94,6 +100,7 @@
       {% assign label = 'botanical.genus' | t %}
 
       {% render 'content-fact',
+        field: 'taxonomy',
         label: label,
         value: genus
       %}
@@ -101,6 +108,7 @@
       {% assign label = 'botanical.family' | t %}
 
       {% render 'content-fact',
+        field: 'taxonomy',
         label: label,
         value: species.family.value
       %}
@@ -119,6 +127,7 @@
       {% endif %}
 
       {% render 'content-fact',
+        field: field,
         label: label,
         value: field_value
       %}

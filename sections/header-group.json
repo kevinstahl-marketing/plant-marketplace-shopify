@@ -97,7 +97,7 @@
         "menu": "rare-and-rooted-catalog",
         "show_images": true,
         "glass": true,
-        "glass_material": "cloudlight",
+        "glass_material": "clear",
         "content_width": "page",
         "nav_height": 48,
         "item_gap": 28,

@@ -3,6 +3,7 @@
 
   Must be placed inside a definition list.
 
+  @param {string} [field] - Botanical icon identifier
   @param {string} label - Display label
   @param {string} [value] - Plain text value
 {% enddoc %}
@@ -11,6 +12,9 @@
   {% if value != blank %}
     <div class="content-facts__item">
       <dt class="content-facts__label">
+        {% if field != blank %}
+          {% render 'botanical-icon', field: field %}
+        {% endif %}
         {{ label | escape }}
       </dt>
       <dd class="content-facts__value">

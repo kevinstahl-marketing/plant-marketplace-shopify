@@ -28,7 +28,7 @@
           "type": "product-variants",
           "settings": {
             "label": "Choose an option",
-            "picker_style": "pills"
+            "picker_style": "swatches"
           }
         },
         "description": {
@@ -42,9 +42,9 @@
         "product_grower_crXABH": {
           "type": "product-grower",
           "settings": {
-            "heading": "",
-            "show_biography": true,
-            "collapsible": true,
+            "heading": "Supplier",
+            "show_biography": false,
+            "collapsible": false,
             "open_by_default": false
           }
         },
@@ -135,23 +135,23 @@
         "eyebrow": "KEEP EXPLORING",
         "heading": "You might also love",
         "description": "",
-        "product_limit": 6,
-        "desktop_layout": "carousel",
+        "product_limit": 8,
+        "desktop_layout": "grid",
         "mobile_layout": "carousel",
         "mobile_visible": "2",
         "desktop_peek": 40,
-        "mobile_peek": 40,
+        "mobile_peek": 0,
         "show_arrows": true,
-        "arrow_style": "outline",
-        "arrow_shape": "circle",
-        "arrow_size": "medium",
+        "arrow_style": "inherit",
+        "arrow_shape": "inherit",
+        "arrow_size": "small",
         "arrow_placement": "above",
-        "padding_top": 80,
-        "padding_bottom": 80,
+        "padding_top": 32,
+        "padding_bottom": 32,
         "full_width": false,
         "columns": 4,
         "mobile_columns": "2",
-        "gap": 24,
+        "gap": 16,
         "card_presentation": "minimal",
         "title_lines": "2",
         "description_lines": "3",

@@ -113,6 +113,20 @@
     <div class="category-navigation__mobile-content">
     <div class="category-navigation__drawer-body">
       <div class="category-navigation__view is-active" data-nav-view="root">
+        <div
+          class="category-navigation__toolbar"
+          data-view-title="Explore"
+        >
+          <strong>Categories</strong>
+
+          <a
+            class="category-navigation__shop-all ui-interactive"
+            href="{{ routes.all_products_collection_url }}"
+          >
+            Shop all
+          </a>
+        </div>
+        <div class="category-navigation__rows">
 
         {% for link in section.settings.menu.links %}
           {% assign next_view = blank %}
@@ -127,6 +141,7 @@
           %}
         {% endfor %}
 
+        </div>
     {% if section.settings.mobile_merchandising %}
       {% assign featured_collection = section.settings.mobile_featured_collection %}
 
@@ -147,12 +162,27 @@
         {% if link.links.size > 0 %}
           <div class="category-navigation__view"
                data-nav-view="level1-{{ parent_index }}" hidden>
-            <button class="category-navigation__back ui-interactive" type="button"
-                    data-nav-back="root">← All categories</button>
-            <h2 class="glass-text">{{ link.title | escape }}</h2>
-            <a class="category-navigation__shop-all ui-interactive" href="{{ link.url }}">
-              Shop all {{ link.title | escape }} ↗
-            </a>
+            <div
+              class="category-navigation__toolbar"
+              data-view-title="{{ link.title | escape }}"
+            >
+              <button
+                type="button"
+                class="ui-interactive category-navigation__back"
+                data-nav-back="root"
+              >
+                {% render 'icon-direction', direction: 'previous' %}
+                Back
+              </button>
+
+              <a
+                class="category-navigation__shop-all ui-interactive"
+                href="{{ link.url }}"
+              >
+                Shop all
+              </a>
+            </div>
+        <div class="category-navigation__rows">
 
             {% for child in link.links %}
               {% assign next_view = blank %}
@@ -167,6 +197,7 @@
               %}
             {% endfor %}
 
+        </div>
     {% if section.settings.mobile_merchandising %}
       {% assign featured_collection = section.settings.mobile_featured_collection %}
 
@@ -190,14 +221,27 @@
             {% if child.links.size > 0 %}
               <div class="category-navigation__view"
                    data-nav-view="level2-{{ parent_index }}-{{ forloop.index }}" hidden>
-                <button class="category-navigation__back ui-interactive" type="button"
-                        data-nav-back="level1-{{ parent_index }}">
-                  ← {{ link.title | escape }}
-                </button>
-                <h2 class="glass-text">{{ child.title | escape }}</h2>
-                <a class="category-navigation__shop-all ui-interactive" href="{{ child.url }}">
-                  Shop all {{ child.title | escape }} ↗
-                </a>
+                <div
+              class="category-navigation__toolbar"
+              data-view-title="{{ child.title | escape }}"
+            >
+              <button
+                type="button"
+                class="ui-interactive category-navigation__back"
+                data-nav-back="level1-{{ parent_index }}"
+              >
+                {% render 'icon-direction', direction: 'previous' %}
+                Back
+              </button>
+
+              <a
+                class="category-navigation__shop-all ui-interactive"
+                href="{{ child.url }}"
+              >
+                Shop all
+              </a>
+            </div>
+        <div class="category-navigation__rows">
 
                 {% for grandchild in child.links %}
                   {% render 'mobile-navigation-row',
@@ -206,6 +250,7 @@
                   %}
                 {% endfor %}
 
+        </div>
     {% if section.settings.mobile_merchandising %}
       {% assign featured_collection = section.settings.mobile_featured_collection %}
 

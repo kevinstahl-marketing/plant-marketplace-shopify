@@ -11,7 +11,12 @@
   "sections": {
     "main": {
       "type": "search",
-      "settings": {}
+      "settings": {
+        "columns": 4,
+        "mobile_columns": "2",
+        "products_per_page": 24,
+        "enable_filtering": true
+      }
     }
   },
   "order": [

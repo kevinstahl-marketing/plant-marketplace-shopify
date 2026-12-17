@@ -3,6 +3,12 @@
   window.__marketplaceCarousel = true;
 
   const instances = new WeakMap();
+
+  document.addEventListener('dragstart', event => {
+    if (event.target.closest?.('[data-carousel-track] :is(img, a)')) {
+      event.preventDefault();
+    }
+  });
   const selector = '[data-carousel]';
 
   function initialize(root) {

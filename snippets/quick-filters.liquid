@@ -1,0 +1,33 @@
+{% comment %}Use Shopify URLs to preserve other facets, sorting and the search query.{% endcomment %}
+{% capture chips %}
+  {% for filter in results.filters %}
+    {% if filter.type == 'price_range' %}
+      {% assign caps = '2500,5000,10000' | split: ',' %}
+      {% for cap in caps %}
+        {% assign cents = cap | plus: 0 %}
+        {% if cents < filter.range_max and filter.max_value.value != cents %}
+          <a hidden data-price-cap="{{ cents | divided_by: 100 }}"
+            data-min="{{ filter.min_value.param_name | escape }}"
+            data-max="{{ filter.max_value.param_name | escape }}">
+            {{ filter.label | escape }} ≤ {{ cents | money_without_trailing_zeros }}
+          </a>
+        {% endif %}
+      {% endfor %}
+      {% continue %}
+    {% endif %}
+    {% assign shown = 0 %}
+    {% for value in filter.values %}
+      {% if value.active or value.count == 0 %}{% continue %}{% endif %}
+      {% if filter.param_name == 'filter.v.availability' and value.value == '0' %}{% continue %}{% endif %}
+      <a href="{{ value.url_to_add | escape }}">
+        {% unless filter.param_name == 'filter.v.availability' %}{{ filter.label | escape }} · {% endunless %}
+        {{ value.label | escape }} ({{ value.count }})
+      </a>
+      {% assign shown = shown | plus: 1 %}
+      {% if shown == 3 %}{% break %}{% endif %}
+    {% endfor %}
+  {% endfor %}
+{% endcapture %}
+{% if chips != blank %}
+  <div class="quick-filters">{{ chips }}</div>
+{% endif %}

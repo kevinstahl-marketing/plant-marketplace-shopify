@@ -738,3 +738,22 @@
   width: 16px;
   height: 16px;
 }
+
+/* Repeated taps activate controls without double-tap zoom.
+   Keep native scrolling, pinch zoom and media gestures available. */
+:where(button, summary, [role="button"], .control-arrow, .category-chip,
+  [data-carousel-prev], [data-carousel-next], [data-nav-next], [data-nav-back],
+  [data-quick-view-open], .ui-option-group label) {
+  touch-action: manipulation;
+}
+
+/* Directional icons embedded in text links. */
+.icon-direction-inline {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  vertical-align: -0.125em;
+  stroke-width: 1.75;
+  pointer-events: none;
+}

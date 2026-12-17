@@ -3,7 +3,7 @@
   {{ block.shopify_attributes }}
 >
   <a href="{{ blog.url }}" class="ui-button ui-button--secondary">
-    <span aria-hidden="true">&larr;</span>
+    <span aria-hidden="true">{% render 'icon-direction', direction: 'previous', inline: true %}</span>
     {{ 'blog.back_to_blog' | t }}
   </a>
 </div>

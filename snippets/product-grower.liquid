@@ -60,7 +60,7 @@
       <a class="showcase-heading__link"
         href="{{ grower_url | escape }}">
         {{ 'botanical.explore_grower' | t }}
-        <span aria-hidden="true">&rarr;</span>
+        <span aria-hidden="true">{% render 'icon-direction', direction: 'next', inline: true %}</span>
       </a>
     {% endif %}
   </div>

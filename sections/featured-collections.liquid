@@ -4,12 +4,36 @@
   if section.settings.collection_source == 'related' and collection != blank
     assign related_collections = collection.metafields.custom.related_collections.value
 
+    assign related_collections = related_collections | reject: 'all_products_count', 0 | reject: 'handle', collection.handle
+    assign source_collections = source_collections | reject: 'handle', collection.handle
     if related_collections != blank
       assign source_collections = related_collections
     endif
   endif
 
   assign source_collections = source_collections | reject: 'all_products_count', 0
+
+  # Discovery category fallback
+  if request.page_type != 'index'
+    if source_collections.size < 8
+      assign fallback_handles = 'fruit-trees,edible-plants,tropical-plants,flowering-plants,native-plants,succulents,rare-collectible,seeds-cuttings,herbs,hibiscus,pollinator-plants,palms' | split: ','
+
+      for fallback_handle in fallback_handles
+        assign candidate = collections[fallback_handle]
+
+        if candidate != blank and candidate.all_products_count > 0
+          if candidate.handle != collection.handle
+            assign candidate_list = collections | where: 'handle', fallback_handle
+            assign source_collections = source_collections | concat: candidate_list | uniq: 'handle'
+          endif
+        endif
+
+        if source_collections.size >= 8
+          break
+        endif
+      endfor
+    endif
+  endif
 
   assign resolved_style = section.settings.card_appearance
   assign resolved_darkness = section.settings.overlay_darkness

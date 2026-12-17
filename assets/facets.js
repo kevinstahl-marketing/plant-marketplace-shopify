@@ -8,7 +8,16 @@
 
   const requests = new WeakMap();
 
-  function initialize(scope = document) {
+  function initialize(scope = document, locationUrl = window.location.href) {
+    scope.querySelectorAll('.quick-filters [data-price-cap]').forEach(link => {
+      const url = new URL(locationUrl);
+      url.searchParams.delete('page');
+      url.searchParams.delete(link.dataset.min);
+      url.searchParams.set(link.dataset.max, link.dataset.priceCap);
+      link.href = url.href;
+      link.hidden = false;
+    });
+
     scope.querySelectorAll(FORM).forEach(form => {
       const button = form.querySelector('[data-facets-apply]');
 
@@ -171,7 +180,7 @@
     }
   }
 
-  function updateRegions(root, incomingRoot) {
+  function updateRegions(root, incomingRoot, url) {
     const currentForm = root.querySelector(FORM);
     const incomingForm = incomingRoot.querySelector(FORM);
 
@@ -211,7 +220,7 @@
     currentResults.replaceWith(incomingResults);
     window.MarketplaceReveal?.refresh(incomingResults);
 
-    initialize(root);
+    initialize(root, url);
     restoreState(root, state);
   }
 
@@ -262,7 +271,7 @@
         throw new Error('Missing storefront section');
       }
 
-      updateRegions(root, incomingRoot);
+      updateRegions(root, incomingRoot, url);
 
       if (history && url.href !== window.location.href) {
         window.history.pushState(null, '', url.href);
@@ -339,7 +348,7 @@
     ) return;
 
     const link = event.target.closest(
-      '.facets__active a, .facets__reset, .ui-pagination a'
+      '.quick-filters a, .facets__active a, .facets__reset, .ui-pagination a'
     );
 
     if (!link) return;

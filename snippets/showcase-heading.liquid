@@ -47,7 +47,7 @@
     {% if has_link %}
       <a class="showcase-heading__link" href="{{ link_url }}">
         {{ link_label | escape }}
-        <span aria-hidden="true">&rarr;</span>
+        <span aria-hidden="true">{% render 'icon-direction', direction: 'next', inline: true %}</span>
       </a>
     {% endif %}
   </div>

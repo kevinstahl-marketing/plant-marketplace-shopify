@@ -98,7 +98,7 @@
           href="{{ current_variant.url | default: product.url | escape }}"
         >
           {{ 'products.quick_view.details' | t }}
-          <span aria-hidden="true">&rarr;</span>
+          <span aria-hidden="true">{% render 'icon-direction', direction: 'next', inline: true %}</span>
         </a>
       </div>
     </div>
