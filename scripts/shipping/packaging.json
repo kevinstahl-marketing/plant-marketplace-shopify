@@ -1,0 +1,84 @@
+{
+  "origin": {
+    "location_id": "gid://shopify/Location/96490029155",
+    "city": "Alamo",
+    "state": "TX",
+    "country": "US"
+  },
+  "units": {
+    "weight": "POUNDS",
+    "dimensions": "INCHES"
+  },
+  "packages": {
+    "1 Gallon": {
+      "group": "standard",
+      "product_weight_lb": null,
+      "packaging_weight_lb": null,
+      "box_length_in": null,
+      "box_width_in": null,
+      "box_height_in": null,
+      "measurements_verified": false,
+      "shipping_enabled": false
+    },
+    "3 Gallon": {
+      "group": "large",
+      "product_weight_lb": null,
+      "packaging_weight_lb": null,
+      "box_length_in": null,
+      "box_width_in": null,
+      "box_height_in": null,
+      "measurements_verified": false,
+      "shipping_enabled": false
+    },
+    "Hanging Basket": {
+      "group": "specialty",
+      "product_weight_lb": null,
+      "packaging_weight_lb": null,
+      "box_length_in": null,
+      "box_width_in": null,
+      "box_height_in": null,
+      "measurements_verified": false,
+      "shipping_enabled": false
+    },
+    "5 Gallon": {
+      "group": "oversized",
+      "product_weight_lb": null,
+      "packaging_weight_lb": null,
+      "box_length_in": null,
+      "box_width_in": null,
+      "box_height_in": null,
+      "measurements_verified": false,
+      "shipping_enabled": false
+    },
+    "7 Gallon": {
+      "group": "oversized",
+      "product_weight_lb": null,
+      "packaging_weight_lb": null,
+      "box_length_in": null,
+      "box_width_in": null,
+      "box_height_in": null,
+      "measurements_verified": false,
+      "shipping_enabled": false
+    },
+    "10 Gallon": {
+      "group": "local-review",
+      "product_weight_lb": null,
+      "packaging_weight_lb": null,
+      "box_length_in": null,
+      "box_width_in": null,
+      "box_height_in": null,
+      "measurements_verified": false,
+      "shipping_enabled": false
+    },
+    "15 Gallon": {
+      "group": "local-review",
+      "product_weight_lb": null,
+      "packaging_weight_lb": null,
+      "box_length_in": null,
+      "box_width_in": null,
+      "box_height_in": null,
+      "measurements_verified": false,
+      "shipping_enabled": false
+    }
+  }
+}
