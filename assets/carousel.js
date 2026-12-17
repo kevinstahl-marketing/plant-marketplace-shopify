@@ -72,11 +72,34 @@
       next?.removeEventListener('click', onNext);
       track.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
+      window.removeEventListener('pageshow', onShow);
+      events.forEach(type => root.removeEventListener(type, interact));
       observer.disconnect();
       instances.delete(root);
     });
 
+    track.scrollTo({
+      left: 0,
+      behavior: 'instant'
+    });
+
     requestAnimationFrame(update);
+
+    // Restore the start after history navigation without interrupting an early swipe.
+    let touched = false;
+    const interact = () => { touched = true; };
+    const events = ['pointerdown', 'wheel', 'keydown'];
+    events.forEach(type => root.addEventListener(type, interact, { passive: true }));
+    const onShow = event => {
+      if (event.persisted) touched = false;
+      requestAnimationFrame(() => {
+        if (!touched && track.isConnected && isCarousel()) {
+          track.scrollTo({ left: 0, behavior: 'instant' });
+          update();
+        }
+      });
+    };
+    window.addEventListener('pageshow', onShow);
   }
 
   function initializeAll(scope = document) {

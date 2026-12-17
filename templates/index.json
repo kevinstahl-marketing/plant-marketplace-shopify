@@ -147,7 +147,7 @@
                   "name": "Category Chip",
                   "settings": {
                     "collection": "tropical-plants",
-                    "label": "",
+                    "label": "Tropical",
                     "link": "",
                     "style": "image",
                     "image_size": 36,
@@ -161,7 +161,7 @@
                   "name": "Category Chip",
                   "settings": {
                     "collection": "flowering-plants",
-                    "label": "",
+                    "label": "Flowering",
                     "link": "",
                     "style": "image",
                     "image_size": 36,
@@ -175,7 +175,7 @@
                   "name": "Category Chip",
                   "settings": {
                     "collection": "edible-plants",
-                    "label": "",
+                    "label": "Edibles",
                     "link": "",
                     "style": "image",
                     "image_size": 36,
@@ -189,7 +189,7 @@
                   "name": "Category Chip",
                   "settings": {
                     "collection": "rare-collectible",
-                    "label": "",
+                    "label": "Rare",
                     "link": "",
                     "style": "image",
                     "image_size": 36,
@@ -203,7 +203,7 @@
                   "name": "Category Chip",
                   "settings": {
                     "collection": "seeds-cuttings",
-                    "label": "",
+                    "label": "Propagate",
                     "link": "",
                     "style": "image",
                     "image_size": 36,

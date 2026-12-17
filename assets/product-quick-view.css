@@ -143,3 +143,125 @@
     }
   }
 }
+
+/* Quick View botanical description */
+
+.quick-view__description {
+  min-width: 0;
+  color: inherit;
+  border-block: 1px solid
+    color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.quick-view__description-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 46px;
+  padding-block: 10px;
+  font-size: var(--text-sm, .875rem);
+  font-weight: 550;
+  letter-spacing: .01em;
+  color: inherit;
+  cursor: pointer;
+  list-style: none;
+  transition: opacity 180ms ease;
+}
+
+.quick-view__description-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.quick-view__description-toggle::marker {
+  content: "";
+}
+
+.quick-view__description-toggle svg {
+  flex-shrink: 0;
+  opacity: .65;
+  transition: transform 220ms ease;
+}
+
+.quick-view__description[open]
+.quick-view__description-toggle svg {
+  transform: rotate(180deg);
+}
+
+.quick-view__description-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.quick-view__description-content {
+  min-width: 0;
+  padding: 0 4px 16px 0;
+  font-size: var(--text-sm, .875rem);
+  line-height: 1.65;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.quick-view__description-content > :first-child {
+  margin-top: 0;
+}
+
+.quick-view__description-content > :last-child {
+  margin-bottom: 0;
+}
+
+.quick-view__description-content p {
+  margin-block: 0 10px;
+}
+
+.quick-view__description-content em {
+  font-size: .95em;
+  opacity: .8;
+}
+
+.quick-view__description-content :is(img, video, iframe) {
+  max-width: 100%;
+}
+
+.quick-view__description-content img {
+  height: auto;
+  border-radius: 10px;
+}
+
+.quick-view__description-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (hover: hover) {
+  .quick-view__description-toggle:hover {
+    opacity: .72;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quick-view__description[open]
+  .quick-view__description-content {
+    animation: quick-description-reveal 220ms ease-out;
+  }
+
+  @keyframes quick-description-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quick-view__description-toggle,
+  .quick-view__description-toggle svg {
+    transition: none;
+  }
+}

@@ -83,8 +83,9 @@
 
   function interactionActive() {
     return Boolean(
-      header?.contains(document.activeElement) ||
-      navigation?.contains(document.activeElement) ||
+      header?.querySelector(':focus-visible') ||
+      navigation?.querySelector(':focus-visible') ||
+      header?.querySelector('input:focus, textarea:focus') ||
       header?.querySelector('[aria-expanded="true"]') ||
       navigation?.querySelector('[data-category-panel][aria-expanded="true"]') ||
       document.querySelector('#category-mobile-drawer[open]')

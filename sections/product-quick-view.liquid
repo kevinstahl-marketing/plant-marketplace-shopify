@@ -92,6 +92,31 @@
         </script>
       {% endform %}
 
+      {% if product.description != blank %}
+        <details class="quick-view__description">
+          <summary class="quick-view__description-toggle">
+            <span>About this plant</span>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </summary>
+
+          <div class="quick-view__description-content rte">
+            {{ product.description }}
+          </div>
+        </details>
+      {% endif %}
+
       <div data-product-detail-region>
         <a
           class="quick-view__details"

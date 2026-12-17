@@ -58,7 +58,7 @@ if (!customElements.get('site-search')) {
       }, options);
 
       this.onDocumentPointer = event => {
-        if (!this.contains(event.target)) this.close();
+        if ((!this.results.hidden || this.controller || this.timer) && !this.contains(event.target)) this.close();
       };
 
       document.addEventListener('pointerdown', this.onDocumentPointer, options);
@@ -300,18 +300,25 @@ if (!customElements.get('site-search')) {
       const below = y + height - field.bottom - 16;
       const above = field.top - y - 16;
       const upwards = below < 160 && above > below;
-      const space = Math.min(440, height - 16, upwards ? above : below);
+      const space = Math.min(420, height - 16, upwards ? above : below);
       if (field.bottom < y || field.top > y + height) {
         this.close();
         return;
       }
-      panel.style.left = ((viewport?.offsetLeft ?? 0) + 12) + 'px';
-      panel.style.width = ((viewport?.width ?? window.innerWidth) - 24) + 'px';
+      const vw = viewport?.width ?? window.innerWidth;
+      const edge = viewport?.offsetLeft ?? 0;
+      const width = Math.max(0, Math.min(vw - 24, Math.max(320, field.width)));
+      const left = Math.max(edge + 12, Math.min(field.left, edge + vw - width - 12));
+      panel.style.left = left + 'px';
+      panel.style.width = width + 'px';
       panel.style.maxHeight = Math.max(0, space) + 'px';
       if (!panel.hasAttribute('popover')) {
         panel.setAttribute('popover', 'manual');
       }
-      if (!panel.matches(':popover-open')) panel.showPopover();
+      if (!panel.matches(':popover-open')) {
+        panel.showPopover();
+        panel.scrollTop = 0;
+      }
       panel.style.top = (upwards ? field.top - panel.offsetHeight - 8 : field.bottom + 8) + 'px';
     }
 
