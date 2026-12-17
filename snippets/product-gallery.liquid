@@ -9,6 +9,7 @@
 >
   {% if product.media.size > 0 %}
     <div class="product-gallery__stage">
+      {% render 'product-botanical-flourish' %}
       <div class="product-gallery__viewport" data-gallery-viewport>
         {% for media in product.media %}
           <div

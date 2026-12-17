@@ -1,0 +1,80 @@
+{
+  "Ficus carica": {
+    "source": "https://plants.ces.ncsu.edu/plants/ficus-carica/",
+    "light": "Full sun to partial shade.",
+    "watering": "Keep the soil evenly moist while the tree establishes. Mulch around the root zone to help retain moisture.",
+    "soil": "Figs prefer well-drained soil rich in organic matter, with a slightly acidic to neutral pH.",
+    "growth_habit": "Deciduous shrub or small tree"
+  },
+  "Ficus lyrata": {
+    "source": "https://plants.ces.ncsu.edu/plants/ficus-lyrata/",
+    "light": "Bright, indirect light. Protect the leaves from harsh afternoon sun.",
+    "watering": "Keep the soil lightly moist without letting the roots sit in water. Overwatering can damage the plant.",
+    "soil": "Use a slightly acidic, well-draining potting mix that retains some moisture.",
+    "humidity": "Moderate humidity.",
+    "growth_habit": "Upright evergreen tree"
+  },
+  "Monstera deliciosa": {
+    "source": "https://plants.ces.ncsu.edu/plants/monstera-deliciosa/",
+    "light": "Bright, indirect light. Variegated varieties generally need more light than green varieties.",
+    "watering": "Water thoroughly, then let the upper quarter to third of the potting mix dry before watering again.",
+    "soil": "Choose a potting mix that holds some moisture while allowing excess water to drain freely.",
+    "humidity": "Prefers high humidity.",
+    "temperature": "60–85°F.",
+    "propagation": "Take a stem cutting that includes a node. A leaf without a node cannot produce a new vine.",
+    "growth_habit": "Climbing evergreen vine"
+  },
+  "Cymbopogon citratus": {
+    "source": "https://plants.ces.ncsu.edu/plants/cymbopogon-citratus/",
+    "light": "Full sun, ideally six or more hours of direct sunlight each day.",
+    "watering": "Keep the soil moist during active growth. Check container plants regularly during hot weather.",
+    "soil": "Use well-draining soil that retains some moisture.",
+    "propagation": "Divide an established clump into smaller sections, keeping roots attached to each division.",
+    "growth_habit": "Clumping perennial grass"
+  },
+  "Salvia rosmarinus": {
+    "source": "https://plants.ces.ncsu.edu/plants/salvia-rosmarinus/",
+    "light": "Full sun.",
+    "watering": "Let the soil dry between waterings. Rosemary is much more likely to struggle with wet roots than with a little dryness.",
+    "soil": "Excellent drainage is important. Avoid heavy soil that stays wet after rain.",
+    "growth_habit": "Woody evergreen shrub"
+  },
+  "Acalypha wilkesiana": {
+    "source": "https://plants.ces.ncsu.edu/plants/acalypha-wilkesiana/",
+    "light": "Full sun brings out the strongest leaf color. Light shade is also suitable.",
+    "watering": "Keep the soil consistently moist. The plant may drop leaves if allowed to dry out too much.",
+    "soil": "Use well-draining soil that retains moisture.",
+    "growth_habit": "Tropical foliage shrub"
+  },
+  "Trachelospermum jasminoides": {
+    "source": "https://plants.ces.ncsu.edu/plants/trachelospermum-jasminoides/",
+    "light": "Choose a sunny, sheltered spot for the best flowering.",
+    "watering": "Keep the soil moderately moist, allowing excess water to drain away.",
+    "soil": "Plant in fertile, well-drained soil.",
+    "propagation": "Take stem cuttings from a healthy plant.",
+    "growth_habit": "Twining evergreen vine"
+  },
+  "Liriope muscari": {
+    "source": "https://plants.ces.ncsu.edu/plants/liriope-muscari/",
+    "light": "Full sun to partial shade. It tolerates deeper shade, although growth may be slower.",
+    "watering": "Keep the soil moderately moist while establishing. Mature plants tolerate periods of drought.",
+    "soil": "Prefers well-drained, acidic to neutral soil.",
+    "propagation": "Lift an established clump and divide it into smaller rooted sections.",
+    "growth_habit": "Clumping, grass-like perennial"
+  },
+  "Rhapis excelsa": {
+    "source": "https://plants.ces.ncsu.edu/plants/rhapis-excelsa/",
+    "light": "Indirect light indoors. Lady palms also tolerate considerable shade.",
+    "watering": "Water regularly during active growth and reduce watering during winter.",
+    "soil": "Use a well-draining potting mix.",
+    "humidity": "Tolerates relatively low indoor humidity.",
+    "growth_habit": "Clustering fan palm"
+  },
+  "Codiaeum variegatum": {
+    "source": "https://plants.ces.ncsu.edu/plants/codiaeum-variegatum/",
+    "light": "Full sun to partial shade.",
+    "watering": "Water generously during spring and summer, allowing excess water to drain. Reduce watering in winter.",
+    "soil": "Use soil rich in organic matter with good drainage.",
+    "growth_habit": "Tropical evergreen shrub"
+  }
+}

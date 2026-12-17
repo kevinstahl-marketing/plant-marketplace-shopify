@@ -1,0 +1,32 @@
+{
+  "Aloe vera": {
+    "source": "https://plants.ces.ncsu.edu/plants/aloe-vera/",
+    "light": "Full sun to partial shade.",
+    "watering": "Let the soil dry completely before watering again. Too much moisture around the roots can cause rot.",
+    "soil": "Use a fast-draining cactus or succulent mix. Choose a container with drainage holes.",
+    "growth_habit": "Rosette-forming succulent"
+  },
+  "Epipremnum aureum": {
+    "source": "https://plants.ces.ncsu.edu/plants/epipremnum-aureum/",
+    "light": "Bright, indirect light. Tolerates lower light, though variegated leaves may lose some of their color.",
+    "watering": "Allow the potting mix to dry between waterings. Avoid leaving the roots in standing water.",
+    "soil": "A well-draining indoor potting mix works well.",
+    "propagation": "Take a stem cutting that includes a node. Place the node in water and allow roots to develop.",
+    "growth_habit": "Climbing or trailing evergreen vine"
+  },
+  "Ficus elastica": {
+    "source": "https://plants.ces.ncsu.edu/plants/ficus-elastica/",
+    "light": "Bright, indirect light or partial shade.",
+    "watering": "Allow the soil to dry between waterings. Persistent moisture can cause leaf drop.",
+    "soil": "Use a well-draining, soil-based potting mix.",
+    "temperature": "Keep above 55°F and protect from cold drafts.",
+    "growth_habit": "Evergreen tree"
+  },
+  "Gardenia jasminoides": {
+    "source": "https://plants.ces.ncsu.edu/plants/gardenia-jasminoides/",
+    "light": "Bright, indirect sunlight or partial shade.",
+    "soil": "Plant in rich, acidic soil that drains well.",
+    "propagation": "Gardenias can be propagated from stem cuttings, by layering or through grafting.",
+    "growth_habit": "Evergreen flowering shrub"
+  }
+}

@@ -1,0 +1,47 @@
+{% if shop.shipping_policy != blank or shop.refund_policy != blank %}
+  <div class="rr-shopping-information">
+
+    {% if shop.shipping_policy != blank %}
+      <a href="{{ shop.shipping_policy.url }}">
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 5h12v12H8M3 5v12h1"/>
+          <path d="M15 9h4l3 4v4h-2M15 17h1"/>
+          <circle cx="6" cy="17" r="2"/>
+          <circle cx="18" cy="17" r="2"/>
+        </svg>
+        Shipping information
+      </a>
+    {% endif %}
+
+    {% if shop.refund_policy != blank %}
+      <a href="{{ shop.refund_policy.url }}">
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 10a8 8 0 1 1 2 8"/>
+          <path d="M4 4v6h6"/>
+        </svg>
+        Returns &amp; refunds
+      </a>
+    {% endif %}
+
+  </div>
+{% endif %}

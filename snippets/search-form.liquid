@@ -9,7 +9,7 @@
     glass: none | default | clear | mist | cloudlight | canopy | shelter
 {% endcomment %}
 
-{{ 'search.css' | asset_url | stylesheet_tag }}
+
 <script src="{{ 'search.js' | asset_url }}" defer></script>
 
 {% liquid
@@ -52,7 +52,7 @@
     </label>
 
     <div class="site-search__field{% if glass != blank and glass != 'none' %} glass-surface glass-surface--{{ glass | escape }}{% endif %}">
-      <svg
+      <svg height="20" width="20"
         class="site-search__icon"
         viewBox="0 0 24 24"
         fill="none"

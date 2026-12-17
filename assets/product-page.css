@@ -599,3 +599,490 @@
 .product-page__blocks .product-disclosure__content em {
   font-weight: 400;
 }
+
+/* Rare and Rooted product refinement */
+
+.product-page .product-page__title {
+  font-size: clamp(1.85rem, 3vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  margin-block: 0;
+}
+
+.product-page__scientific-name {
+  margin: -8px 0 0;
+  font-size: .94rem;
+  line-height: 1.5;
+  letter-spacing: .015em;
+  color: var(--color-text-muted);
+}
+
+.product-page .product-page__description-block {
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid
+    color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.product-page .product-page__description-heading {
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  margin: 0 0 12px;
+}
+
+.product-page .product-page__description {
+  font-size: .96rem;
+  line-height: 1.75;
+  max-width: 62ch;
+  overflow-wrap: anywhere;
+}
+
+.product-page .product-page__description p {
+  margin-block: 0 14px;
+}
+
+.product-page .product-page__description img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.product-page .product-purchase__submit {
+  min-height: 52px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+.product-page .product-disclosure__summary {
+  font-size: .92rem;
+  font-weight: 550;
+  min-height: 48px;
+}
+
+.product-page .product-grower__profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.product-page .product-grower__logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.product-page .product-grower__name {
+  font-size: .92rem;
+  font-weight: 550;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.product-page .product-grower__location {
+  font-size: .8rem;
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
+}
+
+.product-page .product-grower .showcase-heading__link {
+  font-size: .8rem;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+.product-page .product-disclosure:has(.product-grower)
+.product-disclosure__summary {
+  color: var(--color-text-muted);
+  font-size: .84rem;
+  font-weight: 500;
+}
+
+/* Floating purchase control */
+
+.product-floating-buy {
+  position: fixed;
+  z-index: 30;
+  inset-inline-end: clamp(16px, 3vw, 36px);
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 12px 21px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / .2);
+  background: #285943;
+  color: #FAFAF6;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 600;
+  letter-spacing: .005em;
+  cursor: pointer;
+  box-shadow:
+    0 8px 28px rgb(28 41 33 / .18),
+    0 2px 6px rgb(28 41 33 / .08);
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.product-floating-buy[hidden],
+body:has(dialog[open]) .product-floating-buy,
+body:has(.site-search__input[aria-expanded="true"])
+.product-floating-buy {
+  display: none;
+}
+
+.product-floating-buy svg {
+  flex: none;
+}
+
+.product-floating-buy:focus-visible {
+  outline: 3px solid #B8D69A;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .product-floating-buy:hover {
+    background: #1C2921;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgb(28 41 33 / .24);
+  }
+}
+
+@media (max-width: 749px) {
+  .product-floating-buy {
+    inset-inline-end: 14px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    min-height: 46px;
+    padding: 11px 17px;
+    font-size: .83rem;
+  }
+
+  .product-page .product-page__title {
+    font-size: clamp(1.75rem, 7vw, 2.2rem);
+  }
+
+  .product-page .product-page__description {
+    font-size: .94rem;
+    line-height: 1.7;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-floating-buy:not([hidden]) {
+    animation: rr-floating-enter 220ms ease-out;
+  }
+
+  @keyframes rr-floating-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-floating-buy {
+    transition: none;
+  }
+}
+
+/* Botanical gallery artwork */
+
+.product-page .product-gallery__stage {
+  position: relative;
+}
+
+.product-page .rr-botanical-flourish {
+  position: absolute;
+  inset-inline-start: -14px;
+  bottom: -10px;
+  width: clamp(72px, 19%, 142px);
+  height: auto;
+  color: #527b51;
+  opacity: .79;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+  overflow: visible;
+  filter: drop-shadow(0 1px 2px rgb(250 250 246 / .65));
+}
+
+.rr-vine-leaf {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  stroke-width: 1.15;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rr-vine-stem {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: rr-vine-grow 1.6s
+      cubic-bezier(.22, .61, .36, 1) forwards;
+  }
+
+  .rr-vine-branch {
+    animation-delay: .45s;
+  }
+
+  .rr-vine-leaf {
+    animation: rr-leaf-unfold .72s
+      cubic-bezier(.2, .75, .35, 1)
+      var(--leaf-delay) both;
+  }
+}
+
+@keyframes rr-vine-grow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes rr-leaf-unfold {
+  from {
+    opacity: 0;
+    transform: scale(.15) rotate(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@media (max-width: 749px) {
+  .product-page .rr-botanical-flourish {
+    width: 76px;
+    inset-inline-start: -6px;
+    bottom: -6px;
+    opacity: .7;
+  }
+}
+
+/* Product shopping information */
+
+.rr-shopping-information {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 20px;
+  margin-top: -8px;
+}
+
+.rr-shopping-information a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  color: var(--color-text-muted);
+  font-size: .78rem;
+  font-weight: 450;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.rr-shopping-information a:hover {
+  color: var(--color-foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rr-shopping-information svg {
+  flex: none;
+  opacity: .8;
+}
+
+/* Refined product information hierarchy */
+
+.product-page .product-disclosure {
+  border-radius: 0;
+  box-shadow: none;
+  min-width: 0;
+}
+
+.product-page .product-disclosure__summary {
+  min-height: 50px;
+  font-size: .94rem;
+  font-weight: 550;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  transition: color 180ms ease;
+}
+
+.product-page .product-disclosure__content {
+  font-size: .93rem;
+  line-height: 1.7;
+  padding-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+
+.product-page .product-disclosure__content
+.product-page__description-block {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.product-page .product-disclosure__content
+.product-page__description {
+  max-width: 60ch;
+}
+
+.product-page .product-disclosure__content
+.product-page__description > :first-child {
+  margin-top: 0;
+}
+
+.product-page .product-disclosure__content
+.product-page__description > :last-child {
+  margin-bottom: 0;
+}
+
+.product-page .species-care__item {
+  padding-block: 10px;
+}
+
+.product-page .species-care__title {
+  font-size: .85rem;
+  font-weight: 600;
+  margin: 0 0 5px;
+}
+
+.product-page .species-care__content {
+  font-size: .9rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.product-page .species-care__content p {
+  margin: 0;
+}
+
+.product-page .product-grower {
+  font-size: .86rem;
+}
+
+.product-page .product-grower__profile {
+  padding-block: 6px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-page details[open] >
+  .product-disclosure__content {
+    animation: rr-information-open 220ms ease-out;
+  }
+
+  @keyframes rr-information-open {
+    from {
+      opacity: 0;
+      transform: translateY(-3px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Immersive botanical gallery */
+
+.product-page .product-page__media,
+.product-page .product-page__gallery-frame,
+.product-page .product-gallery,
+.product-page .product-gallery__stage,
+.product-page .product-gallery__viewport {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.product-page .product-page__gallery-frame {
+  max-width: none;
+}
+
+.product-page .product-gallery__slide {
+  width: 100%;
+  min-width: 100%;
+  max-height: none;
+  max-width: 100%;
+  flex: 0 0 100%;
+}
+
+.product-page .product-gallery__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.product-page .product-gallery__viewport {
+  background: var(--color-background);
+}
+
+@media (min-width: 990px) {
+  .product-page .product-gallery__slide {
+    aspect-ratio: 1 / 1;
+  }
+
+  .product-page .product-gallery__viewport {
+    border-radius: 16px;
+  }
+}
+
+@media (min-width: 750px) and (max-width: 989px) {
+  .product-page .product-gallery__slide {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (max-width: 749px) {
+  .product-page {
+    padding-top: 0;
+  }
+
+  .product-page .product-page__layout {
+    row-gap: 22px;
+  }
+
+  .product-page .product-page__gallery-frame {
+    width: 100vw;
+    max-width: none;
+    margin-inline: calc(50% - 50vw);
+  }
+
+  .product-page .product-gallery__slide {
+    aspect-ratio: 1 / 1;
+    max-height: none;
+  }
+
+  .product-page .product-gallery__viewport {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .product-page .product-gallery__thumbnails {
+    padding-inline: var(--layout-inset, 16px);
+  }
+
+  .product-page .rr-botanical-flourish {
+    inset-inline-start: 8px;
+    bottom: 6px;
+    width: 82px;
+  }
+
+  .product-page .product-gallery__dots {
+    margin-inline: auto;
+  }
+}

@@ -114,3 +114,150 @@
     });
   });
 })();
+
+/* Rare and Rooted floating purchase */
+
+(() => {
+  if (window.__rrFloatingPurchase) return;
+  window.__rrFloatingPurchase = true;
+
+  const instances = new WeakMap();
+
+  function initialize(root) {
+    if (instances.has(root)) return;
+
+    const floating = root.querySelector('[data-floating-buy]');
+    if (!floating) return;
+
+    const lifecycle = new AbortController();
+    const { signal } = lifecycle;
+
+    let frame = 0;
+
+    const primary = () => root.querySelector('[data-product-add]');
+
+    function eligible(button) {
+      const variant = root.querySelector('[data-product-variant-id]');
+
+      return Boolean(
+        button &&
+        button.isConnected &&
+        button.getClientRects().length &&
+        !button.matches(':disabled') &&
+        button.getAttribute('aria-disabled') !== 'true' &&
+        button.getAttribute('aria-busy') !== 'true' &&
+        variant &&
+        variant.value &&
+        !variant.disabled
+      );
+    }
+
+    function update() {
+      frame = 0;
+
+      const button = primary();
+
+      if (!eligible(button)) {
+        floating.hidden = true;
+        return;
+      }
+
+      const rect = button.getBoundingClientRect();
+
+      const sticky = parseFloat(
+        getComputedStyle(document.documentElement)
+          .getPropertyValue('--marketplace-visible-sticky-height')
+      ) || 0;
+
+      const passed = rect.bottom < sticky - 8;
+
+      const footer = document.querySelector('footer');
+      const atFooter = footer &&
+        footer.getBoundingClientRect().top < window.innerHeight;
+
+      floating.hidden = !passed || Boolean(atFooter);
+    }
+
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    floating.addEventListener('click', () => {
+      const button = primary();
+
+      if (!eligible(button)) {
+        schedule();
+        return;
+      }
+
+      button.click();
+      schedule();
+    }, { signal });
+
+    window.addEventListener('scroll', schedule, {
+      passive: true, signal
+    });
+
+    window.addEventListener('resize', schedule, {
+      passive: true, signal
+    });
+
+    root.addEventListener('change', schedule, { signal });
+
+    document.addEventListener(
+      'marketplace:sticky-measured',
+      schedule,
+      { signal }
+    );
+
+    const observer = new MutationObserver(schedule);
+
+    observer.observe(root, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: [
+        'disabled',
+        'aria-disabled',
+        'aria-busy',
+        'value'
+      ]
+    });
+
+    const resize = new ResizeObserver(schedule);
+    resize.observe(root);
+
+    instances.set(root, () => {
+      lifecycle.abort();
+      observer.disconnect();
+      resize.disconnect();
+      cancelAnimationFrame(frame);
+      instances.delete(root);
+    });
+
+    schedule();
+  }
+
+  function initializeAll(scope = document) {
+    scope.querySelectorAll('[data-product-page]')
+      .forEach(initialize);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener(
+      'DOMContentLoaded',
+      () => initializeAll()
+    );
+  } else {
+    initializeAll();
+  }
+
+  document.addEventListener('shopify:section:load', event => {
+    initializeAll(event.target);
+  });
+
+  document.addEventListener('shopify:section:unload', event => {
+    event.target.querySelectorAll('[data-product-page]')
+      .forEach(root => instances.get(root)?.());
+  });
+})();
