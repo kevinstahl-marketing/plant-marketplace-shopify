@@ -13,7 +13,7 @@
       "type": "collections",
       "settings": {
         "heading": "Explore the greenhouse.",
-        "eyebrow": "FIND YOUR KIND OF GREEN",
+        "eyebrow": "THE COLLECTIONS",
         "directory_collections": [
           "new-arrivals",
           "tropical-plants",
@@ -39,7 +39,17 @@
           "seeds"
         ],
         "grid_gap": 15,
-        "columns": "4"
+        "columns": "4",
+        "heading_alignment": "left",
+        "tablet_columns": "3",
+        "mobile_columns": "2",
+        "card_appearance": "glass",
+        "glass": true,
+        "glass_material": "mist",
+        "image_ratio": "1.3333",
+        "card_radius": 18,
+        "show_count": true,
+        "show_description": false
       }
     }
   },

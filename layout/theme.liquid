@@ -13,6 +13,7 @@
     {{ 'global.css' | asset_url | stylesheet_tag }}
     {{ 'editorial.css' | asset_url | stylesheet_tag }}
     {{ 'grid.css' | asset_url | stylesheet_tag }}
+    {{ 'discovery-grid.css' | asset_url | stylesheet_tag }}
     {{ 'block-layout.css' | asset_url | stylesheet_tag }}
     {{ 'greenhouse.css' | asset_url | stylesheet_tag }}
     {{ 'glass.css' | asset_url | stylesheet_tag }}
@@ -58,10 +59,12 @@
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer></script>
     {% endif %}
     {% render 'botanical-atmosphere' %}
-</head>
+  <script src="{{ 'discovery-grid.js' | asset_url }}" defer></script>
+  </head>
 
   <body
     class="color-scheme-1"
+    data-page-type="{{ request.page_type }}"
     data-atmosphere="{{ settings.greenhouse_atmosphere | default: 'day' }}"
     data-glass="{{ settings.greenhouse_glass | default: 'mist' }}"
     data-reveal-enabled="{{ settings.reveal_enabled }}"

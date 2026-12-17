@@ -1,5 +1,9 @@
 <div class="layout-grid" data-reveal-children="inherit">
           {% for collection in source_collections %}
+            {% if collection.all_products_count == 0 %}
+              {% continue %}
+            {% endif %}
+
 
             {% liquid
               assign card_subtitle = blank

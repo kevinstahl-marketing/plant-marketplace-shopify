@@ -105,9 +105,9 @@
                 "link": "shopify://collections",
                 "style": "outline",
                 "block_width": "fit-content",
-                "block_position": "center",
+                "block_position": "flex-start",
                 "mobile_block_width": "fit-content",
-                "mobile_block_position": "auto"
+                "mobile_block_position": "flex-start"
               },
               "blocks": {}
             },
