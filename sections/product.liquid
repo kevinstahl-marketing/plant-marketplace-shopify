@@ -19,7 +19,7 @@
 %}
 
 <section
-  class="product-page color-{{ section.settings.color_scheme }} product-page--gallery-{{ section.settings.gallery_position }} product-page--mobile-{{ section.settings.mobile_order }}"
+  class="product-page full-width color-{{ section.settings.color_scheme }} product-page--gallery-{{ section.settings.gallery_position }} product-page--mobile-{{ section.settings.mobile_order }}"
   style="
     --product-page-gap: {{ section.settings.column_gap }}px;
     --product-info-max-width: {{ section.settings.info_max_width }}px;
@@ -101,6 +101,13 @@
               {% if rr_scientific != blank %}
                 <p class="product-page__scientific-name">
                   <em>{{ rr_scientific | escape }}</em>
+                </p>
+              {% endif %}
+
+
+              {% if product.metafields.custom.display_subtitle.value != blank %}
+                <p class="rr-product-subtitle">
+                  {{ product.metafields.custom.display_subtitle.value | escape }}
                 </p>
               {% endif %}
 
