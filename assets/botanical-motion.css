@@ -1,0 +1,123 @@
+
+/* Rare and Rooted
+   Procedural botanical illustrations */
+
+.rr-motion-relative {
+  position: relative;
+}
+
+.rr-motion-art {
+  position: absolute;
+  display: block;
+  width: min(var(--rr-size, 90px), 38%);
+  height: auto;
+  max-height: 70%;
+  color: var(--rr-ink, #dce9c8);
+  opacity: .82;
+  pointer-events: none;
+  user-select: none;
+  overflow: visible;
+  z-index: 1;
+  filter: drop-shadow(0 1px 2px rgb(15 44 26 / .38));
+}
+
+.rr-motion-art[data-corner="bottom-left"] {
+  left: 3px;
+  bottom: 3px;
+}
+
+.rr-motion-art[data-corner="bottom-right"] {
+  right: 3px;
+  bottom: 3px;
+  transform: scaleX(-1);
+}
+
+.rr-motion-art[data-corner="top-left"] {
+  left: 3px;
+  top: 3px;
+  transform: scaleY(-1);
+}
+
+.rr-motion-art[data-corner="top-right"] {
+  right: 3px;
+  top: 3px;
+  transform: scale(-1);
+}
+
+.rr-motion-unfold {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+.product-card__media .rr-motion-art {
+  opacity: .72;
+}
+
+.article-card__media .rr-motion-art {
+  opacity: .8;
+}
+
+.collection-banner__media .rr-motion-art,
+.article-featured-image .rr-motion-art {
+  opacity: .88;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rr-motion-stem {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .rr-motion-visible .rr-motion-stem {
+    animation: rr-stem-emerge 1.65s
+      cubic-bezier(.22, .61, .36, 1)
+      var(--rr-delay, 0s) forwards;
+  }
+
+  .rr-motion-unfold {
+    opacity: 0;
+  }
+
+  .rr-motion-visible .rr-motion-unfold {
+    animation: rr-natural-unfold .78s
+      cubic-bezier(.2, .75, .35, 1)
+      var(--rr-delay, 0s) both;
+  }
+
+  @keyframes rr-stem-emerge {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes rr-natural-unfold {
+    0% {
+      opacity: 0;
+      transform: scale(.04) rotate(-15deg);
+    }
+    65% {
+      opacity: 1;
+      transform: scale(1.04) rotate(2deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+  }
+}
+
+@media (max-width: 749px) {
+  .product-card__media .rr-motion-art {
+    max-width: 31%;
+  }
+
+  .collection-banner__media .rr-motion-art {
+    max-width: 32%;
+  }
+}
+
+@media print {
+  .rr-motion-art {
+    display: none;
+  }
+}

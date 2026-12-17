@@ -61,6 +61,8 @@
     {% endif %}
     {% render 'botanical-atmosphere' %}
   <script src="{{ 'discovery-grid.js' | asset_url }}" defer></script>
+      {{ 'botanical-motion.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'botanical-motion.js' | asset_url }}" defer></script>
   </head>
 
   <body
