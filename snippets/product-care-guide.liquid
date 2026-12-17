@@ -1,0 +1,90 @@
+{% doc %}
+  Illustrated product care guide using species and cultivar data.
+
+  @param {product} product - Current Shopify product
+{% enddoc %}
+
+{% liquid
+  assign species = product.metafields.botanical.species.value
+  assign cultivar = product.metafields.botanical.cultivar.value
+
+  if cultivar != blank
+    assign parent_species = cultivar.species.value
+
+    if species == blank
+      assign species = parent_species
+    elsif parent_species != blank
+      if species.system.id != parent_species.system.id
+        assign cultivar = blank
+      endif
+    endif
+  endif
+
+  assign fields = 'light,watering,soil,temperature,humidity,hardiness_zones,propagation,difficulty' | split: ','
+%}
+
+{% capture care_content %}
+  {% for key in fields %}
+
+    {% liquid
+      assign care_field = species[key]
+
+      if cultivar[key].value != blank
+        assign care_field = cultivar[key]
+      endif
+
+      case key
+        when 'light'
+          assign label = 'Sunlight'
+        when 'watering'
+          assign label = 'Water'
+        when 'soil'
+          assign label = 'Soil'
+        when 'temperature'
+          assign label = 'Temperature'
+        when 'humidity'
+          assign label = 'Humidity'
+        when 'hardiness_zones'
+          assign label = 'Growing zones'
+        when 'propagation'
+          assign label = 'Propagation'
+        when 'difficulty'
+          assign label = 'Care level'
+      endcase
+    %}
+
+    {% if care_field.value != blank %}
+      <div
+        class="rr-care-item"
+        style="--rr-care-index: {{ forloop.index0 }};"
+      >
+        <div class="rr-care-symbol">
+          {% render 'botanical-care-icon', kind: key %}
+        </div>
+
+        <div class="rr-care-copy">
+          <dt class="rr-care-label">
+            {{ label | escape }}
+          </dt>
+
+          <dd class="rr-care-value rte">
+            {% if care_field.type == 'rich_text_field' %}
+              {{ care_field | metafield_tag }}
+            {% else %}
+              <p>{{ care_field.value | escape }}</p>
+            {% endif %}
+          </dd>
+        </div>
+      </div>
+    {% endif %}
+
+  {% endfor %}
+{% endcapture %}
+
+{% assign care_content = care_content | strip %}
+
+{% if care_content != blank %}
+  <dl class="rr-care-guide">
+    {{ care_content }}
+  </dl>
+{% endif %}

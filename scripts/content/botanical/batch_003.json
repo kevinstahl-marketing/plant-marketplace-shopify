@@ -1,0 +1,50 @@
+{
+  "Mangifera indica": {
+    "source": "https://edis.ifas.ufl.edu/publication/ST404/pdf",
+    "light": "Full sun. Choose an open spot where nearby trees and buildings won't shade the canopy.",
+    "soil": "Plant in fertile soil that drains freely after rain.",
+    "propagation": "Named mango varieties are commonly propagated by grafting or budding onto seedling rootstocks.",
+    "growth_habit": "Evergreen tropical fruit tree",
+    "family": "Anacardiaceae"
+  },
+  "Persea americana": {
+    "source": "https://edis.ifas.ufl.edu/publication/ST435/pdf",
+    "light": "Full sun to light shade.",
+    "watering": "Water regularly while the tree establishes. Allow excess water to drain away from the root zone.",
+    "soil": "Good drainage is especially important for avocado trees. Avoid areas where water collects after rain.",
+    "propagation": "Avocados can be grown from seed or grafted. Grafting preserves the characteristics of a named variety.",
+    "growth_habit": "Evergreen fruit tree",
+    "family": "Lauraceae"
+  },
+  "Manilkara zapota": {
+    "source": "https://edis.ifas.ufl.edu/publication/MG057/pdf",
+    "light": "Full sun for the strongest growth and fruit production.",
+    "watering": "Water young trees while they establish. Mature trees generally need less supplemental water except during extended dry periods.",
+    "soil": "Sapodilla tolerates a range of soil types but performs best with good drainage.",
+    "growth_habit": "Evergreen tropical fruit tree",
+    "family": "Sapotaceae"
+  },
+  "Litchi chinensis": {
+    "source": "https://edis.ifas.ufl.edu/publication/ST364/pdf",
+    "light": "Full sun in a location sheltered from strong winds.",
+    "watering": "Water regularly, especially while the tree establishes.",
+    "soil": "Deep, fertile soil with good drainage is ideal.",
+    "propagation": "Air layering is a common way to reproduce named lychee varieties.",
+    "growth_habit": "Evergreen fruit tree with a spreading canopy",
+    "family": "Sapindaceae"
+  },
+  "Carica papaya": {
+    "source": "https://edis.ifas.ufl.edu/publication/MG054/pdf",
+    "light": "Choose a sunny, open location for vigorous growth and fruit production.",
+    "soil": "Use well-draining soil and avoid low spots where water remains after heavy rain.",
+    "growth_habit": "Large, upright tropical herb with a single main stem",
+    "family": "Caricaceae"
+  },
+  "Annona squamosa": {
+    "source": "https://edis.ifas.ufl.edu/publication/MG330/pdf",
+    "light": "Full sun, with enough room for the branches to spread.",
+    "soil": "Sugar apple grows in a variety of soils as long as excess water can drain away.",
+    "growth_habit": "Small tropical fruit tree",
+    "family": "Annonaceae"
+  }
+}

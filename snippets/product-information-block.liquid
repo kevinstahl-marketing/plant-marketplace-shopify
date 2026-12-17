@@ -38,9 +38,7 @@
                   {% assign disclosure_heading = 'botanical.care_heading' | t %}
                 {% endif %}
                 {% capture disclosure_body %}
-                  {% render 'species-care',
-                block: block,
-                product: product, hide_heading: true %}
+                  {% render 'product-care-guide', product: product %}
                 {% endcapture %}
                 {% render 'product-disclosure',
                   heading: disclosure_heading,
