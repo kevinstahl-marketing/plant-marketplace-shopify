@@ -11,7 +11,43 @@
   "sections": {
     "main": {
       "type": "article",
-      "settings": {}
+      "settings": {
+        "block_gap": 24
+      },
+      "blocks": {
+        "title": {
+          "type": "_article-title",
+          "settings": {}
+        },
+        "metadata": {
+          "type": "_article-metadata",
+          "settings": {}
+        },
+        "image": {
+          "type": "_article-image",
+          "settings": {}
+        },
+        "content": {
+          "type": "_article-content",
+          "settings": {}
+        },
+        "tags": {
+          "type": "_article-tags",
+          "settings": {}
+        },
+        "navigation": {
+          "type": "_article-navigation",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "metadata",
+        "image",
+        "content",
+        "tags",
+        "navigation"
+      ]
     }
   },
   "order": [

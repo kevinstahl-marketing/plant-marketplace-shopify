@@ -659,3 +659,45 @@ details.product-disclosure {
   height: 17px;
   flex-shrink: 0;
 }
+
+
+/* Growing Journal reading */
+
+.article-reading .article-body {
+  width: min(100%, 72ch);
+  margin-inline: auto;
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.article-reading .article-body :is(h2, h3) {
+  margin-block: 1.8em .65em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.article-reading .article-body p {
+  margin-block: 1em;
+}
+
+.article-reading .article-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.article-reading .article-body a {
+  text-underline-offset: .2em;
+}
+
+.article-reading .article-body small {
+  font-size: .8rem;
+  opacity: .8;
+}
+
+.article-reading .article-featured-image {
+  overflow: hidden;
+  border-radius: 18px;
+}

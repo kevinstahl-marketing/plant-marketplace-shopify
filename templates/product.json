@@ -83,22 +83,22 @@
       "block_order": [
         "vendor",
         "title",
-        "quantity",
+        "price",
+        "inventory",
         "variants",
+        "quantity",
+        "buy",
         "description",
         "product_grower_crXABH",
         "species_care_zxxAeY",
-        "species_facts_yrLg3V",
-        "price",
-        "inventory",
-        "buy"
+        "species_facts_yrLg3V"
       ],
       "settings": {
         "gallery_position": "left",
         "gallery_width": 50,
         "info_max_width": 560,
         "column_gap": 48,
-        "block_gap": 18,
+        "block_gap": 16,
         "editorial_top_gap": 32,
         "editorial_gap": 20,
         "sticky_info": true,

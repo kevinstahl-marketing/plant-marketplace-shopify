@@ -555,3 +555,47 @@
     border-color: currentColor;
   }
 }
+
+
+/* Plant purchase layout */
+
+.product-page__title {
+  font-size: clamp(1.8rem, 2.8vw, 3rem);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.product-page__blocks .product-purchase__price {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.25rem;
+}
+
+.product-page__blocks .product-purchase__vendor {
+  letter-spacing: .14em;
+  font-size: .72rem;
+}
+
+.product-page__blocks .product-disclosure__content {
+  line-height: 1.65;
+  max-width: 64ch;
+}
+
+.product-page__blocks .product-disclosure__summary {
+  min-height: 48px;
+}
+
+.product-page__gallery-frame .product-gallery__viewport {
+  box-shadow: 0 8px 26px rgb(28 41 33 / .09);
+}
+
+.product-page__blocks .product-detail-icon {
+  flex-shrink: 0;
+}
+
+.product-page__blocks .product-disclosure__content p {
+  margin-block: .7em;
+}
+
+.product-page__blocks .product-disclosure__content em {
+  font-weight: 400;
+}

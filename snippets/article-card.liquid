@@ -56,7 +56,7 @@
     href="{{ article.url }}"
   >
 
-    {% if show_image %}
+    {% if show_image and article.image != blank %}
       <div class="article-card__media">
 
         {% if article.image != blank %}

@@ -45,11 +45,17 @@
         "mobile_columns": "2",
         "card_appearance": "glass",
         "glass": true,
-        "glass_material": "mist",
-        "image_ratio": "1.3333",
-        "card_radius": 18,
+        "glass_material": "clear",
+        "image_ratio": "0.8",
+        "card_radius": 16,
         "show_count": true,
-        "show_description": false
+        "show_description": false,
+        "inherit_photo_settings": false,
+        "overlay_darkness": 35,
+        "overlay_alignment": "left",
+        "card_vignette": "none",
+        "image_zoom": true,
+        "color_scheme": "scheme-3"
       }
     }
   },

@@ -11,7 +11,11 @@
   "sections": {
     "main": {
       "type": "cart",
-      "settings": {},
+      "settings": {
+        "summary_glass": true,
+        "summary_material": "clear",
+        "sticky_summary": true
+      },
       "blocks": {
         "heading": {
           "type": "heading",

@@ -12,7 +12,7 @@
 {% endcomment %}
 
 {% if has_filters or enable_sorting %}
-  <aside class="storefront-listing__filters">
+  <aside class="storefront-listing__filters{% if has_filters %} glass-surface glass-surface--clear{% endif %}">
     {% capture facets_content %}
       {% render 'facets',
         results: results,

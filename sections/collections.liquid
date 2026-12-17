@@ -23,7 +23,7 @@
 %}
 
 <section
-  class="greenhouse-directory editorial-section full-width color-{{ section.settings.color_scheme }}"
+  class="greenhouse-directory editorial-section featured-collections--hover-{% if section.settings.image_zoom %}zoom{% else %}lift{% endif %} full-width color-{{ section.settings.color_scheme }}"
   style="
     --editorial-padding-top: {{ section.settings.padding_top }}px;
     --editorial-padding-bottom: {{ section.settings.padding_bottom }}px;
@@ -31,6 +31,10 @@
     --grid-tablet-columns: {{ section.settings.tablet_columns }};
     --grid-mobile-columns: {{ section.settings.mobile_columns }};
     --grid-gap: {{ section.settings.grid_gap }}px;
+    --featured-overlay-alignment: {{ section.settings.overlay_alignment }};
+    {% unless section.settings.inherit_photo_settings %}
+      --featured-vignette-strength: {% case section.settings.card_vignette %}{% when 'none' %}0{% when 'dramatic' %}0.65{% else %}0.35{% endcase %};
+    {% endunless %}
     --featured-image-ratio: {{ section.settings.image_ratio }};
     --featured-card-radius: {{ section.settings.card_radius }}px;
     {% unless section.settings.inherit_photo_settings %}
@@ -394,6 +398,54 @@
         }
       ],
       "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "overlay_alignment",
+      "label": "Overlay text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left",
+      "visible_if": "{{ section.settings.card_appearance != 'editorial' }}"
+    },
+    {
+      "type": "select",
+      "id": "card_vignette",
+      "label": "Card vignette",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "soft",
+          "label": "Soft"
+        },
+        {
+          "value": "dramatic",
+          "label": "Dramatic"
+        }
+      ],
+      "default": "soft",
+      "visible_if": "{{ section.settings.card_appearance != 'editorial' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "image_zoom",
+      "label": "Zoom image on hover",
+      "default": true
     }
   ]
 }

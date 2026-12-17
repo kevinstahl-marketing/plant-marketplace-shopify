@@ -11,7 +11,16 @@
   "sections": {
     "main": {
       "type": "blog",
-      "settings": {}
+      "settings": {
+        "columns": 3,
+        "tablet_columns": 2,
+        "mobile_columns": "1",
+        "card_appearance": "glasshouse",
+        "glass": true,
+        "glass_material": "clear",
+        "use_global_card_settings": false,
+        "image_ratio": "1.5"
+      }
     }
   },
   "order": [
