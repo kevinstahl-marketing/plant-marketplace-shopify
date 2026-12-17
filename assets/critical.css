@@ -13,8 +13,15 @@ body {
   min-height: 100svh;
 }
 
-html:has(dialog[scroll-lock][open], details[scroll-lock][open]) {
+/* Prevent background scrolling while an overlay is open. */
+html:has(dialog:modal, [scroll-lock][open]),
+body:has(dialog:modal, [scroll-lock][open]) {
   overflow: hidden;
+  overscroll-behavior: none;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
 }
 
 img,
