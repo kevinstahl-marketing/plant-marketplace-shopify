@@ -63,7 +63,13 @@
   <script src="{{ 'discovery-grid.js' | asset_url }}" defer></script>
       {{ 'botanical-motion.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'botanical-motion.js' | asset_url }}" defer></script>
-  </head>
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" sizes="32x32" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+      <link rel="icon" type="image/png" sizes="192x192" href="{{ settings.favicon | image_url: width: 192, height: 192 }}">
+      <link rel="apple-touch-icon" sizes="180x180" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
+    {%- endif -%}
+</head>
 
   <body
     class="color-scheme-1"

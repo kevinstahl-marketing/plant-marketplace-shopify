@@ -1252,5 +1252,16 @@
         "info": "Optional. Paste only the content value from Pinterest's verification tag. Leave blank if your domain is already claimed."
       }
     ]
+  },
+  {
+    "name": "Branding",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "Use a square PNG image with a transparent background."
+      }
+    ]
   }
 ]
