@@ -27,28 +27,32 @@ if (!customElements.get('site-search')) {
 
       const options = { signal: this.listeners.signal };
 
-      const reposition = () => {
-        if (!this.results.hidden) this.positionResults();
-      };
-      window.addEventListener('resize', reposition, options);
-      document.addEventListener('scroll', event => {
-        if (!this.results.contains(event.target)) reposition();
-      }, { ...options, passive: true, capture: true });
-      window.visualViewport?.addEventListener('resize', reposition, options);
-      window.visualViewport?.addEventListener('scroll', reposition, options);
+      this.mobile = window.matchMedia('(max-width: 749px)');
 
-      if (this.input.dataset.mobilePlaceholder) {
-        const mobile = window.matchMedia('(max-width: 749px)');
+      const syncMode = () => {
+        this.close();
 
-        const syncPlaceholder = () => {
-          this.input.placeholder = mobile.matches
+        if (this.input.dataset.mobilePlaceholder) {
+          this.input.placeholder = this.mobile.matches
             ? this.input.dataset.mobilePlaceholder
             : this.input.dataset.desktopPlaceholder;
-        };
+        }
 
-        syncPlaceholder();
-        mobile.addEventListener('change', syncPlaceholder, options);
-      }
+        if (this.mobile.matches) {
+          this.input.removeAttribute('role');
+          this.input.removeAttribute('aria-autocomplete');
+          this.input.removeAttribute('aria-expanded');
+          this.input.removeAttribute('aria-controls');
+        } else {
+          this.input.setAttribute('role', 'combobox');
+          this.input.setAttribute('aria-autocomplete', 'list');
+          this.input.setAttribute('aria-expanded', 'false');
+          this.input.setAttribute('aria-controls', this.results.id);
+        }
+      };
+
+      syncMode();
+      this.mobile.addEventListener('change', syncMode, options);
 
       this.input.addEventListener('input', () => this.onInput(), options);
       this.input.addEventListener('keydown', event => this.onKeydown(event), options);
@@ -71,6 +75,8 @@ if (!customElements.get('site-search')) {
 
     onInput() {
       this.close();
+
+      if (this.mobile?.matches) return;
       this.results.replaceChildren();
 
       const query = this.input.value.trim();
@@ -90,6 +96,8 @@ if (!customElements.get('site-search')) {
     }
 
     async search(query, version) {
+      if (this.mobile?.matches || version !== this.requestVersion) return;
+
       this.controller = new AbortController();
 
       const endpoint = this.dataset.searchRoot;
@@ -275,67 +283,26 @@ if (!customElements.get('site-search')) {
       }
     }
 
-    resetPosition() {
-      if (this.results.hasAttribute('popover')) {
-        if (this.results.matches(':popover-open')) this.results.hidePopover();
-        this.results.removeAttribute('popover');
-      }
-      for (const key of ['top', 'left', 'width', 'max-height']) {
-        this.results.style.removeProperty(key);
-      }
-    }
-
-    positionResults() {
-      const panel = this.results;
-      if (!window.matchMedia('(max-width: 749px)').matches || !panel.showPopover) {
-        this.resetPosition();
-        return;
-      }
-
-      // The top layer escapes hero clipping and transformed ancestors.
-      const viewport = window.visualViewport;
-      const y = viewport?.offsetTop ?? 0;
-      const height = viewport?.height ?? window.innerHeight;
-      const field = this.form.getBoundingClientRect();
-      const below = y + height - field.bottom - 16;
-      const above = field.top - y - 16;
-      const upwards = below < 160 && above > below;
-      const space = Math.min(420, height - 16, upwards ? above : below);
-      if (field.bottom < y || field.top > y + height) {
-        this.close();
-        return;
-      }
-      const vw = viewport?.width ?? window.innerWidth;
-      const edge = viewport?.offsetLeft ?? 0;
-      const width = Math.max(0, Math.min(vw - 24, Math.max(320, field.width)));
-      const left = Math.max(edge + 12, Math.min(field.left, edge + vw - width - 12));
-      panel.style.left = left + 'px';
-      panel.style.width = width + 'px';
-      panel.style.maxHeight = Math.max(0, space) + 'px';
-      if (!panel.hasAttribute('popover')) {
-        panel.setAttribute('popover', 'manual');
-      }
-      if (!panel.matches(':popover-open')) {
-        panel.showPopover();
-        panel.scrollTop = 0;
-      }
-      panel.style.top = (upwards ? field.top - panel.offsetHeight - 8 : field.bottom + 8) + 'px';
-    }
-
     open() {
+      if (this.mobile?.matches) return;
+
       this.results.hidden = false;
       this.input.setAttribute('aria-expanded', 'true');
-      this.positionResults();
     }
 
     close() {
       clearTimeout(this.timer);
+      this.timer = null;
       this.controller?.abort();
+      this.controller = null;
       this.requestVersion++;
 
-      this.resetPosition();
       this.results.hidden = true;
-      this.input?.setAttribute('aria-expanded', 'false');
+
+      if (!this.mobile?.matches) {
+        this.input?.setAttribute('aria-expanded', 'false');
+      }
+
       this.input?.removeAttribute('aria-activedescendant');
       this.activeIndex = -1;
 

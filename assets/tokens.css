@@ -9,12 +9,12 @@
   --font-body: var(--font-primary--family, system-ui, sans-serif);
   --font-heading: var(--font-heading--family, Georgia, serif);
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.5rem;
-  --text-2xl: 2rem;
+  --text-xs: calc(0.75rem * var(--body-type-scale, 1));
+  --text-sm: calc(0.875rem * var(--body-type-scale, 1));
+  --text-base: calc(1rem * var(--body-type-scale, 1));
+  --text-lg: calc(1.25rem * var(--body-type-scale, 1));
+  --text-xl: calc(1.5rem * var(--body-type-scale, 1));
+  --text-2xl: calc(2rem * var(--body-type-scale, 1));
   --text-3xl: clamp(2.5rem, 5vw, 4.5rem);
 
   /* SEMANTIC TYPOGRAPHY */
@@ -41,8 +41,18 @@
   --card-heading-tracking: var(--heading-letter-spacing, -.5px);
   --type-card-description: var(--text-sm);
   --type-eyebrow: var(--text-xs);
-  --type-card-meta: 0.72rem;
-  --type-price: 0.94rem;
+  --type-card-meta: var(--text-xs);
+  --type-price: calc(.94rem * var(--body-type-scale, 1));
+
+  --type-product-heading: calc(
+    clamp(1.8rem, 2.6vw, 2.65rem)
+    * var(--heading-scale)
+    * var(--responsive-heading-scale)
+  );
+
+  --type-supplier-name: calc(
+    1.125rem * var(--body-type-scale, 1)
+  );
 
   /* SPACING */
   --space-1: 0.25rem;
@@ -98,6 +108,12 @@
   --radius-lg: 1.5rem;
   --radius-full: 9999px;
 
+  --purchase-button-height: clamp(
+    48px,
+    var(--control-button-height, 44px),
+    55px
+  );
+
   /* SHADOWS */
   --shadow-sm: 0 2px 8px color-mix(in srgb, var(--color-foreground) 5%, transparent);
   --shadow-md: 0 8px 24px color-mix(in srgb, var(--color-foreground) 8%, transparent);
@@ -107,6 +123,7 @@
   --transition-fast: 150ms ease;
   --transition-base: 250ms ease;
   --transition-slow: 400ms ease;
+  --transition-sticky: 360ms cubic-bezier(.22, .8, .25, 1);
 
   /* LAYERS */
   --z-header: 100;
@@ -119,6 +136,12 @@
 @media (max-width: 749px) {
   :root {
     --responsive-heading-scale: var(--mobile-heading-scale);
+
+    --type-product-heading: calc(
+      clamp(2rem, 7.6vw, 2.65rem)
+      * var(--heading-scale)
+      * var(--responsive-heading-scale)
+    );
     --responsive-spacing-scale: var(--mobile-spacing-scale);
   }
 }

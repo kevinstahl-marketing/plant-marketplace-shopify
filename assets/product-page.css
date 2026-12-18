@@ -38,6 +38,7 @@
 
 .product-page__gallery-frame--sticky {
   position: sticky;
+  transition: top var(--transition-sticky);
   top: calc(
     var(
       --marketplace-visible-sticky-height,
@@ -58,8 +59,8 @@
 }
 
 .product-page__title {
+  font-size: var(--type-product-heading);
   margin: 0;
-  font-size: clamp(2rem, 3vw, 3.5rem);
   line-height: 1.1;
   letter-spacing: -0.035em;
 }
@@ -79,6 +80,7 @@
 }
 
 .product-page__description {
+  font-size: var(--text-base);
   line-height: 1.75;
   overflow-wrap: break-word;
 }
@@ -336,7 +338,6 @@
   }
 
   .product-page__title {
-    font-size: clamp(1.8rem, 8vw, 2.5rem);
   }
 
   .product-gallery {
@@ -560,7 +561,6 @@
 /* Plant purchase layout */
 
 .product-page__title {
-  font-size: clamp(1.8rem, 2.8vw, 3rem);
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -603,7 +603,6 @@
 /* Rare and Rooted product refinement */
 
 .product-page .product-page__title {
-  font-size: clamp(1.85rem, 3vw, 3rem);
   line-height: 1.12;
   letter-spacing: -.035em;
   text-wrap: balance;
@@ -633,7 +632,6 @@
 }
 
 .product-page .product-page__description {
-  font-size: .96rem;
   line-height: 1.75;
   max-width: 62ch;
   overflow-wrap: anywhere;
@@ -650,7 +648,7 @@
 }
 
 .product-page .product-purchase__submit {
-  min-height: 52px;
+  min-height: var(--purchase-button-height);
   font-weight: 600;
   letter-spacing: .01em;
 }
@@ -675,29 +673,29 @@
 }
 
 .product-page .product-grower__name {
-  font-size: .92rem;
-  font-weight: 550;
+  font-size: var(--type-supplier-name);
+  font-weight: 650;
   line-height: 1.4;
   margin: 0;
 }
 
 .product-page .product-grower__location {
-  font-size: .8rem;
+  font-size: var(--text-sm);
   margin: 4px 0 0;
-  color: var(--color-text-muted);
+  color: var(--color-foreground);
 }
 
 .product-page .product-grower .showcase-heading__link {
-  font-size: .8rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   margin-top: 10px;
 }
 
 .product-page .product-disclosure:has(.product-grower)
 .product-disclosure__summary {
-  color: var(--color-text-muted);
-  font-size: .84rem;
-  font-weight: 500;
+  color: var(--color-foreground);
+  font-size: var(--text-base);
+  font-weight: 600;
 }
 
 /* Floating purchase control */
@@ -725,10 +723,24 @@
   box-shadow:
     0 8px 28px rgb(28 41 33 / .18),
     0 2px 6px rgb(28 41 33 / .08);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(18px);
   transition:
     background-color 180ms ease,
-    transform 180ms ease,
-    box-shadow 180ms ease;
+    box-shadow 180ms ease,
+    transform 340ms cubic-bezier(.22, 1, .36, 1),
+    opacity 260ms ease,
+    visibility 0s linear 340ms;
+}
+
+.product-floating-buy[data-floating-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition-delay: 0s;
 }
 
 .product-floating-buy[hidden],
@@ -765,29 +777,10 @@ body:has(.site-search__input[aria-expanded="true"])
   }
 
   .product-page .product-page__title {
-    font-size: clamp(1.75rem, 7vw, 2.2rem);
   }
 
   .product-page .product-page__description {
-    font-size: .94rem;
     line-height: 1.7;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .product-floating-buy:not([hidden]) {
-    animation: rr-floating-enter 220ms ease-out;
-  }
-
-  @keyframes rr-floating-enter {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
   }
 }
 
@@ -970,7 +963,7 @@ body:has(.site-search__input[aria-expanded="true"])
 }
 
 .product-page .product-grower {
-  font-size: .86rem;
+  font-size: var(--text-base);
 }
 
 .product-page .product-grower__profile {
@@ -1004,7 +997,6 @@ body:has(.site-search__input[aria-expanded="true"])
 }
 
 .product-page .product-page__title {
-  font-size: clamp(1.65rem, 2.4vw, 2.55rem);
   line-height: 1.14;
   letter-spacing: -.028em;
   text-wrap: pretty;
@@ -1045,7 +1037,6 @@ body:has(.site-search__input[aria-expanded="true"])
 
 
   .product-page .product-page__title {
-    font-size: clamp(1.45rem, 5.8vw, 1.8rem);
     line-height: 1.16;
     letter-spacing: -.025em;
   }
@@ -1055,7 +1046,6 @@ body:has(.site-search__input[aria-expanded="true"])
   }
 
   .product-page .product-page__description {
-    font-size: .92rem;
     line-height: 1.65;
   }
 
@@ -1074,4 +1064,11 @@ body:has(.site-search__input[aria-expanded="true"])
   line-height: 1.45;
   font-weight: 500;
   letter-spacing: .015em;
+}
+
+/* Sticky surfaces respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  .product-page__gallery-frame--sticky {
+    transition: none;
+  }
 }

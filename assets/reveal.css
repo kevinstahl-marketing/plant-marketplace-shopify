@@ -1,35 +1,29 @@
-/* Shared storefront reveal animations.
-   Content remains visible until explicitly animated.
-   Components own their layout and reveal targets. */
+/* Animate content, not glass containers or entire scrolling rails.
+   Content is visible without JavaScript and outside an active reveal. */
 
 [data-reveal] {
   --reveal-delay: 0ms;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  body[data-reveal-enabled="true"]
-  [data-reveal].is-revealing {
-    animation-duration: min(var(--reveal-duration, 320ms), 320ms);
+  body[data-reveal-enabled="true"] [data-reveal].is-revealing {
+    animation-duration: var(--reveal-duration, 650ms);
     animation-delay: var(--reveal-delay);
-    animation-timing-function:
-      cubic-bezier(.22, 1, .36, 1);
+    animation-timing-function: cubic-bezier(.22, 1, .36, 1);
     animation-fill-mode: backwards;
   }
 
-  [data-reveal-style="grow"]
-  [data-reveal="inherit"].is-revealing,
+  [data-reveal-style="grow"] [data-reveal="inherit"].is-revealing,
   [data-reveal="grow"].is-revealing {
     animation-name: botanical-grow;
   }
 
-  [data-reveal-style="rise"]
-  [data-reveal="inherit"].is-revealing,
+  [data-reveal-style="rise"] [data-reveal="inherit"].is-revealing,
   [data-reveal="rise"].is-revealing {
     animation-name: botanical-rise;
   }
 
-  [data-reveal-style="fade"]
-  [data-reveal="inherit"].is-revealing,
+  [data-reveal-style="fade"] [data-reveal="inherit"].is-revealing,
   [data-reveal="fade"].is-revealing {
     animation-name: botanical-fade;
   }
@@ -41,34 +35,27 @@
 
 @keyframes botanical-grow {
   from {
-    opacity: .85;
-    transform: translateY(min(var(--reveal-distance, 6px), 6px));
+    opacity: .35;
+    translate: 0 var(--reveal-distance, 20px);
   }
-
   to {
     opacity: 1;
-    transform: none;
+    translate: 0 0;
   }
 }
 
 @keyframes botanical-rise {
   from {
-    opacity: .85;
-    transform: translateY(min(var(--reveal-distance, 10px), 10px));
+    opacity: .55;
+    translate: 0 calc(var(--reveal-distance, 20px) * .6);
   }
-
   to {
     opacity: 1;
-    transform: none;
+    translate: 0 0;
   }
 }
 
 @keyframes botanical-fade {
-  from {
-    opacity: .85;
-  }
-
-  to {
-    opacity: 1;
-  }
+  from { opacity: .55; }
+  to { opacity: 1; }
 }

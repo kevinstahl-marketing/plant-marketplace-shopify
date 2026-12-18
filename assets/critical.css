@@ -6,6 +6,10 @@
   margin: 0;
 }
 
+html {
+  background-color: var(--color-background, #fafaf6);
+}
+
 body {
   display: flex;
   flex-direction: column;

@@ -78,8 +78,8 @@
 
     /* Shared storefront motion */
     --reveal-duration: {{ settings.reveal_duration | default: 650 }}ms;
-    --reveal-distance: {{ settings.reveal_distance | default: 20 }}px;
-    --reveal-stagger: {{ settings.reveal_stagger | default: 90 }}ms;
+    --reveal-distance: {{ settings.reveal_distance | default: 20, allow_false: true }}px;
+    --reveal-stagger: {{ settings.reveal_stagger | default: 90, allow_false: true }}ms;
 
     --glass-clear-opacity: {{ settings.glass_clear_opacity | default: 22 }}%;
     --glass-clear-blur: {{ settings.glass_clear_blur | default: 8 }}px;

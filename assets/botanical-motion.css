@@ -18,7 +18,7 @@
   user-select: none;
   overflow: visible;
   z-index: 1;
-  filter: drop-shadow(0 1px 2px rgb(15 44 26 / .38));
+  /* Avoid animating a filtered SVG layer over glass-backed photography. */
 }
 
 .rr-motion-art[data-corner="bottom-left"] {
@@ -53,7 +53,8 @@
   opacity: .72;
 }
 
-.article-card__media .rr-motion-art {
+.article-card__media .rr-motion-art,
+.botanical-collection-card__media .rr-motion-art {
   opacity: .8;
 }
 
@@ -63,25 +64,25 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .rr-motion-stem {
+  body[data-reveal-enabled="true"] .rr-motion-stem {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
   }
 
-  .rr-motion-visible .rr-motion-stem {
+  body[data-reveal-enabled="true"] .rr-motion-visible .rr-motion-stem {
     animation: rr-stem-emerge 1.65s
       cubic-bezier(.22, .61, .36, 1)
-      var(--rr-delay, 0s) forwards;
+      calc(var(--rr-delay, 0s) + 120ms) forwards;
   }
 
-  .rr-motion-unfold {
+  body[data-reveal-enabled="true"] .rr-motion-unfold {
     opacity: 0;
   }
 
-  .rr-motion-visible .rr-motion-unfold {
+  body[data-reveal-enabled="true"] .rr-motion-visible .rr-motion-unfold {
     animation: rr-natural-unfold .78s
       cubic-bezier(.2, .75, .35, 1)
-      var(--rr-delay, 0s) both;
+      calc(var(--rr-delay, 0s) + 120ms) both;
   }
 
   @keyframes rr-stem-emerge {

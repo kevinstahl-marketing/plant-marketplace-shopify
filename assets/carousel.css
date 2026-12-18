@@ -10,10 +10,7 @@
 
 [data-carousel-track] {
   --carousel-active: 0;
-  --carousel-minimum-width: max(
-    var(--carousel-card-minimum),
-    clamp(200px, 27vw, 240px)
-  );
+  --carousel-minimum-width: var(--carousel-card-minimum, 150px);
 
   --carousel-maximum-width: 100%;
   --carousel-visible: var(--carousel-columns, 3);
@@ -114,7 +111,7 @@
     / var(--carousel-visible)
   );
 
-  flex: 1 0 min(
+  flex: 0 0 min(
     100%,
     clamp(
       var(--carousel-minimum-width),
@@ -123,16 +120,7 @@
     )
   );
 
-  max-inline-size: min(
-    100%,
-    max(
-      min(
-        var(--carousel-preferred-width),
-        var(--carousel-maximum-width)
-      ),
-      min(280px, var(--carousel-maximum-width))
-    )
-  );
+  max-inline-size: 100%;
 
   scroll-snap-align: start;
 }
@@ -348,18 +336,16 @@
   }
 }
 
-/* Homepage intermediate-width discovery */
-
+/* Wider phones retain a comfortable card size without
+   replacing the merchant's selected card count. */
 @media (min-width: 550px) and (max-width: 749px) {
-  [data-page-type="index"]
-  :is(.featured-products, .featured-collections, .featured-articles)
+  [data-mobile-layout="carousel"]:not([data-carousel-contained])
   [data-carousel-track] {
-    --carousel-visible: 2;
-    --carousel-peek: 32px;
-    --carousel-minimum-width: 0px;
     --carousel-maximum-width: 340px;
   }
 }
+
+/* Preserve the existing tablet grid density; carousel geometry is controlled by section settings. */
 
 @media (min-width: 750px) and (max-width: 989px) {
   [data-page-type="index"]
@@ -375,16 +361,3 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
-@media (min-width: 750px) and (max-width: 1399px) {
-  [data-page-type="index"]
-  :is(.featured-products, .featured-collections)[data-desktop-layout="carousel"]
-  [data-carousel-track] {
-    --carousel-visible: 4;
-    --carousel-minimum-width: 156px;
-    --carousel-maximum-width: 290px;
-    --carousel-peek: 32px;
-  }
-}
-
-/* End homepage intermediate-width discovery */

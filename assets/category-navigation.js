@@ -279,6 +279,28 @@ if (!customElements.get('category-navigation')) {
           : 0;
       }
 
+      if (
+        prior &&
+        prior !== target &&
+        focus &&
+        this.drawer.dialog?.open &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        const rtl = getComputedStyle(target).direction === 'rtl';
+        const direction = (backwards ? -1 : 1) * (rtl ? -1 : 1);
+
+        target.animate(
+          [
+            { transform: `translateX(${direction * 32}%)`, opacity: 1 },
+            { transform: 'translateX(0)', opacity: 1 }
+          ],
+          {
+            duration: 340,
+            easing: 'cubic-bezier(.22, 1, .36, 1)'
+          }
+        );
+      }
+
       if (focus && this.drawer.dialog?.open) {
         const previousLink = backwards && target.querySelector('[data-nav-next][data-return-focus]');
         (previousLink || target.querySelector('button, a'))?.focus({

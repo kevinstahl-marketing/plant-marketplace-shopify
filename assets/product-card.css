@@ -35,7 +35,7 @@
   inset-block-start: var(--card-compact-padding);
   inset-inline-end: var(--card-compact-padding);
   z-index: 3;
-  --control-arrow-size: var(--space-8);
+  --control-arrow-size: clamp(28px, 12cqi, 36px);
   --control-arrow-radius: var(--radius-full);
   --glass-radius-override: var(--control-arrow-radius);
   text-decoration: none;
@@ -47,25 +47,20 @@
 }
 
 .product-card__quick-shop[data-quick-shop-appearance="subtle"] {
-  --glass-opacity-override: var(--glass-cloudlight-opacity);
-  --glass-border-override: var(--glass-clear-border);
+  --glass-opacity-override: calc(
+    (var(--glass-clear-opacity) + var(--glass-mist-opacity)) / 2
+  );
+  --glass-blur-override: var(--glass-clear-blur);
 }
 
 @media (hover: hover) {
-  .product-card__quick-shop.glass-surface:hover {
+  .product-card__quick-shop[data-quick-shop-appearance="subtle"]:hover {
     color: var(--material-ink);
-    --glass-opacity-override: var(--glass-shelter-opacity);
+    --glass-opacity-override: var(--glass-mist-opacity);
   }
 }
 
-@media (pointer: coarse) {
-  .product-card__quick-shop {
-    --control-arrow-size: max(
-      var(--space-8),
-      var(--control-button-height)
-    );
-  }
-}
+
 
 .product-card--glasshouse .product-card__link,
 .product-card--reveal .product-card__link {
@@ -445,9 +440,7 @@
   height: clamp(15px, 6cqi, 20px);
 }
 
-.product-card__quick-shop {
-  --control-arrow-size: clamp(30px, 13cqi, 40px);
-}
+
 
 @media (pointer: coarse) {
   .product-card__actions {
@@ -458,10 +451,13 @@
   }
 
   .product-card__quick-shop {
-    --control-arrow-size: max(
-      44px,
-      var(--control-button-height)
-    );
+    --control-arrow-size: 36px;
+  }
+
+  .product-card__quick-shop::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
   }
 }
 

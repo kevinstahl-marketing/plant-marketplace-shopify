@@ -34,9 +34,21 @@
       const scrollable = active && max > 2;
       const left = Math.max(0, track.scrollLeft);
 
-      if (controls) controls.hidden = !scrollable;
-      if (prev) prev.disabled = !scrollable || left <= 2;
-      if (next) next.disabled = !scrollable || left >= max - 2;
+      if (controls && controls.hidden === scrollable) controls.hidden = !scrollable;
+      const atStart = !scrollable || left <= 2;
+      const atEnd = !scrollable || left >= max - 2;
+      if (prev && prev.disabled !== atStart) prev.disabled = atStart;
+      if (next && next.disabled !== atEnd) next.disabled = atEnd;
+    };
+
+    // Coalesce scroll and resize reads; do not repaint controls for every event.
+    let frame = 0;
+    const scheduleUpdate = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        update();
+      });
     };
 
     const move = (direction) => {
@@ -61,17 +73,18 @@
 
     prev?.addEventListener('click', onPrev);
     next?.addEventListener('click', onNext);
-    track.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update, { passive: true });
+    track.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
 
-    const observer = new ResizeObserver(update);
+    const observer = new ResizeObserver(scheduleUpdate);
     observer.observe(track);
 
     instances.set(root, () => {
       prev?.removeEventListener('click', onPrev);
       next?.removeEventListener('click', onNext);
-      track.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      track.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      cancelAnimationFrame(frame);
       window.removeEventListener('pageshow', onShow);
       events.forEach(type => root.removeEventListener(type, interact));
       observer.disconnect();
@@ -83,7 +96,7 @@
       behavior: 'instant'
     });
 
-    requestAnimationFrame(update);
+    scheduleUpdate();
 
     // Restore the start after history navigation without interrupting an early swipe.
     let touched = false;

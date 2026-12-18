@@ -12,7 +12,7 @@
 }
 
 .shopify-section:has(> .site-header[data-scroll-behavior="reveal"]) {
-  transition: transform var(--transition-base);
+  transition: transform var(--transition-sticky);
 }
 
 html[data-header-hidden] .shopify-section:has(

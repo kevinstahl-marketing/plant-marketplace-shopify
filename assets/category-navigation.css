@@ -16,7 +16,7 @@
 
   body:has(.site-header[data-scroll-behavior="reveal"])
     .shopify-section:has(> category-navigation) {
-    transition: transform var(--transition-base);
+    transition: transform var(--transition-sticky);
   }
 
   html[data-header-hidden]
@@ -375,6 +375,22 @@
     display: none;
   }
 
+  #category-mobile-drawer {
+    --nav-drawer-inset: var(--space-4);
+    --drawer-enter-duration: 440ms;
+    --drawer-exit-duration: 320ms;
+  }
+
+  #category-mobile-drawer .ui-drawer__body {
+    padding: var(--nav-drawer-inset);
+    overflow-x: hidden;
+  }
+
+  .category-navigation__drawer-body {
+    min-width: 0;
+    overflow-x: clip;
+  }
+
   .category-navigation__view[hidden] {
     display: none;
   }
@@ -568,7 +584,7 @@
   #category-mobile-drawer
   .navigation-product-showcase
   [data-carousel-track] {
-    --shelf-inset: var(--space-6);
+    --shelf-inset: var(--nav-drawer-inset, var(--space-6));
     margin-inline: calc(-1 * var(--shelf-inset));
     padding-inline: var(--shelf-inset);
     scroll-padding-inline: var(--shelf-inset);

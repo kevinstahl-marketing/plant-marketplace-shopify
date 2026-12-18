@@ -128,18 +128,16 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .quick-view[open] {
-    animation: quick-view-enter 200ms ease-out;
+    animation: quick-view-enter 320ms cubic-bezier(.22, 1, .36, 1);
   }
 
   @keyframes quick-view-enter {
     from {
-      opacity: 0;
-      transform: translateY(8px) scale(.985);
+      transform: translateY(16px);
     }
 
     to {
-      opacity: 1;
-      transform: none;
+      transform: translateY(0);
     }
   }
 }

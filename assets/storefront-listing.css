@@ -80,3 +80,16 @@
   text-align: center;
   color: var(--color-text-muted);
 }
+
+/* Follow the shared header stack without an abrupt top offset. */
+.storefront-listing__layout--facets
+> .storefront-listing__filters {
+  transition: top var(--transition-sticky);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storefront-listing__layout--facets
+  > .storefront-listing__filters {
+    transition: none;
+  }
+}

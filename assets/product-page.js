@@ -134,6 +134,19 @@
 
     let frame = 0;
 
+    floating.dataset.floatingVisible = 'false';
+    floating.inert = true;
+    floating.hidden = false;
+
+    function setVisible(visible) {
+      const value = String(Boolean(visible));
+
+      if (floating.dataset.floatingVisible === value) return;
+
+      floating.dataset.floatingVisible = value;
+      floating.inert = !visible;
+    }
+
     const primary = () => root.querySelector('[data-product-add]');
 
     function eligible(button) {
@@ -158,7 +171,7 @@
       const button = primary();
 
       if (!eligible(button)) {
-        floating.hidden = true;
+        setVisible(false);
         return;
       }
 
@@ -175,7 +188,7 @@
       const atFooter = footer &&
         footer.getBoundingClientRect().top < window.innerHeight;
 
-      floating.hidden = !passed || Boolean(atFooter);
+      setVisible(passed && !atFooter);
     }
 
     function schedule() {

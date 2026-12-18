@@ -4,15 +4,14 @@
 
   const NS = 'http://www.w3.org/2000/svg';
 
-  const reduced = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  );
 
   const selectors = [
     '.product-card__media',
     '.article-card__media',
     '.collection-banner__media',
-    '.article-featured-image'
+    '.article-featured-image',
+    '.botanical-collection-card__media',
+    '.theme-image'
   ].join(',');
 
   const processed = new WeakSet();
@@ -68,7 +67,7 @@
     return inner;
   }
 
-  function leaf(parent, point, angle, length, delay, slim = false) {
+  function leaf(parent, point, angle, length, delay, slim = false, lobed = false) {
     const g = group(parent, point.x, point.y, angle, delay);
 
     const w = length * (
@@ -77,7 +76,14 @@
 
     const bend = random(-3, 3);
 
-    path(g, `
+    path(g, lobed ? `
+      M0 0 C${-w*.5} ${-length*.07} ${-w*1.4} ${-length*.19} ${-w} ${-length*.35}
+      L${-w*.35} ${-length*.44} Q${-w*1.4} ${-length*.56} ${-w*.7} ${-length*.73}
+      L${-w*.22} ${-length*.7} Q${-w*.6} ${-length*.88} ${bend} ${-length}
+      Q${w*.8} ${-length*.8} ${w*.25} ${-length*.67} L${w*.77} ${-length*.68}
+      Q${w*1.25} ${-length*.48} ${w*.32} ${-length*.4} L${w} ${-length*.32}
+      Q${w*1.3} ${-length*.12} 0 0Z
+    ` : `
       M0 0
       C${-w} ${-length*.24}
        ${-w+bend} ${-length*.72}
@@ -205,7 +211,7 @@
     const total = stem.getTotalLength();
 
     const count = kind === 'fern'
-      ? Math.floor(random(13, 18))
+      ? Math.floor(random(9, 13))
       : Math.floor(random(5, 9));
 
     for (let i = 0; i < count; i++) {
@@ -242,7 +248,8 @@
         angle,
         random(15, 30),
         delay,
-        kind === 'grass'
+        kind === 'grass',
+        kind === 'aroid'
       );
 
       if (
@@ -285,7 +292,7 @@
 
   function getKind(el) {
     const context = el.closest(
-      '.product-card, .article-card, .collection-banner, article'
+      '.product-card, .article-card, .botanical-collection-card, .collection-banner, .theme-image, article'
     );
 
     const text = [
@@ -311,11 +318,15 @@
       return 'flower';
     }
 
-    if (/monstera|pothos|philodendron|vine|aroid/.test(text)) {
+    if (/monstera|philodendron|aroid|anthurium/.test(text)) {
+      return 'aroid';
+    }
+
+    if (/pothos|vine|hoya/.test(text)) {
       return 'vine';
     }
 
-    return choose(['vine', 'fern', 'grass', 'flower']);
+    return choose(['vine', 'fern', 'grass', 'flower', 'aroid', 'fruit']);
   }
 
   function draw(el) {
@@ -325,12 +336,13 @@
 
     const card = el.matches('.product-card__media');
     const journal = el.matches('.article-card__media');
+    const collection = el.matches('.botanical-collection-card__media');
 
     const kind = getKind(el);
 
     const corner = card
-      ? 'bottom-left'
-      : journal
+      ? choose(['bottom-left', 'top-left'])
+      : journal || collection
         ? choose(['top-left', 'top-right'])
         : choose([
             'bottom-left',
@@ -369,30 +381,15 @@
       '--rr-size',
       card
         ? `${random(43, 66)}px`
-        : journal
+        : journal || collection
           ? `${random(63, 93)}px`
           : `${random(90, 148)}px`
     );
 
     el.appendChild(artwork);
 
-    requestAnimationFrame(() => {
-      artwork.classList.add('rr-motion-visible');
-    });
+    artwork.classList.add('rr-motion-visible');
   }
-
-  const observer = 'IntersectionObserver' in window
-    ? new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-
-          observer.unobserve(entry.target);
-          draw(entry.target);
-        });
-      }, {
-        threshold: .18
-      })
-    : null;
 
   function scan(scope = document) {
     const items = [
@@ -412,14 +409,15 @@
       )) return;
 
       const probability =
-        el.matches('.product-card__media') ? .16 :
-        el.matches('.article-card__media') ? .38 :
-        .88;
+        el.matches('.product-card__media') ? .48 :
+        el.matches('.botanical-collection-card__media') ? .65 :
+        el.matches('.article-card__media') ? .72 :
+        .9;
 
       if (Math.random() > probability) return;
 
-      if (observer && !reduced.matches) {
-        observer.observe(el);
+      if (window.MarketplaceReveal) {
+        window.MarketplaceReveal.onEntrance(el, () => draw(el));
       } else {
         draw(el);
       }
@@ -444,14 +442,14 @@
           }
 
           for (const node of record.removedNodes) {
-            if (node.nodeType !== 1) continue;
-
-            if (node.matches(selectors)) {
-              observer?.unobserve(node);
-            }
-
-            node.querySelectorAll(selectors).forEach(el => {
-              observer?.unobserve(el);
+            if (node.nodeType !== 1 || node.isConnected) continue;
+            window.MarketplaceReveal?.dispose(node);
+            const media = [
+              ...(node.matches(selectors) ? [node] : []),
+              ...node.querySelectorAll(selectors)
+            ];
+            media.forEach(el => {
+              if (!el.querySelector('.rr-motion-art')) processed.delete(el);
             });
           }
         }

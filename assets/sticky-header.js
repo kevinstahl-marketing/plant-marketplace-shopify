@@ -77,6 +77,8 @@
   }
 
   function setHidden(hidden) {
+    if (root.hasAttribute('data-header-hidden') === hidden) return;
+
     root.toggleAttribute('data-header-hidden', hidden);
     publishVisibleHeight();
   }
