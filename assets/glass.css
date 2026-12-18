@@ -10,7 +10,6 @@
   --material-border: var(--glass-mist-border);
   --material-tint: var(--color-background);
   --material-ink: var(--color-foreground);
-  --material-render-blur: var(--glass-blur-override, var(--material-blur));
 
   /* Semantic interaction colors for material consumers. */
   --interaction-ink: var(--material-ink);
@@ -90,29 +89,9 @@ body[data-glass="shelter"] .glass-surface--default {
       transparent
     );
     -webkit-backdrop-filter:
-      blur(var(--material-render-blur));
+      blur(var(--glass-blur-override, var(--material-blur)));
     backdrop-filter:
-      blur(var(--material-render-blur));
-  }
-}
-
-/* Keep material tint and transparency settings.
-   Bound the cost of mobile backdrop rendering. */
-
-@media (max-width: 749px), (pointer: coarse) {
-  .glass-surface {
-    --material-render-blur:
-      min(6px, var(--glass-blur-override, var(--material-blur)));
-  }
-
-  :is(
-    .product-card__quick-shop,
-    .product-card__content,
-    .botanical-collection-card__content,
-    .article-card__content
-  ).glass-surface {
-    --material-render-blur:
-      min(3px, var(--glass-blur-override, var(--material-blur)));
+      blur(var(--glass-blur-override, var(--material-blur)));
   }
 }
 
