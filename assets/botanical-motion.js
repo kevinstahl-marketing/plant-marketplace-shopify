@@ -15,6 +15,11 @@
   ].join(',');
 
   const processed = new WeakSet();
+  const compactSections = new WeakSet();
+
+  const compact = window.matchMedia(
+    '(max-width: 749px), (pointer: coarse)'
+  );
 
   const random = (min, max) =>
     min + Math.random() * (max - min);
@@ -102,7 +107,7 @@
       'stroke-width': .85
     });
 
-    if (!slim && length > 17) {
+    if (!compact.matches && !slim && length > 17) {
       for (let i = 1; i <= 2; i++) {
         const y = -length * (.2 + i*.14);
 
@@ -210,9 +215,11 @@
     const stem = growingLine(branch, shape);
     const total = stem.getTotalLength();
 
-    const count = kind === 'fern'
-      ? Math.floor(random(9, 13))
-      : Math.floor(random(5, 9));
+    const count = compact.matches
+      ? Math.floor(random(4, 6))
+      : kind === 'fern'
+        ? Math.floor(random(7, 10))
+        : Math.floor(random(5, 7));
 
     for (let i = 0; i < count; i++) {
       const t = .12 + (i / count) * .76;
@@ -408,13 +415,22 @@
         'dialog, header, footer, .cart-drawer, .quick-view'
       )) return;
 
-      const probability =
-        el.matches('.product-card__media') ? .48 :
-        el.matches('.botanical-collection-card__media') ? .65 :
-        el.matches('.article-card__media') ? .72 :
-        .9;
+      const section = el.closest('.shopify-section') || el;
 
-      if (Math.random() > probability) return;
+      // Keep shopping cards particularly quiet on touch devices.
+      if (compact.matches) {
+        if (el.matches('.product-card__media')) return;
+        if (compactSections.has(section)) return;
+
+        compactSections.add(section);
+      } else {
+        const probability =
+          el.matches('.product-card__media') ? .12 :
+          el.matches('.botanical-collection-card__media') ? .35 :
+          el.matches('.article-card__media') ? .5 : .75;
+
+        if (Math.random() > probability) return;
+      }
 
       if (window.MarketplaceReveal) {
         window.MarketplaceReveal.onEntrance(el, () => draw(el));

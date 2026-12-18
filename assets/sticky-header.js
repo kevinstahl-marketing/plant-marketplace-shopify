@@ -7,6 +7,9 @@
 (() => {
   const root = document.documentElement;
   const threshold = 12;
+  const compact = window.matchMedia(
+    '(max-width: 749px), (pointer: coarse)'
+  );
 
   let header;
   let navigation;
@@ -122,7 +125,11 @@
 
     movement += Math.abs(delta);
 
-    if (movement >= threshold) {
+    const travel = compact.matches
+      ? (direction > 0 ? 48 : 28)
+      : threshold;
+
+    if (movement >= travel) {
       setHidden(direction > 0);
       movement = 0;
     }

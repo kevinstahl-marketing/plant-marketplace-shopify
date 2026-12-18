@@ -859,6 +859,7 @@ body:has(.site-search__input[aria-expanded="true"])
     inset-inline-start: -6px;
     bottom: -6px;
     opacity: .7;
+    filter: none;
   }
 }
 

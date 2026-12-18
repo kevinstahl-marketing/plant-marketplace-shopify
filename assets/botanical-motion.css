@@ -70,7 +70,7 @@
   }
 
   body[data-reveal-enabled="true"] .rr-motion-visible .rr-motion-stem {
-    animation: rr-stem-emerge 1.65s
+    animation: rr-stem-emerge 1.3s
       cubic-bezier(.22, .61, .36, 1)
       calc(var(--rr-delay, 0s) + 120ms) forwards;
   }
@@ -80,7 +80,7 @@
   }
 
   body[data-reveal-enabled="true"] .rr-motion-visible .rr-motion-unfold {
-    animation: rr-natural-unfold .78s
+    animation: rr-natural-unfold .56s
       cubic-bezier(.2, .75, .35, 1)
       calc(var(--rr-delay, 0s) + 120ms) both;
   }
@@ -94,11 +94,7 @@
   @keyframes rr-natural-unfold {
     0% {
       opacity: 0;
-      transform: scale(.04) rotate(-15deg);
-    }
-    65% {
-      opacity: 1;
-      transform: scale(1.04) rotate(2deg);
+      transform: scale(.65) rotate(-4deg);
     }
     100% {
       opacity: 1;

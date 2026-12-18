@@ -4,6 +4,9 @@
 
   const selector = '[data-reveal]';
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = window.matchMedia(
+    '(max-width: 749px), (pointer: coarse)'
+  );
   const observed = new Set();
   const revealed = new WeakSet();
   const entrances = new WeakMap();
@@ -26,7 +29,17 @@
         if (pending.has(element)) {
           pending.delete(element);
           revealed.add(element);
-          if (enabled() && !element.matches(':focus-within')) {
+          // Never reset text that has already entered the screen.
+          // Fast scrolling should simply bypass the animation.
+          const rect = element.getBoundingClientRect();
+
+          if (
+            enabled() &&
+            isEligible(element) &&
+            rect.height > 0 &&
+            rect.top > window.innerHeight + 8 &&
+            !element.matches(':focus-within')
+          ) {
             element.classList.add('is-revealing');
           }
         }
@@ -38,7 +51,7 @@
     }, {
       // Begin just before entering the viewport, avoiding a visible reset.
       threshold: 0.01,
-      rootMargin: '0px 0px 64px 0px'
+      rootMargin: '0px 0px 160px 0px'
     });
     return observer;
   }
@@ -65,56 +78,43 @@
       `calc(var(--reveal-stagger, 90ms) * ${Math.min(index, 3)})`);
   }
 
+  // Editorial headings only. Shopping information is never
+  // hidden, staggered or animated during normal browsing.
   const textTargets = [
     '.theme-heading',
-    '.theme-text',
-    '.showcase-heading__eyebrow',
     '.showcase-heading__title',
-    '.showcase-heading__description',
-    '.showcase-heading__link',
-    '.editorial-heading__eyebrow',
     '.editorial-heading__title',
-    '.editorial-heading__description',
-    '.collection-banner__eyebrow',
-    '.collection-banner__title',
-    '.collection-banner__description',
-    '.product-card__vendor',
-    '.product-card__title',
-    '.product-card__description',
-    '.product-card__pricing',
-    '.botanical-collection-card__title',
-    '.botanical-collection-card__subtitle',
-    '.botanical-collection-card__count',
-    '.article-card__category',
-    '.article-card__title',
-    '.article-card__excerpt',
-    '.article-publication',
-    '.article-body > p',
-    '.article-body > h2',
-    '.article-body > h3',
-    '.article-body > ul',
-    '.article-body > ol',
-    '.editorial-richtext > p',
-    '.editorial-richtext > h2',
-    '.editorial-richtext > h3',
-    '.product-page__title',
-    '.product-page__scientific-name',
-    '.rr-product-subtitle',
-    '.product-purchase__vendor',
-    '.product-purchase__price',
     '.product-page__editorial-heading',
-    '.product-page__editorial-text',
     '.product-page__description-heading',
-    '.product-page__description',
-    '.product-grower__name',
-    '.product-grower__location',
-    '.product-grower__biography',
-    '.species-care__title',
-    '.species-care__content',
-    '.marketplace-search__intro > h1',
-    '.marketplace-search__content-copy > h3',
-    '.marketplace-search__content-copy > p'
+    '.species-care__title'
   ].join(',');
+
+  const excluded = [
+    'dialog',
+    '[hidden]',
+    '[aria-hidden="true"]',
+    '.visually-hidden',
+    '.site-search',
+    '.product-card',
+    '.article-card',
+    '.botanical-collection-card',
+    '[data-carousel-item]',
+    '.product-purchase__form',
+    '.product-page__gallery'
+  ].join(',');
+
+  function isEligible(element) {
+    return Boolean(
+      element.closest('#MainContent') &&
+      element.matches(textTargets) &&
+      !element.closest(excluded) &&
+      !element.closest(
+        '[data-reveal="none"], ' +
+        '[data-reveal-group="none"], ' +
+        '[data-reveal-children="none"]'
+      )
+    );
+  }
 
   function prepareGroups(scope) {
     const targets = [
@@ -122,16 +122,17 @@
       ...scope.querySelectorAll(textTargets)
     ];
 
-    const indices = new Map();
-
     for (const target of targets) {
-      if (!target.closest('#MainContent')) continue;
-
-      if (target.closest(
-        'dialog, [hidden], .visually-hidden, [aria-hidden="true"], .site-search'
-      )) continue;
-
+      if (!isEligible(target)) continue;
       if (target.hasAttribute('data-reveal')) continue;
+
+      const section = target.closest('.shopify-section');
+
+      // One heading per section on touch devices.
+      if (
+        compact.matches &&
+        section?.querySelector('[data-reveal]:not([data-reveal="none"])')
+      ) continue;
 
       const policy = target.closest(
         '[data-reveal-group], [data-reveal-children]'
@@ -141,22 +142,7 @@
         || policy?.dataset.revealChildren
         || 'inherit';
 
-      if (style === 'none') continue;
-
-      const outerOptOut = target.closest(
-        '[data-reveal-group="none"], [data-reveal-children="none"]'
-      );
-
-      if (outerOptOut) continue;
-
-      const cluster = target.closest(
-        '.product-card, .article-card, .botanical-collection-card, .showcase-heading, .editorial-heading, .collection-banner__content'
-      ) || policy || target.closest('.shopify-section') || target;
-
-      const index = indices.get(cluster) || 0;
-
-      mark(target, style, index % 4);
-      indices.set(cluster, index + 1);
+      mark(target, style, 0);
     }
   }
 
@@ -170,7 +156,7 @@
     ];
 
     for (const element of elements) {
-      if (element.dataset.reveal === 'none' || pending.has(element) || revealed.has(element)) continue;
+      if (!isEligible(element) || pending.has(element) || revealed.has(element)) continue;
       const rect = element.getBoundingClientRect();
       const alreadyVisible =
         rect.height > 0 &&

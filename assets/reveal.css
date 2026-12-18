@@ -1,5 +1,5 @@
-/* Animate content, not glass containers or entire scrolling rails.
-   Content is visible without JavaScript and outside an active reveal. */
+/* Selective editorial motion.
+   Every element is readable before JavaScript initializes. */
 
 [data-reveal] {
   --reveal-delay: 0ms;
@@ -7,9 +7,9 @@
 
 @media (prefers-reduced-motion: no-preference) {
   body[data-reveal-enabled="true"] [data-reveal].is-revealing {
-    animation-duration: var(--reveal-duration, 650ms);
-    animation-delay: var(--reveal-delay);
-    animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+    animation-duration: min(var(--reveal-duration, 320ms), 360ms);
+    animation-delay: 0ms;
+    animation-timing-function: cubic-bezier(.2, .65, .3, 1);
     animation-fill-mode: backwards;
   }
 
@@ -28,6 +28,13 @@
     animation-name: botanical-fade;
   }
 
+  @media (max-width: 749px), (pointer: coarse) {
+    body[data-reveal-enabled="true"] [data-reveal].is-revealing {
+      animation-name: botanical-mobile-fade;
+      animation-duration: 200ms;
+    }
+  }
+
   [data-reveal].is-revealing:focus-within {
     animation: none;
   }
@@ -35,8 +42,8 @@
 
 @keyframes botanical-grow {
   from {
-    opacity: .35;
-    translate: 0 var(--reveal-distance, 20px);
+    opacity: .75;
+    translate: 0 5px;
   }
   to {
     opacity: 1;
@@ -46,8 +53,8 @@
 
 @keyframes botanical-rise {
   from {
-    opacity: .55;
-    translate: 0 calc(var(--reveal-distance, 20px) * .6);
+    opacity: .85;
+    translate: 0 3px;
   }
   to {
     opacity: 1;
@@ -56,6 +63,11 @@
 }
 
 @keyframes botanical-fade {
-  from { opacity: .55; }
+  from { opacity: .8; }
+  to { opacity: 1; }
+}
+
+@keyframes botanical-mobile-fade {
+  from { opacity: .9; }
   to { opacity: 1; }
 }
